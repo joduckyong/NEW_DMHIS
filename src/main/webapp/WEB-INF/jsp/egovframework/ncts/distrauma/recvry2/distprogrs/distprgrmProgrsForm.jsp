@@ -5,8 +5,8 @@ $(function(){
 	// ckEditor Height 설정
 	
 	var baseInfo = {
-			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
-			fUrl : "${pageInfo.MENU_DETAIL_URL }"
+			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>"
 	}	
 	
 	$.saveProc = function(){
@@ -49,17 +49,17 @@ $(function(){
 		$("#saveBtn").saveBtnOnClickEvt();
 		$("#saveTempBtn").saveTempBtnClickEvt();
 	
-		if("${common.baseType[1].key() }" == "${common.procType}"){
-			if("${common.progrmType}"=="1"){
-				$("article").first().load("/ncts/distrauma/recvry2/progrs2/progrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"${common.baseType[1].key() }","progrsSeq":"${common.progrsSeq}","progrmSeq":"${common.progrmSeq}","progrmType":"${common.progrmType}", "${_csrf.parameterName}" : "${_csrf.token}" });
-			}else if("${common.progrmType}"=="2"){
-				$("article").first().load("/ncts/distrauma/recvry2/progrs2/grpProgrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"${common.baseType[1].key() }","progrsSeq":"${common.progrsSeq}","progrmSeq":"${common.progrmSeq}","progrmType":"${common.progrmType}", "${_csrf.parameterName}" : "${_csrf.token}" });
+		if("<c:out value='${common.baseType[1].key() }'/>" == "<c:out value='${common.procType}'/>"){
+			if("<c:out value='${common.progrmType}'/>"=="1"){
+				$("article").first().load("/ncts/distrauma/recvry2/progrs2/progrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"<c:out value='${common.baseType[1].key() }'/>","progrsSeq":"<c:out value='${common.progrsSeq}'/>","progrmSeq":"<c:out value='${common.progrmSeq}'/>","progrmType":"<c:out value='${common.progrmType}'/>", "<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>" });
+			}else if("<c:out value='${common.progrmType}'/>"=="2"){
+				$("article").first().load("/ncts/distrauma/recvry2/progrs2/grpProgrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"<c:out value='${common.baseType[1].key() }'/>","progrsSeq":"<c:out value='${common.progrsSeq}'/>","progrmSeq":"<c:out value='${common.progrmSeq}'/>","progrmType":"<c:out value='${common.progrmType}'/>", "<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>" });
 			}
 		}else{
-			if("${common.progrmType}"=="1"){
-				$("article").first().load("/ncts/distrauma/recvry2/progrs2/progrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"${common.baseType[0].key() }","progrmSeq":"${common.progrmSeq}","progrmType":"${common.progrmType}", "${_csrf.parameterName}" : "${_csrf.token}" });
-			}else if("${common.progrmType}"=="2"){
-				$("article").first().load("/ncts/distrauma/recvry2/progrs2/grpProgrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"${common.baseType[0].key() }","progrmSeq":"${common.progrmSeq}","progrmType":"${common.progrmType}", "${_csrf.parameterName}" : "${_csrf.token}" });
+			if("<c:out value='${common.progrmType}'/>"=="1"){
+				$("article").first().load("/ncts/distrauma/recvry2/progrs2/progrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"<c:out value='${common.baseType[0].key() }'/>","progrmSeq":"<c:out value='${common.progrmSeq}'/>","progrmType":"<c:out value='${common.progrmType}'/>", "<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>" });
+			}else if("<c:out value='${common.progrmType}'/>"=="2"){
+				$("article").first().load("/ncts/distrauma/recvry2/progrs2/grpProgrs02.do",{"returnUrl":baseInfo.lUrl,"procType":"<c:out value='${common.baseType[0].key() }'/>","progrmSeq":"<c:out value='${common.progrmSeq}'/>","progrmType":"<c:out value='${common.progrmType}'/>", "<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>" });
 			}
 		}
 	}
@@ -81,9 +81,9 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" name="progrmType" id="progrmType"  value="<c:out value="${param.progrmType}"/>" />
-				<input type="hidden" id="searchKeyword2" name="searchKeyword2" value="<c:out value="${param.searchKeyword2}"/>" />
-				<input type="hidden" id="searchCondition2" name="searchCondition2" value="<c:out value="${param.searchCondition2}"/>" />
+				<input type="hidden" name="progrmType" id="progrmType"  value="<c:out value='${param.progrmType}'/>" />
+				<input type="hidden" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${param.searchKeyword2}'/>" />
+				<input type="hidden" id="searchCondition2" name="searchCondition2" value="<c:out value='${param.searchCondition2}'/>" />
 				
 				<div class="fL wp50">
 					<ul class="searchAreaBox">

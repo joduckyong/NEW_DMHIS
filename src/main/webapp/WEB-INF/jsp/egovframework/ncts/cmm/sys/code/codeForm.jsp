@@ -3,8 +3,8 @@
 
 $(function(){
 	var baseInfo = {
-			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
-			fUrl : "${pageInfo.MENU_DETAIL_URL }"
+			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>"
 	}	
 	
 	$.setValidation = function(){
@@ -80,7 +80,7 @@ $(function(){
 		
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" id="searchKeyword1" name="searchKeyword1" class="form-control" value="${param.searchKeyword1}"> 
+				<input type="hidden" id="searchKeyword1" name="searchKeyword1" class="form-control" value="<c:out value='${param.searchKeyword1}'/>"> 
 				<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/button.jsp" flush="false">
 					<jsp:param value="form"     name="formType"/>
 					<jsp:param value="1,2"     name="buttonYn"/>
@@ -112,13 +112,13 @@ $(function(){
 									<th scope="row">코드 </th>
 									<td>
 										<label class="input w250">
-											<input type="text" id="codeId" name="codeId" value="${result.CODE_ID}" >
+											<input type="text" id="codeId" name="codeId" value="<c:out value='${result.CODE_ID}'/>" >
 										</label>
 									</td>
 									<th scope="row">코드명 </th>
 									<td>
 										<label class="input w250">
-											<input type="text" id="codeIdNm" name="codeIdNm" value="${result.CODE_ID_NM}">
+											<input type="text" id="codeIdNm" name="codeIdNm" value="<c:out value='${result.CODE_ID_NM}'/>">
 										</label>
 									</td>
 								</tr>
@@ -126,7 +126,7 @@ $(function(){
 									<th scope="row">코드 설명 </th>
 									<td colspan="3">
 										<label class="input w500">
-											<input type="text" id="codeIdDc" name="codeIdDc" value="${result.CODE_ID_DC}">
+											<input type="text" id="codeIdDc" name="codeIdDc" value="<c:out value='${result.CODE_ID_DC}'/>">
 										</label>
 									</td>
 								</tr>
@@ -136,7 +136,7 @@ $(function(){
 										<div class="inline-group">
 											<c:forEach var="list" items="${codeMap.SYS01 }" varStatus="idx">
 												<label class="radio">
-													<input type="radio" value="${list.CODE }" name="useYn" ${result.USE_AT eq list.CODE or idx.first ? 'checked="checked"' :'' }><i></i>${list.CODE_NM }
+													<input type="radio" value="<c:out value='${list.CODE }'/>" name="useYn" <c:out value="${result.USE_AT eq list.CODE or idx.first ? 'checked=checked' :'' }"/>><i></i><c:out value="${list.CODE_NM }"/>
 												</label>
 											</c:forEach>
 										</div>

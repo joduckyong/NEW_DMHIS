@@ -10,9 +10,9 @@ $(function(){
 		}); */
 	
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/stat/record/stRecord001.do",
 			pop01: "/ncts/distrauma/dist/common/distListPopup01.do",
 			pop02: "/ncts/distrauma/risk2/common/recordRegisterListPopup.do"
@@ -265,10 +265,10 @@ $(function(){
 	<input type="hidden"  name="cstiSeq" value="" />
 	<input type="hidden"  name="familySeq" value="" />
 	<input type="hidden"  name="distSeq" value="" />
-	<input type="hidden" name="searchKeyword1" value="${param.searchKeyword1}">
-	<input type="hidden" name="distType" value="${param.distType}">
-	<input type="hidden" name="infectious" value="${param.infectious}">	
-	<input type="hidden" name="distTypeFrm" value="${param.distTypeFrm}">
+	<input type="hidden" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>">
+	<input type="hidden" name="distType" value="<c:out value='${param.distType}'/>">
+	<input type="hidden" name="infectious" value="<c:out value='${param.infectious}'/>">
+	<input type="hidden" name="distTypeFrm" value="<c:out value='${param.distTypeFrm}'/>">
 	<input type="hidden"  name="progrsSeq" value="" />
 	<input type="hidden"  name="registerSeq" value="" />
 </form>
@@ -283,11 +283,11 @@ $(function(){
 		<div class="search">
           	<form name="sForm" id="sForm" class="smart-form" method="post">
           		<input type="hidden" name="distPageType" value="B">
-				<input type="hidden" id="distSeq" name="distSeq" value="${param.distSeq}">
+				<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.distSeq}'/>">
 				<input type="hidden" id="cstiSeq" name="cstiSeq" value="">
-				<input type="hidden" id="distType" name="distType" value="${param.distType}">
-				<input type="hidden" id="registerSeq" name="registerSeq" value="${param.registerSeq}">
-				<input type="hidden" id="registerNo" name="registerNo" value="${param.registerNo}">
+				<input type="hidden" id="distType" name="distType" value="<c:out value='${param.distType}'/>">
+				<input type="hidden" id="registerSeq" name="registerSeq" value="<c:out value='${param.registerSeq}'/>">
+				<input type="hidden" id="registerNo" name="registerNo" value="<c:out value='${param.registerNo}'/>">
 				<div class="fL wp85">
 					<ul class="searchAreaBox">
 						<li class="smart-form ml5">
@@ -296,13 +296,13 @@ $(function(){
 						<li class="w200">
 							<div class="inline-group col">
 								<label class="radio">
-									<input type="radio" id="recordType01" name="recordType" value="" ${param.recordType eq '' or param.recordType eq null?'checked':'' }><i></i>전체
+									<input type="radio" id="recordType01" name="recordType" value="" <c:out value="${param.recordType eq '' or param.recordType eq null?'checked':'' }"/>><i></i>전체
 								</label>
 								<label class="radio">
-									<input type="radio" id="recordType02" name="recordType" value="01" ${param.recordType eq '01'?'checked':'' }><i></i>심리
+									<input type="radio" id="recordType02" name="recordType" value="01" <c:out value="${param.recordType eq '01'?'checked':'' }"/>><i></i>심리
 								</label>
 								<label class="radio">
-									<input type="radio" id="recordType03" name="recordType" value="02" ${param.recordType eq '02'?'checked':'' }><i></i>회복
+									<input type="radio" id="recordType03" name="recordType" value="02" <c:out value="${param.recordType eq '02'?'checked':'' }"/>><i></i>회복
 								</label>
 							</div>
 						</li>
@@ -310,8 +310,8 @@ $(function(){
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly="" class="form-control">
-							<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly="" class="form-control">
+							<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -322,7 +322,7 @@ $(function(){
 						    <label class="label">경험자</label>
 						</li>
 						<li class="w80">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${param.searchKeyword2}" readonly="" class="form-control">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${param.searchKeyword2}'/>" readonly="" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="registerSearchBtn">
@@ -335,12 +335,12 @@ $(function(){
 						<div class="selectDate">
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate01" value="${param.sDate01 }"/>
+	                                <input type="text" class="date inputcal"name="sDate01" value="<c:out value='${param.sDate01 }'/>"/>
 	                            </label>
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sHour01" value="${param.sHour01 }" class="onlyNum hh" maxlength="2"/>
+	                                <input type="text" name="sHour01" value="<c:out value='${param.sHour01 }'/>" class="onlyNum hh" maxlength="2"/>
 	                            </label>
 							</li>
 							<li class="ml5 mt7">
@@ -348,7 +348,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sMin01" value="${param.sMin01 }" class="onlyNum mm" maxlength="2"/>
+	                                <input type="text" name="sMin01" value="<c:out value='${param.sMin01 }'/>" class="onlyNum mm" maxlength="2"/>
 	                            </label>
 							</li>
 	                        <li class="ml5 mr5 mt7">
@@ -356,12 +356,12 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate02" value="${param.sDate02 }"/>
+	                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${param.sDate02 }'/>"/>
 	                            </label>
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sHour02" value="${param.sHour02 }" class="onlyNum hh" maxlength="2"/>
+	                                <input type="text" name="sHour02" value="<c:out value='${param.sHour02 }'/>" class="onlyNum hh" maxlength="2"/>
 	                            </label>
 							</li>
 							<li class="ml5 mt7">
@@ -369,7 +369,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sMin02" value="${param.sMin02 }" class="onlyNum mm" maxlength="2"/>
+	                                <input type="text" name="sMin02" value="<c:out value='${param.sMin02 }'/>" class="onlyNum mm" maxlength="2"/>
 	                            </label>
 							</li>
                         </div>
@@ -447,10 +447,10 @@ $(function(){
 												<c:when test="${list.RECORD_DETAIL_TYPE eq 'P' }">		<%--	경과 기록지 	--%>
 													<c:choose>
 															<c:when test="${list.CSTI_ABSENCE eq 'Y' }">
-															  ${list.CSTI_ROUND }(부재)
+																<c:out value="${list.CSTI_ROUND }"/>(부재)
 															 </c:when>
 															 <c:otherwise>
-															  ${list.CSTI_ROUND }
+																 <c:out value="${list.CSTI_ROUND }"/>
 															 </c:otherwise>
 													</c:choose>
 												</c:when>
@@ -460,7 +460,7 @@ $(function(){
 													<c:if test="${list.MNTRNG_TYPE eq '03'}">상시</c:if>
 												</c:when>
 												<c:when test="${list.RECORD_DETAIL_TYPE eq '01' }">	<%--	프로그램 진행 	--%>
-													${list.PROGRS_SN}
+													<c:out value="${list.PROGRS_SN}"/>
 												</c:when>
 												<c:otherwise>		<%--	모니터링 진행 	--%>
 													<c:if test="${list.PROGRS_MNTRNG_TYPE eq '01'}">모니터링-1개월</c:if>
@@ -472,12 +472,12 @@ $(function(){
 										</td>
 										<td>${list.RECORD_DE } 
 											<c:if test="${not empty list.RECORD_END_DE}">
-												~ ${list.RECORD_END_DE }
+												~ <c:out value="${list.RECORD_END_DE }"/>
 											</c:if>
 										</td>
-										<td>${list.BEGIN_TIME_HOUR }:${list.BEGIN_TIME_MIN}</td>
-										<td>${list.END_TIME_HOUR }:${list.END_TIME_MIN}</td>
-										<td>${list.REGISTER_REL_TXT }</td>
+										<td><c:out value="${list.BEGIN_TIME_HOUR }"/>:<c:out value="${list.BEGIN_TIME_MIN}"/></td>
+										<td><c:out value="${list.END_TIME_HOUR }"/>:<c:out value="${list.END_TIME_MIN}"/></td>
+										<td><c:out value="${list.REGISTER_REL_TXT }"/></td>
 										<td>
 											<c:choose>
 												<c:when test="${list.RECORD_TYPE eq '00' }">
@@ -507,7 +507,7 @@ $(function(){
 													모니터링 
 												</c:when>			
 												<c:otherwise>
-													${list.RESULT_TXT }
+													<c:out value="${list.RESULT_TXT }"/>
 												</c:otherwise>
 											</c:choose>								
 										</td>
@@ -515,12 +515,12 @@ $(function(){
 										<td>
 											<c:choose>
 												<c:when test="${list.RECORD_TYPE eq '00' or list.RECORD_TYPE eq '01'}">
-													<button class="btn btn-primary col ubiReport01" type="button" style="padding: 7px 13px;" data-csti-seq="${list.RECORD_SEQ }" data-dist-seq="${list.DIST_SEQ }" data-dist-type="${list.DIST_TYPE }" data-dist-frm="${list.DIST_TYPE_FRM }" data-family-seq="${list.FAMILY_SEQ }" data-record-detail-type="${list.RECORD_DETAIL_TYPE }">
+													<button class="btn btn-primary col ubiReport01" type="button" style="padding: 7px 13px;" data-csti-seq="<c:out value='${list.RECORD_SEQ }'/>" data-dist-seq="<c:out value='${list.DIST_SEQ }'/>" data-dist-type="<c:out value='${list.DIST_TYPE }'/>" data-dist-frm="<c:out value='${list.DIST_TYPE_FRM }'/>" data-family-seq="<c:out value='${list.FAMILY_SEQ }'/>" data-record-detail-type="<c:out value='${list.RECORD_DETAIL_TYPE }'/>">
 														<i class="fa fa-search" title="리포트"></i>리포트
 													</button>
 												</c:when>
 												<c:when test="${list.RECORD_TYPE eq '02' }">
-													<button class="btn btn-primary col ubiReport02" type="button" style="padding: 7px 13px;" data-progrs-seq="${list.RECORD_SEQ }" data-progrm-type="${list.PROGRM_TYPE}" data-dist-type="${list.DIST_TYPE }" data-dist-frm="${list.DIST_TYPE_FRM }" data-family-seq="${list.FAMILY_SEQ }" data-record-detail-type="${list.RECORD_DETAIL_TYPE }">
+													<button class="btn btn-primary col ubiReport02" type="button" style="padding: 7px 13px;" data-progrs-seq="<c:out value='${list.RECORD_SEQ }'/>" data-progrm-type="<c:out value='${list.PROGRM_TYPE}'/>" data-dist-type="<c:out value='${list.DIST_TYPE }'/>" data-dist-frm="<c:out value='${list.DIST_TYPE_FRM }'/>" data-family-seq="<c:out value='${list.FAMILY_SEQ }'/>" data-record-detail-type="<c:out value='${list.RECORD_DETAIL_TYPE }'/>">
 														<i class="fa fa-search" title="리포트"></i>리포트
 													</button>
 												</c:when>

@@ -4,9 +4,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/cmm/sys/dept/deptCenterList.do",
 			fUrl : "/ncts/cmm/sys/dept/deptCenterForm.do",
 			dUrl : "/ncts/cmm/sys/dept/deptCenterProcess.do"
@@ -99,9 +99,9 @@ $(function(){
 		
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" name="searchKeyword2" class="form-control" value="${param.searchKeyword2}"> 
-				<input type="hidden" name="searchKeyword3" class="form-control" value="${param.searchKeyword3}"> 
-				<input type="hidden" name="searchKeyword4" class="form-control" value="${param.searchKeyword4}"> 
+				<input type="hidden" name="searchKeyword2" class="form-control" value="<c:out value='${param.searchKeyword2}'/>"> 
+				<input type="hidden" name="searchKeyword3" class="form-control" value="<c:out value='${param.searchKeyword3}'/>"> 
+				<input type="hidden" name="searchKeyword4" class="form-control" value="<c:out value='${param.searchKeyword4}'/>"> 
 				<input type="hidden" name="deptCd" id="deptCd"  value="">
 				<div class="fL wp50">
 					<ul class="searchAreaBox">
@@ -111,7 +111,7 @@ $(function(){
 							    <label class="label">센터명</label>
 							</li>
 							<li class="w150 ml5">
-								<input id="searchKeyword1" name="searchKeyword1" class="form-control" value="${param.searchKeyword1}"> 
+								<input id="searchKeyword1" name="searchKeyword1" class="form-control" value="<c:out value='${param.searchKeyword1}'/>"> 
 							</li>
 							<li class="ml10">
 								<button class="btn btn-primary searchReset" type="button" id="searchBtn"><i class="fa fa-search"></i> 검색</button>
@@ -166,10 +166,10 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
-									<td class="invisible"><input type="checkbox" class="index" value="${list.DEPT_CD }"></td>
-									<td>${list.DEPT_CD }</td>
-									<td>${list.DEPT_NM }</td>
-									<td>${list.USE_AT }</td>
+									<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.DEPT_CD }'/>"></td>
+									<td><c:out value="${list.DEPT_CD }"/></td>
+									<td><c:out value="${list.DEPT_NM }"/></td>
+									<td><c:out value="${list.USE_AT }"/></td>
 								</tr>
 							</c:forEach>
 						</tbody>

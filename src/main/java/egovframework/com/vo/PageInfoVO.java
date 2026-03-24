@@ -36,6 +36,7 @@ public class PageInfoVO extends PaginationInfo{
 	private String userId;
 	private String userNm;
 	private String registerNo;
+	private String pRegisterNo;
 	private String registerNm;
 	private String registerSeq;
 	private String familySeq;
@@ -459,6 +460,13 @@ public class PageInfoVO extends PaginationInfo{
 		this.registerNo = registerNo;
 	}
 
+	public String getpRegisterNo() {
+		return pRegisterNo;
+	}
+	public void setpRegisterNo(String pRegisterNo) {
+		this.pRegisterNo = pRegisterNo;
+	}
+	
 	public PageInfoVO() {
 		super();
 		setCurrentPageNo(1);

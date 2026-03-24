@@ -3,9 +3,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/research/researchRespondResultPopup.do",
 			pUrl : "/ncts/research/researchRespondEvalProc.do",
 	}
@@ -136,17 +136,17 @@ $(function(){
 		<!-- Search 영역 시작 -->
 	    <div class="search" style="display:none;">
 			<form name="sForm" id="sForm" method="post">
-	        	<input type="hidden" name="respondSeq" id="respondSeq" value="${!empty result.RESPOND_SEQ ? result.RESPOND_SEQ : param.respondSeq}">
-	        	<input type="hidden" name="researchRegistSeq" id="researchRegistSeq" value="${!empty result.RESEARCH_REGIST_SEQ ? result.RESEARCH_REGIST_SEQ : param.researchRegistSeq}">
-	        	<input type="hidden" name="researchRegistSet" id="researchRegistSet" value="${!empty result.RESEARCH_REGIST_SET ? result.RESEARCH_REGIST_SET : param.researchRegistSet}">
-	        	<input type="hidden" name="evalGubun" id="evalGubun" value="${param.evalGubun }">
-	        	<input type="hidden" name="pageType" id="pageType" value="${param.pageType }">
-		        <input type="hidden" name="cstiSeq" id="cstiSeq" value="${param.cstiSeq }">
-		        <input type="hidden" name="importSn" id="importSn" value="${param.importSn }">
-		        <input type="hidden" name="registerSeq" id="registerSeq" value="${param.registerSeq }">	        	
-		        <input type="hidden" name="progrmSeq" id="progrmSeq" value="${param.progrmSeq }">
-		        <input type="hidden" name="progrmGubun" id="progrmGubun" value="${param.progrmGubun }">
-		        <input type="hidden" name="centerCd" id="centerCd" value="${param.centerCd }">
+	        	<input type="hidden" name="respondSeq" id="respondSeq" value="<c:out value='${!empty result.RESPOND_SEQ ? result.RESPOND_SEQ : param.respondSeq}'/>">
+	        	<input type="hidden" name="researchRegistSeq" id="researchRegistSeq" value="<c:out value='${!empty result.RESEARCH_REGIST_SEQ ? result.RESEARCH_REGIST_SEQ : param.researchRegistSeq}'/>">
+	        	<input type="hidden" name="researchRegistSet" id="researchRegistSet" value="<c:out value='${!empty result.RESEARCH_REGIST_SET ? result.RESEARCH_REGIST_SET : param.researchRegistSet}'/>">
+	        	<input type="hidden" name="evalGubun" id="evalGubun" value="<c:out value='${param.evalGubun }'/>">
+	        	<input type="hidden" name="pageType" id="pageType" value="<c:out value='${param.pageType }'/>">
+		        <input type="hidden" name="cstiSeq" id="cstiSeq" value="<c:out value='${param.cstiSeq }'/>">
+		        <input type="hidden" name="importSn" id="importSn" value="<c:out value='${param.importSn }'/>">
+		        <input type="hidden" name="registerSeq" id="registerSeq" value="<c:out value='${param.registerSeq }'/>">
+		        <input type="hidden" name="progrmSeq" id="progrmSeq" value="<c:out value='${param.progrmSeq }'/>">
+		        <input type="hidden" name="progrmGubun" id="progrmGubun" value="<c:out value='${param.progrmGubun }'/>">
+		        <input type="hidden" name="centerCd" id="centerCd" value="<c:out value='${param.centerCd }'/>">
 	            
 	            <jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
 	        </form>
@@ -172,10 +172,10 @@ $(function(){
 							<li><a href="javascript:void(0);" class="evalTab" data-url="/ncts/research/researchGad7.do" data-eval-nm="GAD-7">GAD-7</a></li>
 							<li><a href="javascript:void(0);" class="evalTab" data-url="/ncts/research/researchPhq15.do" data-eval-nm="PHQ-15">PHQ-15</a></li>
 							
-							<c:if test="${param.researchRegistSet ne '16' && param.researchRegistSet ne '17' && param.researchRegistSet ne '19' && param.researchRegistSet ne '22' && param.researchRegistSet ne '23' && param.researchRegistSet ne '24' && param.researchRegistSet ne '25' && param.researchRegistSet ne '26' && param.researchRegistSet ne '27' && param.researchRegistSet ne '28'}">
+							<c:if test="${param.researchRegistSet ne '16' && param.researchRegistSet ne '17' && param.researchRegistSet ne '19' && param.researchRegistSet ne '22' && param.researchRegistSet ne '23' && param.researchRegistSet ne '24' && param.researchRegistSet ne '25' && param.researchRegistSet ne '26' && param.researchRegistSet ne '27' && param.researchRegistSet ne '28' && param.researchRegistSet ne '38'}">
 								<li><a href="javascript:void(0);" class="evalTab" data-url="/ncts/research/researchP4.do" data-eval-nm="P4">P4</a></li>
 							</c:if>
-							<c:if test="${param.researchRegistSet eq '3' || param.researchRegistSet eq '10' || param.researchRegistSet eq '11' || param.researchRegistSet eq '16' || param.researchRegistSet eq '17' || param.researchRegistSet eq '19' || param.researchRegistSet eq '22' || param.researchRegistSet eq '23' || param.researchRegistSet eq '24' || param.researchRegistSet eq '25' || param.researchRegistSet eq '26' || param.researchRegistSet eq '27' || param.researchRegistSet eq '28'}">
+							<c:if test="${param.researchRegistSet eq '3' || param.researchRegistSet eq '10' || param.researchRegistSet eq '11' || param.researchRegistSet eq '16' || param.researchRegistSet eq '17' || param.researchRegistSet eq '19' || param.researchRegistSet eq '22' || param.researchRegistSet eq '23' || param.researchRegistSet eq '24' || param.researchRegistSet eq '25' || param.researchRegistSet eq '26' || param.researchRegistSet eq '27' || param.researchRegistSet eq '28' || param.researchRegistSet eq '38'}">
 								<li><a href="javascript:void(0);" class="evalTab" data-url="/ncts/research/researchMbiGs.do" data-eval-nm="MBI-GS">MBI-GS</a></li>
 							</c:if>
 							<c:if test="${param.researchRegistSet eq '16' || param.researchRegistSet eq '17' || param.researchRegistSet eq '19' || param.researchRegistSet eq '22' || param.researchRegistSet eq '23' || param.researchRegistSet eq '24' || param.researchRegistSet eq '25' || param.researchRegistSet eq '26' || param.researchRegistSet eq '27' || param.researchRegistSet eq '28'}">

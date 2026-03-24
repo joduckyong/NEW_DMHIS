@@ -31,11 +31,9 @@ public class ScpDbCode {
 			
 		} catch (ScpDbAgentException e1) {
 			LOGGER.debug(e1.getMessage());
-		    e1.printStackTrace();
 	    }
 		catch (Exception e) {
 			LOGGER.debug(e.getMessage());
-			e.printStackTrace();      
 		}
 		
 		return value;

@@ -32,12 +32,12 @@
 						<tbody id="detailBody">
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
-									<td style="text-align:left">${list.MENU_NM}</td>
-									<td>${list.READ_AT}</td>
-									<td>${list.INSERT_AT}</td>
-									<td>${list.UPDATE_AT}</td>
-									<td>${list.DELETE_AT}</td>
-									<td>${list.EXCEL_AT}</td>
+									<td style="text-align:left"><c:out value="${list.MENU_NM}"/></td>
+									<td><c:out value="${list.READ_AT}"/></td>
+									<td><c:out value="${list.INSERT_AT}"/></td>
+									<td><c:out value="${list.UPDATE_AT}"/></td>
+									<td><c:out value="${list.DELETE_AT}"/></td>
+									<td><c:out value="${list.EXCEL_AT}"/></td>
 								</tr
 							</c:forEach>
 						</tbody>

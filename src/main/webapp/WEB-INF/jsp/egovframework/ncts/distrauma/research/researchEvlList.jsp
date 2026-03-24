@@ -28,11 +28,11 @@ $(function(){
 	var excelPg = 0;
 	
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
-			fUrl : "${pageInfo.MENU_DETAIL_URL }",
+			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
 			dUrl : "/ncts/distrauma/research/researchEvlManageProc.do",
 			excel: "/ncts/distrauma/research/researchExcelDownload.do",
 			pop01: "/ncts/distrauma/dist/common/distListPopup01.do",
@@ -590,8 +590,8 @@ $(document).on("change keyup", "#searchKeyword4", function() {
 <form name="cForm" id="cForm" method="post">
 	<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
 	<input type="hidden"  name="oriRegisterSeq" value="" />
-	<input type="hidden"  name="registerSeq" value="${param.registerSeq}" />
-	<input type="hidden"  name="registerNo" value="${param.registerNo}" />
+	<input type="hidden"  name="registerSeq" value="<c:out value='${param.registerSeq}'/>" />
+	<input type="hidden"  name="registerNo" value="<c:out value='${param.registerNo}'/>" />
 	<input type="hidden"  name="dataType" value="" />
 	<input type="hidden"  name="evalSeq" value="" />
 	<input type="hidden"  name="evalSet" value="" />
@@ -608,9 +608,9 @@ $(document).on("change keyup", "#searchKeyword4", function() {
           	<form name="sForm" id="sForm" method="post">
 				<input type="hidden" id="pageType" name="pageType" value="distrauma">
 				<input type="hidden" id="evalSeq" name="evalSeq" value="">
-				<input type="hidden" id="evalTy" name="evalTy" value="${param.evalTy}">
-				<input type="hidden" id="researchRegistSet" name="researchRegistSet" value="${param.researchRegistSet}">
-				<input type="hidden" id="importSn" name="importSn" value="${param.importSn}">
+				<input type="hidden" id="evalTy" name="evalTy" value="<c:out value='${param.evalTy}'/>">
+				<input type="hidden" id="researchRegistSet" name="researchRegistSet" value="<c:out value='${param.researchRegistSet}'/>">
+				<input type="hidden" id="importSn" name="importSn" value="<c:out value='${param.importSn}'/>">
 				<input type="hidden" id="oriRegisterSeq" name="oriRegisterSeq" value="" />
 				<input type="hidden" id="excelPageNm" name="excelPageNm" value="" />
 				<c:set var="firstValue" value="" />
@@ -625,18 +625,18 @@ $(document).on("change keyup", "#searchKeyword4", function() {
 						</c:choose>
 					</c:forEach>
 					
-				<input type="hidden" id="excelFileNm" name="excelFileNm" value="${firstValue}" />
-				<input type="hidden" id="distManageNm" name="distManageNm" value="${param.distManageNm }" />
+				<input type="hidden" id="excelFileNm" name="excelFileNm" value="<c:out value='${firstValue}'/>" />
+				<input type="hidden" id="distManageNm" name="distManageNm" value="<c:out value='${param.distManageNm }'/>" />
 				<div class="fL wp70">
 					<ul class="searchAreaBox">
 						<li class="smart-form">
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="hidden" id="distSeq" name="distSeq" value="${param.distSeq}">
-							<input type="hidden" id="centerCd" name="centerCd" value="${param.centerCd}">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
-							<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
+							<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.distSeq}'/>">
+							<input type="hidden" id="centerCd" name="centerCd" value="<c:out value='${param.centerCd}'/>">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
+							<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -647,9 +647,9 @@ $(document).on("change keyup", "#searchKeyword4", function() {
 						    <label class="label">경험자</label>
 						</li>
 						<li class="w80">
-							<input type="hidden" id="registerSeq" name="registerSeq" value="${param.registerSeq}">
-							<input type="hidden" id="registerNo" name="registerNo" value="${not empty param.registerSeq ? param.registerNo:''}">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${not empty param.registerSeq ? param.searchKeyword2:''}" readonly class="form-control">
+							<input type="hidden" id="registerSeq" name="registerSeq" value="<c:out value='${param.registerSeq}'/>">
+							<input type="hidden" id="registerNo" name="registerNo" value="<c:out value='${not empty param.registerSeq ? param.registerNo:""}'/>">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${not empty param.registerSeq ? param.searchKeyword2:""}'/>" readonly class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="registerSearchBtn">
@@ -660,7 +660,7 @@ $(document).on("change keyup", "#searchKeyword4", function() {
 						    <label class="label">작성자</label>
 						</li>
 						<li class="w80">
-							<input type="text" id="searchKeyword5" name="searchKeyword5" value="${param.searchKeyword5}" class="form-control">
+							<input type="text" id="searchKeyword5" name="searchKeyword5" value="<c:out value='${param.searchKeyword5}'/>" class="form-control">
 						</li>
 						<li class="ml10">
 							<button class="btn btn-primary searchResetBtn" id="searchBtn" type="button"><i class="fa fa-search"></i> 검색</button>
@@ -727,21 +727,21 @@ $(document).on("change keyup", "#searchKeyword4", function() {
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr class="">
 									<td class="invisible">
-										<input type="checkbox" class="index" value="${list.EVAL_SEQ }">
-										<input type="hidden" name="registerSeq" value="${list.REGISTER_SEQ }">
-										<input type="hidden" name="registerNo" value="${list.REGISTER_NO }">
-										<input type="hidden" name="evalTy" value="${list.EVAL_TY }">
-										<input type="hidden" name="dataType" value="${list.DATA_TYPE }">
-										<input type="hidden" name="researchRegistSeq" value="${list.RESEARCH_REGIST_SEQ }">
-										<input type="hidden" name="researchRegistSet" value="${list.RESEARCH_REGIST_SET }">
-										<input type="hidden" name="importSn" value="${list.IMPORT_SN }">
+										<input type="checkbox" class="index" value="<c:out value='${list.EVAL_SEQ }'/>">
+										<input type="hidden" name="registerSeq" value="<c:out value='${list.REGISTER_SEQ }'/>">
+										<input type="hidden" name="registerNo" value="<c:out value='${list.REGISTER_NO }'/>">
+										<input type="hidden" name="evalTy" value="<c:out value='${list.EVAL_TY }'/>">
+										<input type="hidden" name="dataType" value="<c:out value='${list.DATA_TYPE }'/>">
+										<input type="hidden" name="researchRegistSeq" value="<c:out value='${list.RESEARCH_REGIST_SEQ }'/>">
+										<input type="hidden" name="researchRegistSet" value="<c:out value='${list.RESEARCH_REGIST_SET }'/>">
+										<input type="hidden" name="importSn" value="<c:out value='${list.IMPORT_SN }'/>">
 									</td>
-									<td>${list.REGISTER_NO }</td>
-									<td>${list.REGISTER_NM }</td>
-									<td>${list.EVAL_DE }</td>
-									<td>${list.EVAL_TY_NM eq '불러오기' ? list.EVAL_TY_NM : '문항별<br>직접입력'}</td>
+									<td><c:out value="${list.REGISTER_NO }"/></td>
+									<td><c:out value="${list.REGISTER_NM }"/></td>
+									<td><c:out value="${list.EVAL_DE }"/></td>
+									<td><c:out value="${list.EVAL_TY_NM eq '불러오기' ? list.EVAL_TY_NM : '문항별<br>직접입력'}"/></td>
 									<td><button type="button" class="btn btn-primary ml2 mb5 pdfSendBtn"><i class="fa fa-search"></i> 확인</button></td>
-									<td>${fn:replace(fn:replace(fn:replace(fn:replace(fn:replace(fn:replace(list.CNNC_RESULT_F, 'N', '초기'), 'P', '경과'), 'M', '모니터링'), '01', '6'), '02', '12개'), '03', '상시') }</td>
+									<td><c:out value="${fn:replace(fn:replace(fn:replace(fn:replace(fn:replace(fn:replace(list.CNNC_RESULT_F, 'N', '초기'), 'P', '경과'), 'M', '모니터링'), '01', '6'), '02', '12개'), '03', '상시') }"/></td>
 									<td>
 										<button type="button" class="btn btn-primary ml2 mb5 cnncOpenBtn"><i class="fa fa-link"></i> 연결</button>
 										<span class="separator">/</span>
@@ -775,18 +775,18 @@ $(document).on("change keyup", "#searchKeyword4", function() {
 		<!-- 수동 가져오기 검색 -->
 		<div class="search" style="margin-top:20px !important">
           	<form name="maform" id="maform" method="post">
-				<input type="hidden" name="registerSeq" value="${param.registerSeq}">
-				<input type="hidden" name="registerNo" value="${param.registerNo}">
-				<input type="hidden" name="centerCd" value="${param.centerCd}">
-				<input type="hidden" name="distSeq" value="${param.distSeq}">
-				<input type="hidden" name="registerHp1" value="${param.registerHp1}">
+				<input type="hidden" name="registerSeq" value="<c:out value='${param.registerSeq}'/>">
+				<input type="hidden" name="registerNo" value="<c:out value='${param.registerNo}'/>">
+				<input type="hidden" name="centerCd" value="<c:out value='${param.centerCd}'/>">
+				<input type="hidden" name="distSeq" value="<c:out value='${param.distSeq}'/>">
+				<input type="hidden" name="registerHp1" value="<c:out value='${param.registerHp1}'/>">
 				<div class="fL wp70">
 					<ul class="searchAreaBox">
 						<li class="smart-form">
 						    <label class="label">url명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword6" name="searchKeyword6" value="<c:out value="${param.searchKeyword6}"/>" class="form-control">
+							<input type="text" id="searchKeyword6" name="searchKeyword6" value="<c:out value='${param.searchKeyword6}'/>" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="urlSearchBtn">

@@ -3,11 +3,11 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
-			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
-			fUrl : "${pageInfo.MENU_DETAIL_URL }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
 			pop01: "/ncts/recvry2/onlinesojin/progrmListPopup.do",
 			pop02 : "/ncts/stat/recvry2n/risk2RegistListPopup2.do",
 			excel : "/ncts/stat/common/statExcelDownload.do",
@@ -30,7 +30,7 @@ $(function(){
 			url				: "/ncts/recvry2/onlinesojin/recordSelSojinMiddleCode.do",
 			data			: {
 								recordLargeCd : $(obj).find("option:selected").val(),
-								"${_csrf.parameterName}" : "${_csrf.token}"
+								"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
 			},
 			dataType		: 'json',
 			success			: function(data) {
@@ -184,7 +184,7 @@ $(function(){
 										<option value="">전체</option>
 										<c:forEach var="center" items="${centerList }" varStatus="idx">
 											<c:if test="${center.DEPT_CD ne '20000000' and center.DEPT_CD ne '40000000' }">
-												<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
+												<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
 											</c:if>
 										</c:forEach>
 									</select> <i></i>
@@ -203,7 +203,7 @@ $(function(){
 								<select id="distCd" name="distCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS124 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.distCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.distCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -214,7 +214,7 @@ $(function(){
 								<select id="recordLargeCd" name="recordLargeCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS119 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.recordLargeCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.recordLargeCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -225,7 +225,7 @@ $(function(){
 								<select id="recordMiddleCd" name="recordMiddleCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS120 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.recordMiddleCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.recordMiddleCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -234,7 +234,7 @@ $(function(){
 							</li>
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate01" value="${paginationInfo.sDate01 }"/>
+	                                <input type="text" class="date inputcal"name="sDate01" value="<c:out value='${paginationInfo.sDate01 }'/>"/>
 	                            </label>
 	                        </li>
 	                        <li class="ml5 mr5 mt7">
@@ -242,7 +242,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate02" value="${paginationInfo.sDate02 }"/>
+	                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${paginationInfo.sDate02 }'/>"/>
 	                            </label>
 	                        </li>
                         </div>
@@ -251,9 +251,9 @@ $(function(){
 							    <label class="label">프로그램</label>   
 							</li>
 							<li class="w150">
-								<input type="text" id="searchKeyword1" name="searchKeyword1" value="${paginationInfo.progrmNm }" readonly="" class="form-control">
-								<input type="hidden" id="progrmNm" name="progrmNm" value="${paginationInfo.progrmNm }" class="form-control">
-								<input type="hidden" id="progrmSeq" name="progrmSeq" value="${paginationInfo.progrmSeq }" class="form-control">
+								<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${paginationInfo.progrmNm }'/>" readonly="" class="form-control">
+								<input type="hidden" id="progrmNm" name="progrmNm" value="<c:out value='${paginationInfo.progrmNm }'/>" class="form-control">
+								<input type="hidden" id="progrmSeq" name="progrmSeq" value="<c:out value='${paginationInfo.progrmSeq }'/>" class="form-control">
 							</li>
 							<li class="ml-1">
 								<button class="btn btn-default" type="button" id="progrmSearchBtn">
@@ -267,7 +267,7 @@ $(function(){
 								<select id="recordClosingTypeCd" name="recordClosingTypeCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS123 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.recordClosingTypeCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.recordClosingTypeCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -278,7 +278,7 @@ $(function(){
 								<select id="recordTypeCd" name="recordTypeCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS121 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.recordTypeCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.recordTypeCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -289,7 +289,7 @@ $(function(){
 								<select id="rangeTypeCd" name="rangeTypeCd" class="form-control">
 									<option value="all">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS131 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.rangeTypeCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.rangeTypeCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -302,7 +302,7 @@ $(function(){
 								<select id="applcntJobCd" name="applcntJobCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.DMH24 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.applcntJobCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.applcntJobCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -313,20 +313,20 @@ $(function(){
 								<select id="emcTypeCd" name="emcTypeCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.NCTS130 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.emcTypeCd ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.emcTypeCd ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
 							<li class="w150 ml5">
-								<input type="text" id="emcNm" name="emcNm" value="${paginationInfo.emcNm }" class="form-control">
+								<input type="text" id="emcNm" name="emcNm" value="<c:out value='${paginationInfo.emcNm }'/>" class="form-control">
 							</li>
 							<li class="smart-form ml5">
 							    <label class="label">내담자</label>   
 							</li>
 							<li class="w150">
-								<input type="text" id="searchKeyword2" name="searchKeyword2" value="${paginationInfo.applcntNm }" readonly="" class="form-control">
-								<input type="hidden" id="applcntNm" name="applcntNm" value="${paginationInfo.applcntNm }" class="form-control">
-								<input type="hidden" id="applcntSeq" name="applcntSeq" value="${paginationInfo.applcntSeq }" class="form-control">
+								<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${paginationInfo.applcntNm }'/>" readonly="" class="form-control">
+								<input type="hidden" id="applcntNm" name="applcntNm" value="<c:out value='${paginationInfo.applcntNm }'/>" class="form-control">
+								<input type="hidden" id="applcntSeq" name="applcntSeq" value="<c:out value='${paginationInfo.applcntSeq }'/>" class="form-control">
 							</li>
 							<li class="ml-1">
 								<button class="btn btn-default" type="button" id="registerSearch">
@@ -339,7 +339,7 @@ $(function(){
 							<li class="w150">
 								<select id="progrsSnType" name="progrsSnType" class="form-control">
 									<c:forEach var="list" items="${codeMap.NCTS132 }" varStatus="idx">
-										<option value="${list.CODE}" ${list.CODE eq paginationInfo.progrsSnType ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
+										<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq paginationInfo.progrsSnType ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -477,82 +477,82 @@ $(function(){
 									<tr>
 										<th rowspan="12">전체재난</th>
 										<th>계</th>
-										<td>${not empty resultAllTotal.PROGRM_REGIST_ALL ? resultAllTotal.PROGRM_REGIST_ALL : 0}</td>
-										<td>${not empty resultAllTotal.PROGRM_REGIST1 ? resultAllTotal.PROGRM_REGIST1 : 0}</td>
-										<td>${not empty resultAllTotal.PROGRM_REGIST2 ? resultAllTotal.PROGRM_REGIST2 : 0}</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL_ALL ? resultAllTotal.SOJIN_CNSL_ALL : 0}</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL1 ? resultAllTotal.SOJIN_CNSL1 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL2 ? resultAllTotal.SOJIN_CNSL2 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_EDU_ALL ? resultAllTotal.SOJIN_EDU_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_EDU1 ? resultAllTotal.SOJIN_EDU1 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_EDU2 ? resultAllTotal.SOJIN_EDU2 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_PROGRM_ALL ? resultAllTotal.SOJIN_PROGRM_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_PROGRM1 ? resultAllTotal.SOJIN_PROGRM1 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_PROGRM2 ? resultAllTotal.SOJIN_PROGRM2 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL_MNTRNG_ALL ? resultAllTotal.SOJIN_CNSL_MNTRNG_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL_MNTRNG1 ? resultAllTotal.SOJIN_CNSL_MNTRNG1 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL_MNTRNG2 ? resultAllTotal.SOJIN_CNSL_MNTRNG2 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL_MNTRNG3 ? resultAllTotal.SOJIN_CNSL_MNTRNG3 : 0 }</td>
-										<td>${not empty resultAllTotal.SOJIN_CNSL_MNTRNG4 ? resultAllTotal.SOJIN_CNSL_MNTRNG4 : 0 }</td>
-										<td>${not empty resultAllTotal.MEDICAL_EQUIPMENT_ALL ? resultAllTotal.MEDICAL_EQUIPMENT_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.MEDICAL_EQUIPMENT1 ? resultAllTotal.MEDICAL_EQUIPMENT1 : 0 }</td>
-										<td>${not empty resultAllTotal.MEDICAL_EQUIPMENT2 ? resultAllTotal.MEDICAL_EQUIPMENT2 : 0 }</td>
-										<td>${not empty resultAllTotal.MEDICAL_EQUIPMENT3 ? resultAllTotal.MEDICAL_EQUIPMENT3 : 0 }</td>
+										<td><c:out value="${not empty resultAllTotal.PROGRM_REGIST_ALL ? resultAllTotal.PROGRM_REGIST_ALL : 0}"/></td>
+										<td><c:out value="${not empty resultAllTotal.PROGRM_REGIST1 ? resultAllTotal.PROGRM_REGIST1 : 0}"/></td>
+										<td><c:out value="${not empty resultAllTotal.PROGRM_REGIST2 ? resultAllTotal.PROGRM_REGIST2 : 0}"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL_ALL ? resultAllTotal.SOJIN_CNSL_ALL : 0}"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL1 ? resultAllTotal.SOJIN_CNSL1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL2 ? resultAllTotal.SOJIN_CNSL2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_EDU_ALL ? resultAllTotal.SOJIN_EDU_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_EDU1 ? resultAllTotal.SOJIN_EDU1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_EDU2 ? resultAllTotal.SOJIN_EDU2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_PROGRM_ALL ? resultAllTotal.SOJIN_PROGRM_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_PROGRM1 ? resultAllTotal.SOJIN_PROGRM1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_PROGRM2 ? resultAllTotal.SOJIN_PROGRM2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL_MNTRNG_ALL ? resultAllTotal.SOJIN_CNSL_MNTRNG_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL_MNTRNG1 ? resultAllTotal.SOJIN_CNSL_MNTRNG1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL_MNTRNG2 ? resultAllTotal.SOJIN_CNSL_MNTRNG2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL_MNTRNG3 ? resultAllTotal.SOJIN_CNSL_MNTRNG3 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.SOJIN_CNSL_MNTRNG4 ? resultAllTotal.SOJIN_CNSL_MNTRNG4 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.MEDICAL_EQUIPMENT_ALL ? resultAllTotal.MEDICAL_EQUIPMENT_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.MEDICAL_EQUIPMENT1 ? resultAllTotal.MEDICAL_EQUIPMENT1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.MEDICAL_EQUIPMENT2 ? resultAllTotal.MEDICAL_EQUIPMENT2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.MEDICAL_EQUIPMENT3 ? resultAllTotal.MEDICAL_EQUIPMENT3 : 0 }"/></td>
 										<td>0</td>
-										<td>${not empty resultAllTotal.DMHIS_STAT1_ALL ? resultAllTotal.DMHIS_STAT1_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.DMHIS_STAT1 ? resultAllTotal.DMHIS_STAT1 : 0 }</td>
-										<td>${not empty resultAllTotal.CLOSING_TYPE_ALL ? resultAllTotal.CLOSING_TYPE_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.CONTINUE1 ? resultAllTotal.CONTINUE1 : 0 }</td>
-										<td>${not empty resultAllTotal.CLOSING_TYPE3 ? resultAllTotal.CLOSING_TYPE3 : 0 }</td>
-										<td>${not empty resultAllTotal.CLOSING_TYPE1 ? resultAllTotal.CLOSING_TYPE1 : 0 }</td>
-										<td>${not empty resultAllTotal.CLOSING_TYPE2 ? resultAllTotal.CLOSING_TYPE2 : 0 }</td>
-										<td>${not empty resultAllTotal.CLOSING_AGREE1 ? resultAllTotal.CLOSING_AGREE1 : 0 }</td>
-										<td>${not empty resultAllTotal.EMC_ALL ? resultAllTotal.EMC_ALL : 0 }</td>
-										<td>${not empty resultAllTotal.EMC1 ? resultAllTotal.EMC1 : 0 }</td>
-										<td>${not empty resultAllTotal.EMC2 ? resultAllTotal.EMC2 : 0 }</td>
-										<td>${not empty resultAllTotal.EMC3 ? resultAllTotal.EMC3 : 0 }</td>
+										<td><c:out value="${not empty resultAllTotal.DMHIS_STAT1_ALL ? resultAllTotal.DMHIS_STAT1_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.DMHIS_STAT1 ? resultAllTotal.DMHIS_STAT1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.CLOSING_TYPE_ALL ? resultAllTotal.CLOSING_TYPE_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.CONTINUE1 ? resultAllTotal.CONTINUE1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.CLOSING_TYPE3 ? resultAllTotal.CLOSING_TYPE3 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.CLOSING_TYPE1 ? resultAllTotal.CLOSING_TYPE1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.CLOSING_TYPE2 ? resultAllTotal.CLOSING_TYPE2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.CLOSING_AGREE1 ? resultAllTotal.CLOSING_AGREE1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.EMC_ALL ? resultAllTotal.EMC_ALL : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.EMC1 ? resultAllTotal.EMC1 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.EMC2 ? resultAllTotal.EMC2 : 0 }"/></td>
+										<td><c:out value="${not empty resultAllTotal.EMC3 ? resultAllTotal.EMC3 : 0 }"/></td>
 									</tr>
 									<c:forEach var="job" items="${codeMap.DMH24 }" varStatus="idx">
 										<c:set var="dataAt" value="N" />
 										<tr>
-											<th>${job.CODE_NM }</th>
+											<th><c:out value="${job.CODE_NM }"/></th>
 											<c:forEach var="resultAllJob" items="${resultAll }">
 												<c:if test="${resultAllJob.APPLCNT_JOB eq job.CODE }">
 													<c:set var="dataAt" value="Y" />
-													<td>${resultAllJob.PROGRM_REGIST_ALL }</td>
-													<td>${resultAllJob.PROGRM_REGIST1 }</td>
-													<td>${resultAllJob.PROGRM_REGIST2 }</td>
-													<td>${resultAllJob.SOJIN_CNSL_ALL }</td>
-													<td>${resultAllJob.SOJIN_CNSL1 }</td>
-													<td>${resultAllJob.SOJIN_CNSL2 }</td>
-													<td>${resultAllJob.SOJIN_EDU_ALL }</td>
-													<td>${resultAllJob.SOJIN_EDU1 }</td>
-													<td>${resultAllJob.SOJIN_EDU2 }</td>
-													<td>${resultAllJob.SOJIN_PROGRM_ALL }</td>
-													<td>${resultAllJob.SOJIN_PROGRM1 }</td>
-													<td>${resultAllJob.SOJIN_PROGRM2 }</td>
-													<td>${resultAllJob.SOJIN_CNSL_MNTRNG_ALL }</td>
-													<td>${resultAllJob.SOJIN_CNSL_MNTRNG1 }</td>
-													<td>${resultAllJob.SOJIN_CNSL_MNTRNG2 }</td>
-													<td>${resultAllJob.SOJIN_CNSL_MNTRNG3 }</td>
-													<td>${resultAllJob.SOJIN_CNSL_MNTRNG4 }</td>
-													<td>${resultAllJob.MEDICAL_EQUIPMENT_ALL }</td>
-													<td>${resultAllJob.MEDICAL_EQUIPMENT1 }</td>
-													<td>${resultAllJob.MEDICAL_EQUIPMENT2 }</td>
-													<td>${resultAllJob.MEDICAL_EQUIPMENT3 }</td>
+													<td><c:out value="${resultAllJob.PROGRM_REGIST_ALL }"/></td>
+													<td><c:out value="${resultAllJob.PROGRM_REGIST1 }"/></td>
+													<td><c:out value="${resultAllJob.PROGRM_REGIST2 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL_ALL }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL1 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL2 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_EDU_ALL }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_EDU1 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_EDU2 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_PROGRM_ALL }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_PROGRM1 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_PROGRM2 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL_MNTRNG_ALL }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL_MNTRNG1 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL_MNTRNG2 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL_MNTRNG3 }"/></td>
+													<td><c:out value="${resultAllJob.SOJIN_CNSL_MNTRNG4 }"/></td>
+													<td><c:out value="${resultAllJob.MEDICAL_EQUIPMENT_ALL }"/></td>
+													<td><c:out value="${resultAllJob.MEDICAL_EQUIPMENT1 }"/></td>
+													<td><c:out value="${resultAllJob.MEDICAL_EQUIPMENT2 }"/></td>
+													<td><c:out value="${resultAllJob.MEDICAL_EQUIPMENT3 }"/></td>
 													<td>0</td>
-													<td>${resultAllJob.DMHIS_STAT1_ALL }</td>
-													<td>${resultAllJob.DMHIS_STAT1 }</td>
-													<td>${resultAllJob.CLOSING_TYPE_ALL }</td>
-													<td>${resultAllJob.CONTINUE1 }</td>
-													<td>${resultAllJob.CLOSING_TYPE3 }</td>
-													<td>${resultAllJob.CLOSING_TYPE1 }</td>
-													<td>${resultAllJob.CLOSING_TYPE2 }</td>
-													<td>${resultAllJob.CLOSING_AGREE1 }</td>
-													<td>${resultAllJob.EMC_ALL }</td>
-													<td>${resultAllJob.EMC1 }</td>
-													<td>${resultAllJob.EMC2 }</td>
-													<td>${resultAllJob.EMC3 }</td>
+													<td><c:out value="${resultAllJob.DMHIS_STAT1_ALL }"/></td>
+													<td><c:out value="${resultAllJob.DMHIS_STAT1 }"/></td>
+													<td><c:out value="${resultAllJob.CLOSING_TYPE_ALL }"/></td>
+													<td><c:out value="${resultAllJob.CONTINUE1 }"/></td>
+													<td><c:out value="${resultAllJob.CLOSING_TYPE3 }"/></td>
+													<td><c:out value="${resultAllJob.CLOSING_TYPE1 }"/></td>
+													<td><c:out value="${resultAllJob.CLOSING_TYPE2 }"/></td>
+													<td><c:out value="${resultAllJob.CLOSING_AGREE1 }"/></td>
+													<td><c:out value="${resultAllJob.EMC_ALL }"/></td>
+													<td><c:out value="${resultAllJob.EMC1 }"/></td>
+													<td><c:out value="${resultAllJob.EMC2 }"/></td>
+													<td><c:out value="${resultAllJob.EMC3 }"/></td>
 												</c:if>
 											</c:forEach>
 											<c:if test="${dataAt eq 'N' }">
@@ -597,42 +597,42 @@ $(function(){
 										<c:set var="statTotal" value="${resultTotal[dist.CODE] }" />
 										<c:set var="stat" value="${result[dist.CODE] }" />
 										<tr>
-											<th rowspan="12">${dist.CODE_NM }</th>
+											<th rowspan="12"><c:out value="${dist.CODE_NM }"/></th>
 											<th>계</th>
-											<td>${not empty statTotal.PROGRM_REGIST_ALL ? statTotal.PROGRM_REGIST_ALL : 0}</td>
-											<td>${not empty statTotal.PROGRM_REGIST1 ? statTotal.PROGRM_REGIST1 : 0}</td>
-											<td>${not empty statTotal.PROGRM_REGIST2 ? statTotal.PROGRM_REGIST2 : 0}</td>
-											<td>${not empty statTotal.SOJIN_CNSL_ALL ? statTotal.SOJIN_CNSL_ALL : 0}</td>
-											<td>${not empty statTotal.SOJIN_CNSL1 ? statTotal.SOJIN_CNSL1 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_CNSL2 ? statTotal.SOJIN_CNSL2 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_EDU_ALL ? statTotal.SOJIN_EDU_ALL : 0 }</td>
-											<td>${not empty statTotal.SOJIN_EDU1 ? statTotal.SOJIN_EDU1 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_EDU2 ? statTotal.SOJIN_EDU2 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_PROGRM_ALL ? statTotal.SOJIN_PROGRM_ALL : 0 }</td>
-											<td>${not empty statTotal.SOJIN_PROGRM1 ? statTotal.SOJIN_PROGRM1 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_PROGRM2 ? statTotal.SOJIN_PROGRM2 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_CNSL_MNTRNG_ALL ? statTotal.SOJIN_CNSL_MNTRNG_ALL : 0 }</td>
-											<td>${not empty statTotal.SOJIN_CNSL_MNTRNG1 ? statTotal.SOJIN_CNSL_MNTRNG1 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_CNSL_MNTRNG2 ? statTotal.SOJIN_CNSL_MNTRNG2 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_CNSL_MNTRNG3 ? statTotal.SOJIN_CNSL_MNTRNG3 : 0 }</td>
-											<td>${not empty statTotal.SOJIN_CNSL_MNTRNG4 ? statTotal.SOJIN_CNSL_MNTRNG4 : 0 }</td>
-											<td>${not empty statTotal.MEDICAL_EQUIPMENT_ALL ? statTotal.MEDICAL_EQUIPMENT_ALL : 0 }</td>
-											<td>${not empty statTotal.MEDICAL_EQUIPMENT1 ? statTotal.MEDICAL_EQUIPMENT1 : 0 }</td>
-											<td>${not empty statTotal.MEDICAL_EQUIPMENT2 ? statTotal.MEDICAL_EQUIPMENT2 : 0 }</td>
-											<td>${not empty statTotal.MEDICAL_EQUIPMENT3 ? statTotal.MEDICAL_EQUIPMENT3 : 0 }</td>
+											<td><c:out value="${not empty statTotal.PROGRM_REGIST_ALL ? statTotal.PROGRM_REGIST_ALL : 0}"/></td>
+											<td><c:out value="${not empty statTotal.PROGRM_REGIST1 ? statTotal.PROGRM_REGIST1 : 0}"/></td>
+											<td><c:out value="${not empty statTotal.PROGRM_REGIST2 ? statTotal.PROGRM_REGIST2 : 0}"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL_ALL ? statTotal.SOJIN_CNSL_ALL : 0}"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL1 ? statTotal.SOJIN_CNSL1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL2 ? statTotal.SOJIN_CNSL2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_EDU_ALL ? statTotal.SOJIN_EDU_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_EDU1 ? statTotal.SOJIN_EDU1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_EDU2 ? statTotal.SOJIN_EDU2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_PROGRM_ALL ? statTotal.SOJIN_PROGRM_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_PROGRM1 ? statTotal.SOJIN_PROGRM1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_PROGRM2 ? statTotal.SOJIN_PROGRM2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL_MNTRNG_ALL ? statTotal.SOJIN_CNSL_MNTRNG_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL_MNTRNG1 ? statTotal.SOJIN_CNSL_MNTRNG1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL_MNTRNG2 ? statTotal.SOJIN_CNSL_MNTRNG2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL_MNTRNG3 ? statTotal.SOJIN_CNSL_MNTRNG3 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.SOJIN_CNSL_MNTRNG4 ? statTotal.SOJIN_CNSL_MNTRNG4 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.MEDICAL_EQUIPMENT_ALL ? statTotal.MEDICAL_EQUIPMENT_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.MEDICAL_EQUIPMENT1 ? statTotal.MEDICAL_EQUIPMENT1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.MEDICAL_EQUIPMENT2 ? statTotal.MEDICAL_EQUIPMENT2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.MEDICAL_EQUIPMENT3 ? statTotal.MEDICAL_EQUIPMENT3 : 0 }"/></td>
 											<td>0</td>
-											<td>${not empty statTotal.DMHIS_STAT1_ALL ? statTotal.DMHIS_STAT1_ALL : 0 }</td>
-											<td>${not empty statTotal.DMHIS_STAT1 ? statTotal.DMHIS_STAT1 : 0 }</td>
-											<td>${not empty statTotal.CLOSING_TYPE_ALL ? statTotal.CLOSING_TYPE_ALL : 0 }</td>
-											<td>${not empty statTotal.CONTINUE1 ? statTotal.CONTINUE1 : 0 }</td>
-											<td>${not empty statTotal.CLOSING_TYPE3 ? statTotal.CLOSING_TYPE3 : 0 }</td>
-											<td>${not empty statTotal.CLOSING_TYPE1 ? statTotal.CLOSING_TYPE1 : 0 }</td>
-											<td>${not empty statTotal.CLOSING_TYPE2 ? statTotal.CLOSING_TYPE2 : 0 }</td>
-											<td>${not empty statTotal.CLOSING_AGREE1 ? statTotal.CLOSING_AGREE1 : 0 }</td>
-											<td>${not empty statTotal.EMC_ALL ? statTotal.EMC_ALL : 0 }</td>
-											<td>${not empty statTotal.EMC1 ? statTotal.EMC1 : 0 }</td>
-											<td>${not empty statTotal.EMC2 ? statTotal.EMC2 : 0 }</td>
-											<td>${not empty statTotal.EMC3 ? statTotal.EMC3 : 0 }</td>
+											<td><c:out value="${not empty statTotal.DMHIS_STAT1_ALL ? statTotal.DMHIS_STAT1_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.DMHIS_STAT1 ? statTotal.DMHIS_STAT1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.CLOSING_TYPE_ALL ? statTotal.CLOSING_TYPE_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.CONTINUE1 ? statTotal.CONTINUE1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.CLOSING_TYPE3 ? statTotal.CLOSING_TYPE3 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.CLOSING_TYPE1 ? statTotal.CLOSING_TYPE1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.CLOSING_TYPE2 ? statTotal.CLOSING_TYPE2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.CLOSING_AGREE1 ? statTotal.CLOSING_AGREE1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.EMC_ALL ? statTotal.EMC_ALL : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.EMC1 ? statTotal.EMC1 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.EMC2 ? statTotal.EMC2 : 0 }"/></td>
+											<td><c:out value="${not empty statTotal.EMC3 ? statTotal.EMC3 : 0 }"/></td>
 										</tr>
 										<c:forEach var="job" items="${codeMap.DMH24 }" varStatus="idx2">
 											<c:set var="dataAt" value="N" />
@@ -641,40 +641,40 @@ $(function(){
 												<c:forEach var="statJob" items="${stat }">
 													<c:if test="${statJob.APPLCNT_JOB eq job.CODE }">
 														<c:set var="dataAt" value="Y" />
-														<td>${statJob.PROGRM_REGIST_ALL }</td>
-														<td>${statJob.PROGRM_REGIST1 }</td>
-														<td>${statJob.PROGRM_REGIST2 }</td>
-														<td>${statJob.SOJIN_CNSL_ALL }</td>
-														<td>${statJob.SOJIN_CNSL1 }</td>
-														<td>${statJob.SOJIN_CNSL2 }</td>
-														<td>${statJob.SOJIN_EDU_ALL }</td>
-														<td>${statJob.SOJIN_EDU1 }</td>
-														<td>${statJob.SOJIN_EDU2 }</td>
-														<td>${statJob.SOJIN_PROGRM_ALL }</td>
-														<td>${statJob.SOJIN_PROGRM1 }</td>
-														<td>${statJob.SOJIN_PROGRM2 }</td>
-														<td>${statJob.SOJIN_CNSL_MNTRNG_ALL }</td>
-														<td>${statJob.SOJIN_CNSL_MNTRNG1 }</td>
-														<td>${statJob.SOJIN_CNSL_MNTRNG2 }</td>
-														<td>${statJob.SOJIN_CNSL_MNTRNG3 }</td>
-														<td>${statJob.SOJIN_CNSL_MNTRNG4 }</td>
-														<td>${statJob.MEDICAL_EQUIPMENT_ALL }</td>
-														<td>${statJob.MEDICAL_EQUIPMENT1 }</td>
-														<td>${statJob.MEDICAL_EQUIPMENT2 }</td>
-														<td>${statJob.MEDICAL_EQUIPMENT3 }</td>
+														<td><c:out value="${statJob.PROGRM_REGIST_ALL }"/></td>
+														<td><c:out value="${statJob.PROGRM_REGIST1 }"/></td>
+														<td><c:out value="${statJob.PROGRM_REGIST2 }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL_ALL }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL1 }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL2 }"/></td>
+														<td><c:out value="${statJob.SOJIN_EDU_ALL }"/></td>
+														<td><c:out value="${statJob.SOJIN_EDU1 }"/></td>
+														<td><c:out value="${statJob.SOJIN_EDU2 }"/></td>
+														<td><c:out value="${statJob.SOJIN_PROGRM_ALL }"/></td>
+														<td><c:out value="${statJob.SOJIN_PROGRM1 }"/></td>
+														<td><c:out value="${statJob.SOJIN_PROGRM2 }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL_MNTRNG_ALL }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL_MNTRNG1 }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL_MNTRNG2 }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL_MNTRNG3 }"/></td>
+														<td><c:out value="${statJob.SOJIN_CNSL_MNTRNG4 }"/></td>
+														<td><c:out value="${statJob.MEDICAL_EQUIPMENT_ALL }"/></td>
+														<td><c:out value="${statJob.MEDICAL_EQUIPMENT1 }"/></td>
+														<td><c:out value="${statJob.MEDICAL_EQUIPMENT2 }"/></td>
+														<td><c:out value="${statJob.MEDICAL_EQUIPMENT3 }"/></td>
 														<td>0</td>
-														<td>${statJob.DMHIS_STAT1_ALL }</td>
-														<td>${statJob.DMHIS_STAT1 }</td>
-														<td>${statJob.CLOSING_TYPE_ALL }</td>
-														<td>${statJob.CONTINUE1 }</td>
-														<td>${statJob.CLOSING_TYPE3 }</td>
-														<td>${statJob.CLOSING_TYPE1 }</td>
-														<td>${statJob.CLOSING_TYPE2 }</td>
-														<td>${statJob.CLOSING_AGREE1 }</td>
-														<td>${statJob.EMC_ALL }</td>
-														<td>${statJob.EMC1 }</td>
-														<td>${statJob.EMC2 }</td>
-														<td>${statJob.EMC3 }</td>
+														<td><c:out value="${statJob.DMHIS_STAT1_ALL }"/></td>
+														<td><c:out value="${statJob.DMHIS_STAT1 }"/></td>
+														<td><c:out value="${statJob.CLOSING_TYPE_ALL }"/></td>
+														<td><c:out value="${statJob.CONTINUE1 }"/></td>
+														<td><c:out value="${statJob.CLOSING_TYPE3 }"/></td>
+														<td><c:out value="${statJob.CLOSING_TYPE1 }"/></td>
+														<td><c:out value="${statJob.CLOSING_TYPE2 }"/></td>
+														<td><c:out value="${statJob.CLOSING_AGREE1 }"/></td>
+														<td><c:out value="${statJob.EMC_ALL }"/></td>
+														<td><c:out value="${statJob.EMC1 }"/></td>
+														<td><c:out value="${statJob.EMC2 }"/></td>
+														<td><c:out value="${statJob.EMC3 }"/></td>
 													</c:if>
 												</c:forEach>
 												<c:if test="${dataAt eq 'N' }">

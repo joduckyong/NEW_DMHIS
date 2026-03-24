@@ -7,9 +7,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/distrauma/research/urlSearchPopup.do",
 			sUrl : "/ncts/distrauma/risk2/common/registerListPopup.do",
 			pop02 : "/ncts/research/researchRespondResultPopup.do",
@@ -122,7 +122,7 @@ $(function(){
 				"researchRegistSeq" : index,
 				"researchRegistSet" : obj.researchRegistSet,
 				"currentPageNo" : pageNo,
-				"${_csrf.parameterName}" : "${_csrf.token}"
+				"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
 			},
 			dataType : "html",
 			contentType: "text/html;charset=UTF-8",
@@ -303,17 +303,17 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" name="registerSeq" value="${param.registerSeq }">
+				<input type="hidden" name="registerSeq" value="<c:out value='${param.registerSeq }'/>">
           		<input type="hidden" id="researchRegistSeq" name="researchRegistSeq" value="">
           		<input type="hidden" id="researchRegistSet" name="researchRegistSet" value="">
-          		<input type="hidden" id="sGubun" name="sGubun" value="${param.sGubun }">
+          		<input type="hidden" id="sGubun" name="sGubun" value="<c:out value='${param.sGubun }'/>">
           		<input type="hidden" id="respondCheckVal" name="respondCheckVal" value="">
-          		<input type="hidden" id="cstiSeq" name="cstiSeq" value="${param.cstiSeq }">
+          		<input type="hidden" id="cstiSeq" name="cstiSeq" value="<c:out value='${param.cstiSeq }'/>">
           		<input type="hidden" id="cstiType" name="cstiType" value="">
           		<input type="hidden" id="importSn" name="importSn" value="">
           		<input type="hidden" name="pageType" id="pageType" value="">
           		<input type="hidden" name="researchRegistNewUrl" value="">
-          		<input type="hidden" name="registerNo" id="registerNo" value="${param.registerNo }">
+          		<input type="hidden" name="registerNo" id="registerNo" value="<c:out value='${param.registerNo }'/>">
 				<div class="fL wp100">
 					<div>
 						<ul class="searchAreaBox">
@@ -325,7 +325,7 @@ $(function(){
 									<select name="centerCd" class="form-control">
 										<option value="">전체</option>
 										<c:forEach var="center" items="${centerList }" varStatus="idx">
-											<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
+											<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/> <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
 										</c:forEach>
 									</select><i></i>
 								</li>
@@ -352,7 +352,7 @@ $(function(){
 								<select class="form-control" name="sGubun1">
 									<option value="">전체</option>
 									<c:forEach var="list" items="${codeMap.RESEARCHSET }" varStatus="idx">
-										<option value="${list.SURVEY_SEQ }" ${param.sGubun1 eq list.SURVEY_SEQ ? "selected" : "" }>${list.SURVEY_NM }</option>
+										<option value="<c:out value='${list.SURVEY_SEQ }'/>" <c:out value='${param.sGubun1 eq list.SURVEY_SEQ ? selected : "" }'/>><c:out value="${list.SURVEY_NM }"/></option>
 									</c:forEach>
 								</select>
 							</li>
@@ -400,14 +400,14 @@ $(function(){
 								<c:forEach var="list" items="${rslist }" varStatus="idx">
 									<tr>
 										<td class="invisible">
-											<input type="checkbox" class="index" value="${list.RESEARCH_REGIST_SEQ }">
-											<input type="hidden" name="researchRegistSet" value="${list.RESEARCH_REGIST_SET  }">
+											<input type="checkbox" class="index" value="<c:out value='${list.RESEARCH_REGIST_SEQ }'/>">
+											<input type="hidden" name="researchRegistSet" value="<c:out value='${list.RESEARCH_REGIST_SET  }'/>">
 										</td>
-										<td>${list.RESEARCH_REGIST_TITLE }</td>
-										<td>${list.RESEARCH_REGIST_SET_NM}</td>
-										<td>${list.RESEARCH_REGIST_START_YMD} ~ ${list.RESEARCH_REGIST_END_YMD}</td>
-										<td>${list.FRST_REGIST_PNTTM}</td>
-										<td>${list.FRST_REGISTER_ID}</td>
+										<td><c:out value="${list.RESEARCH_REGIST_TITLE }"/></td>
+										<td><c:out value="${list.RESEARCH_REGIST_SET_NM}"/></td>
+										<td><c:out value="${list.RESEARCH_REGIST_START_YMD}"/> ~ <c:out value="${list.RESEARCH_REGIST_END_YMD}"/></td>
+										<td><c:out value="${list.FRST_REGIST_PNTTM}"/></td>
+										<td><c:out value="${list.FRST_REGISTER_ID}"/></td>
 									</tr>
 								</c:forEach>
 							</tbody>
@@ -424,18 +424,18 @@ $(function(){
 			          		<input type="hidden" name="researchRegistSeq" value="">
 							<input type="hidden" name="researchRegistSet" value=""> -->
 							<input type="hidden" name="currentPageNo" id="currentPageNo" value='<c:out value="${pagination.currentPageNo}"/>'>
-							<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
-							<input type="hidden" name="procType" value="${common.procType }">
+							<input type="hidden" name="<c:out value='${_csrf.parameterName}'/>" value="<c:out value='${_csrf.token}'/>" />
+							<input type="hidden" name="procType" value="<c:out value='${common.procType }'/>">
 							<input type="hidden" name="respondCheckVal" id="respondCheckVal" value="">
 							
-							<input type="hidden" name="researchRegistSeq" id="researchRegistSeq" value="${empty param.researchRegistSeq ? paginationInfo.researchRegistSeq : param.researchRegistSeq}">
-			          		<input type="hidden" name="researchRegistSet" id="researchRegistSet" value="${empty param.researchRegistSet ? paginationInfo.researchRegistSet : param.researchRegistSet}">
-			          		<input type="hidden" name="researchRegistNewUrl" id="researchRegistNewUrl" value="${param.researchRegistNewUrl}">
-			          		<input type="hidden" name="registerSeq" id="registerSeq" value="${param.registerSeq }">
-			          		<input type="hidden" name="registerNo" id="registerNo" value="${param.registerNo }">
+							<input type="hidden" name="researchRegistSeq" id="researchRegistSeq" value="<c:out value='${empty param.researchRegistSeq ? paginationInfo.researchRegistSeq : param.researchRegistSeq}'/>">
+			          		<input type="hidden" name="researchRegistSet" id="researchRegistSet" value="<c:out value='${empty param.researchRegistSet ? paginationInfo.researchRegistSet : param.researchRegistSet}'/>">
+			          		<input type="hidden" name="researchRegistNewUrl" id="researchRegistNewUrl" value="<c:out value='${param.researchRegistNewUrl}'/>">
+			          		<input type="hidden" name="registerSeq" id="registerSeq" value="<c:out value='${param.registerSeq }'/>">
+			          		<input type="hidden" name="registerNo" id="registerNo" value="<c:out value='${param.registerNo }'/>">
 			          		<input type="hidden" name="respondSeq" id="respondSeq" value="">
 			          		<input type="hidden" name="pageType" id="pageType" value="">
-			          		<input type="hidden" name="centerCd" value="${paginationInfo.centerCd }" />
+			          		<input type="hidden" name="centerCd" value="<c:out value='${paginationInfo.centerCd }'/>" />
 			          		<input type="hidden" name="researchRegistGubun" value="4">
 							
 							<div class="fL wp80">

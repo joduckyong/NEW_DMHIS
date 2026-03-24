@@ -3,9 +3,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/cmm/sys/common/userListPopup.do",
 			sUrl : "/ncts/cmm/sys/common/userListPopup.do"
 	}
@@ -67,7 +67,7 @@ $(function(){
 								<select name="centerCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
+										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
 									</c:forEach>
 								</select> <i></i>
 							</li>
@@ -82,7 +82,7 @@ $(function(){
 						    <label class="label">사용자명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="userNm" name="userNm" value="${paginationInfo.userNm}" class="form-control"/>
+							<input type="text" id="userNm" name="userNm" value="<c:out value='${paginationInfo.userNm}'/>" class="form-control"/>
 						</li>
 						<li class="ml10">
 							<button class="btn btn-primary searchReset" type="button" id="searchBtn"><i class="fa fa-search"></i> 검색</button>
@@ -129,20 +129,20 @@ $(function(){
 								<c:forEach var="list" items="${rslist }" varStatus="idx">
 									<tr>
 										<td class="invisible">
-											<input type="checkbox" class="index" value="${list.USER_ID }">
-											<input type="hidden" name="userId" value="${list.USER_ID }">
-											<input type="hidden" name="userNm" value="${list.USER_NM }">
-											<input type="hidden" name="centerCd" value="${list.CENTER_CD }">
-											<input type="hidden" name="userHp" value="${list.USER_HP }">
-											<input type="hidden" name="userGender" value="${list.USER_GENDER }">
-											<input type="hidden" name="userQualf" value="${list.USER_QUALF }">
+											<input type="checkbox" class="index" value="<c:out value='${list.USER_ID }'/>">
+											<input type="hidden" name="userId" value="<c:out value='${list.USER_ID }'/>">
+											<input type="hidden" name="userNm" value="<c:out value='${list.USER_NM }'/>">
+											<input type="hidden" name="centerCd" value="<c:out value='${list.CENTER_CD }'/>">
+											<input type="hidden" name="userHp" value="<c:out value='${list.USER_HP }'/>">
+											<input type="hidden" name="userGender" value="<c:out value='${list.USER_GENDER }'/>">
+											<input type="hidden" name="userQualf" value="<c:out value='${list.USER_QUALF }'/>">
 										</td>
-										<td>${list.USER_NM  }</td>
-										<td>${list.USER_BIRTH}</td>
-										<td>${list.USER_GENDER_TXT  }</td>
-										<td>${list.USER_QUALF_TXT  }</td>
-										<td>${list.USER_HP}</td>
-										<td>${list.CENTER_NM }</td>
+										<td><c:out value="${list.USER_NM  }"/></td>
+										<td><c:out value="${list.USER_BIRTH}"/></td>
+										<td><c:out value="${list.USER_GENDER_TXT  }"/></td>
+										<td><c:out value="${list.USER_QUALF_TXT  }"/></td>
+										<td><c:out value="${list.USER_HP}"/></td>
+										<td><c:out value="${list.CENTER_NM }"/></td>
 										<td><button class="btn btn-primary ml2 selectUser" type="button"><i class="fa fa-edit" title=" 선택"></i> 선택</button></td>
 									</tr>
 								</c:forEach>

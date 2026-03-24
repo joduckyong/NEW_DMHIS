@@ -3,9 +3,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/research/researchRespondRealTimePopup.do",
 			pop02 : "/ncts/research/researchRespondResultPopup.do",
 			pop03 : "/ncts/research/researchRespondRealTimePopupDetail.do"
@@ -96,8 +96,8 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" name="researchRegistSeq" id="researchRegistSeq" value="${param.researchRegistSeq }">
-          		<input type="hidden" name="researchRegistSet" id="researchRegistSet" value="${param.researchRegistSet }">
+          		<input type="hidden" name="researchRegistSeq" id="researchRegistSeq" value="<c:out value='${param.researchRegistSeq }'/>">
+          		<input type="hidden" name="researchRegistSet" id="researchRegistSet" value="<c:out value='${param.researchRegistSet }'/>">
           		<input type="hidden" name="respondSeq" id="respondSeq" value="">
           		<input type="hidden" name="pageType" id="pageType" value="research">
 				<div class="fL wp100">
@@ -106,7 +106,7 @@ $(function(){
 							<c:choose>
 								<c:when test="${param.researchRegistSet eq '7' or param.researchRegistSet eq '9' or param.researchRegistSet eq '18' or param.researchRegistSet eq '21' or param.researchRegistSet eq '29' or param.researchRegistSet eq '30'}">
 									<li class="smart-form ml5">
-									    <label class="label">${param.researchRegistSet eq '7' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '18' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '21' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '29' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '30' ? '일시' : '프로그램 참여일'}</label>
+									    <label class="label"><c:out value="${param.researchRegistSet eq '7' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '18' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '21' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '29' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '30' ? '일시' : '프로그램 참여일'}"/></label>
 									</li>
 									<li class="w150">
 										<input type="text" id="searchKeyword11" name="searchKeyword11" class="form-control inputcal" value='<c:out value="${param.searchKeyword11}"/>'>
@@ -192,7 +192,7 @@ $(function(){
 			<!-- row 메뉴조회 시작 -->
 			<div class="row">
 				<article class="col-md-12 col-lg-12">
-					<span class="fR">총 ${paginationInfo.totalRecordCount }건</span>
+					<span class="fR">총 <c:out value="${paginationInfo.totalRecordCount }"/>건</span>
 					<div class="article_medical" id="pList">
 						<table class="table table-bordered table-hover tb_type01">
 							<colgroup>
@@ -240,7 +240,7 @@ $(function(){
 								<c:choose>
 									<c:when test="${param.researchRegistSet eq '7' or param.researchRegistSet eq '9' or param.researchRegistSet eq '18'}">
 										<tr>
-											<th>${param.researchRegistSet eq '7' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '18' ? '일시' : '프로그램 참여일'}</th>
+											<th><c:out value="${param.researchRegistSet eq '7' ? '일시' : '프로그램 참여일' or param.researchRegistSet eq '18' ? '일시' : '프로그램 참여일'}"/></th>
 											<th>성별</th>
 											<th>평가참여일</th>
 										</tr>
@@ -251,10 +251,10 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.RESPOND_PROGRM_DE}</td>
-												<td>${rslist.RESPOND_GENDER}</td>
-												<td>${rslist.FRST_REGIST_PNTTM_FORMAT}</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.RESPOND_PROGRM_DE}"/></td>
+												<td><c:out value="${rslist.RESPOND_GENDER}"/></td>
+												<td><c:out value="${rslist.FRST_REGIST_PNTTM_FORMAT}"/></td>
 											</tr>
 										</c:forEach>
 									</c:when>
@@ -271,9 +271,9 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.RESPOND_NAME}</td>
-												<td>${rslist.RESPOND_HP}</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.RESPOND_NAME}"/></td>
+												<td><c:out value="${rslist.RESPOND_HP}"/></td>
 												<td><button type="button" class="btn btn-primary ml2 mb5 searchDetailButton">결과조회</button></td>
 											</tr>
 										</c:forEach>
@@ -281,7 +281,7 @@ $(function(){
 									<c:when test="${param.researchRegistSet eq '21'}">
 										<tr>
 											<th>성별</th>
-											<th>${param.researchRegistSet eq '21' ? '일시' : '평가참여일'}</th>
+											<th><c:out value="${param.researchRegistSet eq '21' ? '일시' : '평가참여일'}"/></th>
 										</tr>
 										<c:if test="${empty rslist }">
 											<tr class="noData">                           
@@ -290,15 +290,15 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.RESPOND_GENDER}</td>
-												<td>${rslist.RESPOND_PROGRM_DE}</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.RESPOND_GENDER}"/></td>
+												<td><c:out value="${rslist.RESPOND_PROGRM_DE}"/></td>
 											</tr>
 										</c:forEach>
 									</c:when>
 									<c:when test="${param.researchRegistSet eq '29'}">
 										<tr>
-											<th>${param.researchRegistSet eq '29' ? '일시' : '평가참여일'}</th>
+											<th><c:out value="${param.researchRegistSet eq '29' ? '일시' : '평가참여일'}"/></th>
 										</tr>
 										<c:if test="${empty rslist }">
 											<tr class="noData">                           
@@ -307,14 +307,14 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.RESPOND_PROGRM_DE}</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.RESPOND_PROGRM_DE}"/></td>
 											</tr>
 										</c:forEach>
 									</c:when>
 									<c:when test="${param.researchRegistSet eq '30'}">
 										<tr>
-											<th>${param.researchRegistSet eq '30' ? '일시' : '평가참여일'}</th>
+											<th><c:out value="${param.researchRegistSet eq '30' ? '일시' : '평가참여일'}"/></th>
 										</tr>
 										<c:if test="${empty rslist }">
 											<tr class="noData">                           
@@ -323,8 +323,8 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.RESPOND_PROGRM_DE}</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.RESPOND_PROGRM_DE}"/></td>
 											</tr>
 										</c:forEach>
 									</c:when>
@@ -344,13 +344,13 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.PRTCTOR_NAME}</td>
-												<td>${rslist.CY_NAME}</td>
-												<td>${rslist.CY_RELATE_NM}</td>
-												<td>${rslist.PRTCTOR_HP}</td>
-												<td>${rslist.RESPOND_HP}</td>
-												<td>${rslist.FRST_REGIST_PNTTM_FORMAT}</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.PRTCTOR_NAME}"/></td>
+												<td><c:out value="${rslist.CY_NAME}"/></td>
+												<td><c:out value="${rslist.CY_RELATE_NM}"/></td>
+												<td><c:out value="${rslist.PRTCTOR_HP}"/></td>
+												<td><c:out value="${rslist.RESPOND_HP}"/></td>
+												<td><c:out value="${rslist.FRST_REGIST_PNTTM_FORMAT}"/></td>
 											</tr>
 										</c:forEach>
 									</c:when>
@@ -372,13 +372,13 @@ $(function(){
 										</c:if>
 										<c:forEach var="rslist" items="${rslist }">
 											<tr>
-												<td class="invisible"><input type="checkbox" class="index" value="${rslist.RESPOND_SEQ }" ></td>
-												<td>${rslist.RESPOND_NAME}</td>
-												<td>${rslist.RESPOND_HP}</td>
-												<td>${rslist.RESPOND_YMD_FORMAT}</td>
-												<td>${rslist.RESPOND_EMAIL}</td>
-												<td>${rslist.FRST_REGIST_PNTTM_FORMAT}</td>
-												<td>${empty rslist.RESPOND_MAIL_AT ? 'N': rslist.RESPOND_MAIL_AT }</td>
+												<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${rslist.RESPOND_SEQ }'/>" ></td>
+												<td><c:out value="${rslist.RESPOND_NAME}"/></td>
+												<td><c:out value="${rslist.RESPOND_HP}"/></td>
+												<td><c:out value="${rslist.RESPOND_YMD_FORMAT}"/></td>
+												<td><c:out value="${rslist.RESPOND_EMAIL}"/></td>
+												<td><c:out value="${rslist.FRST_REGIST_PNTTM_FORMAT}"/></td>
+												<td><c:out value="${empty rslist.RESPOND_MAIL_AT ? 'N': rslist.RESPOND_MAIL_AT }"/></td>
 												<td><button type="button" class="btn btn-primary ml2 mb5 searchDetailBtn">결과조회</button></td>
 												<td><button type="button" class="btn btn-primary ml2 mb5 pdfSendBtn" >PDF다운</button></td>
 											</tr>

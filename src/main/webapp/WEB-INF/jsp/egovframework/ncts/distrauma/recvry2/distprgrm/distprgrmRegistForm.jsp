@@ -110,8 +110,8 @@ $(function(){
 									progrmSeq : $this.parent().parent().find(".progrmSeq").val(),
 									registerSeq : $this.parent().parent().find(".registerSeq").val(),
 									roleManageYn: $("#sForm input[name='roleManageYn']").val(),
-									"${_csrf.parameterName}" : "${_csrf.token}",
-									"procType" : "${common.baseType[1].key() }"
+									"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>",
+									"procType" : "<c:out value='${common.baseType[1].key() }'/>"
 				},
 				dataType		: 'json',
 				success			: function(result) {
@@ -134,8 +134,8 @@ $(function(){
 														progrmSeq : $this.parent().parent().find(".progrmSeq").val(),
 														registerSeq : $this.parent().parent().find(".registerSeq").val(),
 														roleManageYn: $("#sForm input[name='roleManageYn']").val(),
-														"${_csrf.parameterName}" : "${_csrf.token}",
-														"procType" : "${common.baseType[1].key() }"
+														"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>",
+														"procType" : "<c:out value='${common.baseType[1].key() }'/>"
 									},
 									dataType		: 'json',
 									success			: function(result) {
@@ -288,7 +288,7 @@ $(function(){
 		$("input[name='progrmType']").progrmTypeChangeEvt();		
 		
 		 var progrmSe1 = $("#progrmSe1").val();
-		 var seq = "${result.SE_SEQ}"; 
+		 var seq = "<c:out value='${result.SE_SEQ}'/>"; 
 		
 		 $("#progrmSe1").change(function(){
 				var $this = $(this);
@@ -311,11 +311,11 @@ $(function(){
 			 $combo.empty();
 			 $combo.append('<option value="">중분류</option>');
 			 
-			 var seq = "${result.PROGRM_SE_02}"; 
+			 var seq = "<c:out value='${result.PROGRM_SE_02}'/>"; 
 			 
 			 $.each(data, function(i, v){
 				 var $option = $("<option></option>");
-				 var seq = "${result.PROGRM_SE_02}"; 
+				 var seq = "<c:out value='${result.PROGRM_SE_02}'/>"; 
 				 $option.val(v.CODE);
 				 $option.text(v.CODE_NM);
 				 
@@ -341,9 +341,9 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" name="distSeq" id="distSeq"  value="${param.searchCondition1}">
-          		<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" />
-          		<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" />
+          		<input type="hidden" name="distSeq" id="distSeq"  value="<c:out value='${param.searchCondition1}'/>">
+          		<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" />
+          		<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" />
           		<input type="hidden" class="teamCd" value="<sec:authentication property="principal.teamCd"/>" >
           		<input type="hidden"  name="wideArea"  class="wideArea" value="<sec:authentication property="principal.wideArea"/>" >
           		<input type="hidden" name="groupId" id="groupId"  value="">
@@ -370,30 +370,30 @@ $(function(){
 						<article class="col-md-6 col-lg-6" style="margin-right: 70px;">
 							<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
 							<input type="hidden" id="grupGoalSnapshot" name="grupGoalSnapshot">
-							<input type="hidden" name="distSeq" id="distSeq"  value="${param.searchCondition1}">
-			          		<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" />
-			          		<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" />
-							<input type="hidden" id="progrmSeq" name="progrmSeq" value="${result.PROGRM_SEQ }">
-							<input type="hidden" id="registerSeq" name="registerSeq" value="${param.registerSeq }">
-							<input type="hidden" id="teamCd" name="teamCd" value="${dist.TEAM_CD }">
-							<input type="hidden" id="centerCd" name="centerCd" value="${dist.CENTER_CD }">
+							<input type="hidden" name="distSeq" id="distSeq"  value="<c:out value='${param.searchCondition1}'/>">
+			          		<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" />
+			          		<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" />
+							<input type="hidden" id="progrmSeq" name="progrmSeq" value="<c:out value='${result.PROGRM_SEQ }'/>">
+							<input type="hidden" id="registerSeq" name="registerSeq" value="<c:out value='${param.registerSeq }'/>">
+							<input type="hidden" id="teamCd" name="teamCd" value="<c:out value='${dist.TEAM_CD }'/>">
+							<input type="hidden" id="centerCd" name="centerCd" value="<c:out value='${dist.CENTER_CD }'/>">
 							<table class="table table-bordered tb_type03">
 								<tbody>
 									<tr>
 										<th scope="row">프로그램명</th>
 										<td>
 											<label class="input w250">
-												<input type="text" id="grupNm" name="grupNm" value="${result.GRUP_NM}" >
+												<input type="text" id="grupNm" name="grupNm" value="<c:out value='${result.GRUP_NM}'/>" >
 											</label>
 										</td>
 										<th scope="row">프로그램 타입</th>
 										<td>
 											<div class="inline-group">
 												<label class="radio">
-													<input type="radio" value="1" name="progrmType" ${result.PROGRM_TYPE eq 1 ? 'checked="checked"' :'' }><i></i>개인
+													<input type="radio" value="1" name="progrmType" <c:out value="${result.PROGRM_TYPE eq 1 ? 'checked=checked' :'' }"/>><i></i>개인
 												</label>
 												<label class="radio">
-													<input type="radio" value="2" name="progrmType" ${result.PROGRM_TYPE eq 2 ? 'checked="checked"' :'' }><i></i>집단
+													<input type="radio" value="2" name="progrmType" <c:out value="${result.PROGRM_TYPE eq 2 ? 'checked=checked' :'' }"/>><i></i>집단
 												</label>
 											</div>
 										</td>
@@ -403,13 +403,13 @@ $(function(){
 							            <td>
 							            <span class="col mt7 mr5">성명 : </span>
 							            	<label class="input col w100">
-												<input type="text" id="emcNm" name="emcNm" value="${result.EMC_ID_NM }" readonly="">
-												<input type="hidden" id="emcId" name="emcId" value="${result.EMC_ID }">
+												<input type="text" id="emcNm" name="emcNm" value="<c:out value='${result.EMC_ID_NM }'/>" readonly="">
+												<input type="hidden" id="emcId" name="emcId" value="<c:out value='${result.EMC_ID }'/>">
 											</label>
 											<span class="col mt7 ml20 mr5">직역 : </span>
 											<label class="input col w100">
-												<input type="text" id="emcJobNm" name="emcJobNm" value="${result.EMC_JOB_NM }" readonly="">
-												<input type="hidden" id="emcJob" name="emcJob" value="${result.EMC_JOB }">
+												<input type="text" id="emcJobNm" name="emcJobNm" value="<c:out value='${result.EMC_JOB_NM }'/>" readonly="">
+												<input type="hidden" id="emcJob" name="emcJob" value="<c:out value='${result.EMC_JOB }'/>">
 											</label>
 											<button class="btn btn-default" type="button" id="emcBtn" style="margin-left: 8px;"><i class="fa fa-search" title="검색"></i>찾기</button>
 										</td>
@@ -423,22 +423,22 @@ $(function(){
 										<td  colspan="3">
 											<div class="inline-group col">
 												<label class="radio">
-													<input type="radio" name="counsultingType" value="01" ${result.COUNSULTING_TYPE eq '01' ? 'checked':''}><i></i>내소
+													<input type="radio" name="counsultingType" value="01" <c:out value="${result.COUNSULTING_TYPE eq '01' ? 'checked':''}"/>><i></i>내소
 												</label>
 												<label class="radio">
-													<input type="radio" name="counsultingType" value="02" ${result.COUNSULTING_TYPE eq '02' ? 'checked':''}><i></i>방문
+													<input type="radio" name="counsultingType" value="02" <c:out value="${result.COUNSULTING_TYPE eq '02' ? 'checked':''}"/>><i></i>방문
 												</label>
 												<label class="radio">
-													<input type="radio" name="counsultingType" value="03" ${result.COUNSULTING_TYPE eq '03' ? 'checked':''}><i></i>화상
+													<input type="radio" name="counsultingType" value="03" <c:out value="${result.COUNSULTING_TYPE eq '03' ? 'checked':''}"/>><i></i>화상
 												</label>
 												<label class="radio">
-													<input type="radio" name="counsultingType" value="04" ${result.COUNSULTING_TYPE eq '04' ? 'checked':''}><i></i>전화
+													<input type="radio" name="counsultingType" value="04" <c:out value="${result.COUNSULTING_TYPE eq '04' ? 'checked':''}"/>><i></i>전화
 												</label>
 												<label class="radio">
-													<input type="radio" name="counsultingType" value="05" ${result.COUNSULTING_TYPE eq '05' ? 'checked':''}><i></i>간접
+													<input type="radio" name="counsultingType" value="05" <c:out value="${result.COUNSULTING_TYPE eq '05' ? 'checked':''}"/>><i></i>간접
 												</label>
 												<label class="radio">
-													<input type="radio" name="counsultingType" value="06" ${result.COUNSULTING_TYPE eq '06' ? 'checked':''}><i></i>미접촉
+													<input type="radio" name="counsultingType" value="06" <c:out value="${result.COUNSULTING_TYPE eq '06' ? 'checked':''}"/>><i></i>미접촉
 												</label>
 										</div>
 										</td>
@@ -446,25 +446,25 @@ $(function(){
 									<tr>
 							            <th>재난명</th>
 							            <td>
-							            	${dist.DIST_NM}
+							            	<c:out value="${dist.DIST_NM}"/>
 										</td>
 										<th>재난명</th>
-							            <td>${dist.DIST_TYPE_TXT}</td>
+							            <td><c:out value="${dist.DIST_TYPE_TXT}"/></td>
 							         </tr>
 							         <tr>
 							            <th>발생일시</th>
 							            <td>
-							            	${dist.DIST_DATE}
+							            	<c:out value="${dist.DIST_DATE}"/>
 										</td>
 										<th>발생장소</th>
-							            <td>${dist.DIST_PLACE}</td>
+							            <td><c:out value="${dist.DIST_PLACE}"/></td>
 							         </tr>
 									 <tr>
 										<th scope="row">식별코드</th>
 										<td  colspan="3">
 											<c:choose>
 												<c:when test="${common.baseType[1].key() eq common.procType }">
-													<input type="hidden" name="grupCode" value="${result.GRUP_CODE}" >
+													<input type="hidden" name="grupCode" value="<c:out value='${result.GRUP_CODE}'/>" >
 													<c:out value="${result.GRUP_CODE }" />
 												</c:when>
 												<c:otherwise>
@@ -480,13 +480,13 @@ $(function(){
 												<select id="progrmSe1" name="progrmSe1">
 													<option value="" >대분류</option>
 													<c:forEach var="cd" items="${codeMap.SYS07 }">
-														<option value="${cd.CODE}" ${result.PROGRM_SE_01 eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
+														<option value="<c:out value='${cd.CODE}'/>" <c:out value="${result.PROGRM_SE_01 eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
 													</c:forEach>
 												</select> <i></i>
 											</label>
 											<label class="select col w150 mr5">
 												<select id="progrmSe2" name="progrmSe2" class="firstGubun">
-													<option value="">${result.SE_NM }</option>
+													<option value=""><c:out value="${result.SE_NM }"/></option>
 												</select> <i></i>
 											</label>
 										</td>
@@ -494,7 +494,7 @@ $(function(){
 									<tr>
 										<th scope="row">치료목표 </th>
 										<td colspan="3"  class="board_contents">
-											<textarea id="grupGoal" name="grupGoal" class="part_long board_contents" style="width: 100%; min-width: 100%;">${result.GRUP_GOAL }</textarea>
+											<textarea id="grupGoal" name="grupGoal" class="part_long board_contents" style="width: 100%; min-width: 100%;"><c:out value="${result.GRUP_GOAL }"/></textarea>
 										</td>
 									</tr>
 								</tbody>
@@ -524,15 +524,15 @@ $(function(){
 								<tbody id="registerList">						
 									<c:forEach var="list" items="${registerList }" varStatus="idx">
 										<tr class="register">
-											<td>${list.REGISTER_NO }</td>
-											<td>${list.REGISTER_NM }</td>
-											<td>${list.REAL_AGE }</td>
-											<td>${list.REGISTER_GENDER_TXT }</td>
+											<td><c:out value="${list.REGISTER_NO }"/></td>
+											<td><c:out value="${list.REGISTER_NM }"/></td>
+											<td><c:out value="${list.REAL_AGE }"/></td>
+											<td><c:out value="${list.REGISTER_GENDER_TXT }"/></td>
 											<td>
 												<label class="input col"><button class="btn btn-danger registerDel" type="button"><i class="fa fa-cut"></i> 삭제</button></label>
-												<input type="hidden" class="atdrnSeq" value="${list.ATDRN_SEQ }">
-												<input type="hidden" class="progrmSeq" value="${list.PROGRM_SEQ }">
-												<input type="hidden" class="registerSeq" value="${list.REGISTER_SEQ}">
+												<input type="hidden" class="atdrnSeq" value="<c:out value='${list.ATDRN_SEQ }'/>">
+												<input type="hidden" class="progrmSeq" value="<c:out value='${list.PROGRM_SEQ }'/>">
+												<input type="hidden" class="registerSeq" value="<c:out value='${list.REGISTER_SEQ}'/>">
 											</td> 
 										</tr>
 									</c:forEach>

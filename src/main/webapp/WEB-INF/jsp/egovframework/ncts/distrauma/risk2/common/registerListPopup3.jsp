@@ -3,9 +3,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "${common.baseType[0].key() }",
-			updateKey : "${common.baseType[1].key() }",
-			deleteKey : "${common.baseType[2].key() }",
+			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
+			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
+			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
 			lUrl : "/ncts/distrauma/risk2/common/registerListPopup3.do",
 			sUrl : "/ncts/distrauma/risk2/common/registerListPopup3.do"
 	}
@@ -105,11 +105,11 @@ $(function(){
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
 				<input type="hidden" name="registerSeq" value="">
-				<input type="hidden" id="distSeq" name="distSeq" value="${param.searchCondition1}">
-          		<input type="hidden" id="seSeq" name="seSeq" value="${param.seSeq}">
-          		<input type="hidden" id="distType" name="distType" value="${param.distType}">
-          		<input type="hidden" id="distTypeFrm" name="distTypeFrm" value="${param.distTypeFrm}">
-          		<input type="hidden" id="orderSeq" name="orderSeq" value="${param.orderSeq}" value="1">
+				<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.searchCondition1}'/>">
+          		<input type="hidden" id="seSeq" name="seSeq" value="<c:out value='${param.seSeq}'/>">
+          		<input type="hidden" id="distType" name="distType" value="<c:out value='${param.distType}'/>">
+          		<input type="hidden" id="distTypeFrm" name="distTypeFrm" value="<c:out value='${param.distTypeFrm}'/>">
+          		<input type="hidden" id="orderSeq" name="orderSeq" value="<c:out value='${param.orderSeq}'/>"> value="1">
 				<div class="fL wp70">
 					<div>
 						<ul class="searchAreaBox">
@@ -117,8 +117,8 @@ $(function(){
 							    <label class="label">재난명</label>
 							</li>
 							<li class="w150">
-								<input type="text" id="searchKeyword1" name="searchKeyword1" value="${paginationInfo.searchKeyword1}" class="form-control" readonly/>
-								<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">	
+								<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${paginationInfo.searchKeyword1}'/>" class="form-control" readonly/>
+								<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">	
 							</li>
 							<li class="smart-form ml5">
 							    <label class="label">구분</label>
@@ -128,7 +128,7 @@ $(function(){
 									<select id="searchCondition2" name="searchCondition2" class="form-control">
 										<option value="">선택</option>
 										<c:forEach var="list" items="${selist }">
-											<option value="${list.SE_SEQ}" ${list.SE_SEQ eq param.searchCondition2 ? 'selected="selected"':'' } >${list.SE }</option>
+											<option value="<c:out value='${list.SE_SEQ}'/>" <c:out value="${list.SE_SEQ eq param.searchCondition2 ? 'selected=selected':'' }"/> ><c:out value="${list.SE }"/></option>
 										</c:forEach>
 									</select> <i></i>
 								</label>
@@ -137,19 +137,19 @@ $(function(){
 							    <label class="label">대상자명</label>
 							</li>
 							<li class="w100">
-								<input type="text" id="searchKeyword11" name="searchKeyword11" value="${paginationInfo.searchKeyword11}" class="form-control"/>
+								<input type="text" id="searchKeyword11" name="searchKeyword11" value="<c:out value='${paginationInfo.searchKeyword11}'/>" class="form-control"/>
 							</li>
 							<li class="smart-form ml5">
 							    <label class="label">휴대폰</label>
 							</li>
 							<li class="w100">
-								<input type="text" id="searchKeyword4" name="searchKeyword4" value="${paginationInfo.searchKeyword4}" class="form-control devNum"/>
+								<input type="text" id="searchKeyword4" name="searchKeyword4" value="<c:out value='${paginationInfo.searchKeyword4}'/>" class="form-control devNum"/>
 							</li>
 							<li class="smart-form ml5">
 							    <label class="label">상담자</label>
 							</li>
 							<li class="w100">
-								<input type="text" id="searchKeyword5" name="searchKeyword5" value="${paginationInfo.searchKeyword5}" class="form-control"/>
+								<input type="text" id="searchKeyword5" name="searchKeyword5" value="<c:out value='${paginationInfo.searchKeyword5}'/>" class="form-control"/>
 							</li>
 						</ul>
 					</div>
@@ -208,19 +208,19 @@ $(function(){
 								<c:forEach var="list" items="${rslist }" varStatus="idx">
 									<tr>
 										<td class="invisible">
-											<input type="checkbox" class="index" value="${list.REGISTER_SEQ  }">
-											<input type="hidden" name="registerSeq" value="${list.REGISTER_SEQ  }">
-											<input type="hidden" name="registerNo" value="${list.REGISTER_NO  }">
-											<input type="hidden" name="registerNm" value="${list.REGISTER_NM  }">
+											<input type="checkbox" class="index" value="<c:out value='${list.REGISTER_SEQ  }'/>">
+											<input type="hidden" name="registerSeq" value="<c:out value='${list.REGISTER_SEQ  }'/>">
+											<input type="hidden" name="registerNo" value="<c:out value='${list.REGISTER_NO  }'/>">
+											<input type="hidden" name="registerNm" value="<c:out value='${list.REGISTER_NM  }'/>">
 										</td>
 										<td><fmt:formatNumber value="${list.ROWNUM}" pattern="0"/></td>
-										<td>${list.REGISTER_DE}</td>
-										<td>${list.REGISTER_NM}</td>
-										<td>${list.REGISTER_GENDER_TXT}</td>
-										<td>${list.REGISTER_BIRTHDAY}</td>
-										<td>${list.REGISTER_HP1}</td>
-										<td>${list.SINGLE_FAM_TXT }</td>
-										<td>${list.FRST_REGISTER_NM }</td>
+										<td><c:out value="${list.REGISTER_DE}"/></td>
+										<td><c:out value="${list.REGISTER_NM}"/></td>
+										<td><c:out value="${list.REGISTER_GENDER_TXT}"/></td>
+										<td><c:out value="${list.REGISTER_BIRTHDAY}"/></td>
+										<td><c:out value="${list.REGISTER_HP1}"/></td>
+										<td><c:out value="${list.SINGLE_FAM_TXT }"/></td>
+										<td><c:out value="${list.FRST_REGISTER_NM }"/></td>
 									</tr>
 								</c:forEach>
 							</tbody>

@@ -2,7 +2,7 @@
 <script type="text/javascript">
 $(function(){
 	var baseInfo = {
-			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
+			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
 			pop01: "/ncts/distrauma/dist/common/distListPopup01.do",
 			excel : "/ncts/distrauma/recvry2/distprgrm/distprgrmCurtPrcssDownload.do"
 	}
@@ -133,7 +133,7 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" id="distSeq" name="distSeq" value="${param.distSeq}">
+          		<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.distSeq}'/>">
           		<input type="hidden" name="excelFileNm">
 				<input type="hidden" name="excelPageNm">
           		<div class="fL wp70">
@@ -142,8 +142,8 @@ $(function(){
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
-							<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
+							<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -151,14 +151,14 @@ $(function(){
 						    </button>
 						</li>
 						<li class="smart-form ml5">
-							<label class="checkbox checkboxCenter col"><input type="checkbox" id="searchCondition5" name="searchCondition5" value="Y" ${param.searchCondition5 eq 'Y' ? 'checked':'' }><i></i></label>
+							<label class="checkbox checkboxCenter col"><input type="checkbox" id="searchCondition5" name="searchCondition5" value="Y" <c:out value="${param.searchCondition5 eq 'Y' ? 'checked':'' }"/>><i></i></label>
 							<span class="col mt5 mr5" style="padding-left:0px;">전체재난</span>
 						</li>
 						<li class="smart-form ml5">
 						    <label class="label">경험자명</label>
 						</li>
 						<li class="w80">
-							<input type="text" id="registerNm" name="registerNm" value="${param.registerNm}" class="form-control">
+							<input type="text" id="registerNm" name="registerNm" value="<c:out value='${param.registerNm}'/>" class="form-control">
 						</li>
 						<li class="ml10">
 							<button class="btn btn-primary searchReset" id="searchBtn" type="button"><i class="fa fa-search"></i> 검색</button>
@@ -167,7 +167,7 @@ $(function(){
 				</div>
 				<c:if test="${fn:length(rslist) eq '1' }">
 					<c:forEach var="list" items="${rslist }">
-						<input type="hidden" id="registerSeq" name="registerSeq" value="<c:out value="${list.REGISTER_SEQ}"/>">
+						<input type="hidden" id="registerSeq" name="registerSeq" value="<c:out value='${list.REGISTER_SEQ}'/>">
 					</c:forEach>
 				</c:if>
 				
@@ -235,26 +235,26 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
-									<td>${list.CLOSE_SEQ}</td>
-									<td>${list.REGISTER_NO }</td>
-									<td>${list.REGISTER_NM }</td>
-									<td>${list.REGISTER_BIRTHDAY }</td>
-									<td>${list.REGISTER_DE }</td>
-									<td>${list.DIST_NM}</td>
-									<td>${list.REGISTER_REL}</td>
-									<td>${list.PROGRM_TYPE_TXT}</td>
-									<td>${list.PROGRM_SE_01_TXT}</td>
-									<td>${list.PROGRM_SE_02_TXT}</td>
-									<td>${list.GRUP_NM}</td>
-									<td>${list.PROGRS_CNT}</td>
-									<td>${list.MNTRNG1_SEQ}</td>
-									<td>${list.MNTRNG3_SEQ}</td>
-									<td>${list.MNTRNG6_SEQ}</td>
-									<td>${list.CGI_S1}</td>
-									<td>${list.CGI_S2}</td>
-									<td>${list.FRST_USER_NM}(${list.FRST_REGISTER_ID})</td>
+									<td><c:out value="${list.CLOSE_SEQ}"/></td>
+									<td><c:out value="${list.REGISTER_NO }"/></td>
+									<td><c:out value="${list.REGISTER_NM }"/></td>
+									<td><c:out value="${list.REGISTER_BIRTHDAY }"/></td>
+									<td><c:out value="${list.REGISTER_DE }"/></td>
+									<td><c:out value="${list.DIST_NM}"/></td>
+									<td><c:out value="${list.REGISTER_REL}"/></td>
+									<td><c:out value="${list.PROGRM_TYPE_TXT}"/></td>
+									<td><c:out value="${list.PROGRM_SE_01_TXT}"/></td>
+									<td><c:out value="${list.PROGRM_SE_02_TXT}"/></td>
+									<td><c:out value="${list.GRUP_NM}"/></td>
+									<td><c:out value="${list.PROGRS_CNT}"/></td>
+									<td><c:out value="${list.MNTRNG1_SEQ}"/></td>
+									<td><c:out value="${list.MNTRNG3_SEQ}"/></td>
+									<td><c:out value="${list.MNTRNG6_SEQ}"/></td>
+									<td><c:out value="${list.CGI_S1}"/></td>
+									<td><c:out value="${list.CGI_S2}"/></td>
+									<td><c:out value="${list.FRST_USER_NM}"/>(<c:out value="${list.FRST_REGISTER_ID}"/>)</td>
 									<td>
-										<button class="btn btn-primary col ubiReport" type="button" style="padding: 7px 13px;" data-register-seq="${list.REGISTER_SEQ }" data-progrs-seq="${list.PROGRS_SEQ }" data-center-cd="${list.CENTER_CD }">
+										<button class="btn btn-primary col ubiReport" type="button" style="padding: 7px 13px;" data-register-seq="<c:out value='${list.REGISTER_SEQ }'/>" data-progrs-seq="<c:out value='${list.PROGRS_SEQ }'/>" data-center-cd="<c:out value='${list.CENTER_CD }'/>">
 											확인증
 										</button>
 									</td>
