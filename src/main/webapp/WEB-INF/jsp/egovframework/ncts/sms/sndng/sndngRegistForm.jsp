@@ -881,12 +881,12 @@ $(function(){
 			<div class="jarviswidget-sortable active">
 				<ul class="nav nav-tabs">
 					<c:if test="${not empty param.wordsSendYn }">
-						<li class="<c:out value='${selectWordsDetail.WORDS_TYPE eq '4' ? 'active' : '' }'/> </li> 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
-						<li class="<c:out value='${selectWordsDetail.WORDS_TYPE eq '6' ? 'active' : '' }'/>  </li> 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
+						<li class="<c:out value="${selectWordsDetail.WORDS_TYPE eq '4' ? 'active' : '' }"/> 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
+						<li class="<c:out value="${selectWordsDetail.WORDS_TYPE eq '6' ? 'active' : '' }"/> 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
 					</c:if>
 					<c:if test="${empty param.wordsSendYn }">
-						<li class="<c:out value='${result.REGIST_MSG_TYPE eq '4' or empty result.REGIST_MSG_TYPE ? 'active' : '' }'/> 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
-						<li class="<c:out value='${result.REGIST_MSG_TYPE eq '6' ? 'active' : '' }'/> 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
+						<li class="<c:out value="${result.REGIST_MSG_TYPE eq '4' or empty result.REGIST_MSG_TYPE ? 'active' : '' }"/> 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
+						<li class="<c:out value="${result.REGIST_MSG_TYPE eq '6' ? 'active' : '' }"/> 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
 					</c:if>
 				</ul>
 			</div>
@@ -901,7 +901,7 @@ $(function(){
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />	
 						<input type="hidden" name="registSeq" value='<c:out value="${result.REGIST_SEQ }"/>'>
 						<input type="hidden" name="contSeq" value='<c:out value="${result.CONT_SEQ }"/>'>
-						<input type="hidden" name="targetTmpSeq" id="targetTmpSeq" value="<c:out value='${targetTmpSeq.targetTmpSeq }">
+						<input type="hidden" name="targetTmpSeq" id="targetTmpSeq" value="<c:out value='${targetTmpSeq.targetTmpSeq }'/>">
 						<input type="hidden" name="trgterGrpSeq" id="trgterGrpSeq" value="">
 						<input type="hidden" name="trgterGrpGubun" id="trgterGrpGubun" value="">
 						<input type="hidden" name="inputInsertYn" id="inputInsertYn" value="<c:out value='${result.INPUT_INSERT_YN }'/>">
@@ -919,7 +919,7 @@ $(function(){
 							<input type="hidden" id="registMsgType" name="registMsgType" value='<c:out value="${selectWordsDetail.WORDS_TYPE}"/>'>
 						</c:if>
 						<c:if test="${empty param.wordsSendYn }">
-							<input type="hidden" id="registMsgType" name="registMsgType" value="<c:out value='${empty result.REGIST_MSG_TYPE ? '4' : result.REGIST_MSG_TYPE}'/>">
+							<input type="hidden" id="registMsgType" name="registMsgType" value="<c:out value="${empty result.REGIST_MSG_TYPE ? '4' : result.REGIST_MSG_TYPE}"/>">
 						</c:if>
 						<input type="hidden" id="atchFileId" name="atchFileId" value='<c:out value="${result.ATCH_FILE_ID }"/>'>
 						
@@ -1079,11 +1079,11 @@ $(function(){
 											<th>대상자등록</th>
 											<td colspan="2">
 												<div class="fileupload" style="${empty result or (empty param.trgterGrpSeq and result.RISK2_TRGTER_YN eq '0' and result.RECVRY2_TRGTER_YN eq '0' and result.MNGR_TRGTER_YN eq '0' and not empty result.ATCH_FILE_ID) ? '' : 'display:none;'}">
-													${markup.markup1 }
+													<c:out value="${markup.markup1}" escapeXml="false"/>
 												</div>
 												<c:if test="${empty result or (empty param.trgterGrpSeq and result.RISK2_TRGTER_YN eq '0' and result.RECVRY2_TRGTER_YN eq '0' and result.MNGR_TRGTER_YN eq '0' and empty result.INPUT_INSERT_YN)}">
 												</c:if>
-												<input type="hidden" id="targetModify" name="targetModify" value="<c:out value='${empty result ? 'Y' : 'N'}'/>">
+												<input type="hidden" id="targetModify" name="targetModify" value="<c:out value="${empty result ? 'Y' : 'N'}"/>">
 												<c:if test="${not empty result }">
 													<button class="btn btn-primary ml2 targetBtn" type="button" id="modifyBtn" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>><i class="fa fa-edit" title="대상자 수정"></i> 대상자 수정</button>
 												</c:if>

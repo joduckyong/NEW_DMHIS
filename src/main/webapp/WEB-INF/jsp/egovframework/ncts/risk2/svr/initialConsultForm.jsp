@@ -1034,7 +1034,7 @@ function valueChange() {
 				
 				
 				<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>">
-				<input type="hidden" id="searchKeyword2" name="searchKeyword2" value='<c:out value="${not empty param.registerSeq ?param.searchKeyword2:''}"/>'>
+				<input type="hidden" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${not empty param.registerSeq ?param.searchKeyword2:""}'/>">
 				<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>">
 				<input type="hidden" id="se" name="se" value="<c:out value='${param.se}'/>">
 				
@@ -1140,7 +1140,7 @@ function valueChange() {
 												<sec:authentication property="principal.userNm"/>
 											</c:when>
 											<c:otherwise>
-												<c:out value="${result.FRST_USER_NM }"/>
+												<c:out value="${result.FRST_USER_NM }	"/>
 											</c:otherwise>
 										</c:choose>	
 									</td>
@@ -1168,7 +1168,7 @@ function valueChange() {
 											<c:forEach var="cd" items="${codeMap.NCTS40 }">
 												<c:if test="${cd.CODE ne '01' }">
 													<label class="radio">
-														<input type="radio" name="counsultingType" value="<c:out value='${cd.CODE }'/>" class="counsultingType <c:out value="${cd.CODE eq '02' ? 'checkOpen':''}"/><c:out value="${cd.CODE eq '05' ? 'open':''}"/>" <c:out value="${result.COUNSULTING_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
+														<input type="radio" name="counsultingType" value="<c:out value='${cd.CODE }'/>" class="counsultingType <c:out value="${cd.CODE eq '02' ? 'checkOpen':''}"/> <c:out value="${cd.CODE eq '05' ? 'open':''}"/>" <c:out value="${result.COUNSULTING_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
 													</label>
 													<c:if test="${cd.CODE eq '02'}">
 														<span class="fLeft fs15" style="margin: 5px 2px 5px -8px;">(</span>
@@ -1616,7 +1616,7 @@ function valueChange() {
 										<div class="inline-group col">
 											<c:forEach var="cd" items="${codeMap.NCTS47 }">
 												<label class="radio">
-													<input type="radio" name="offerType" value=<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
+													<input type="radio" name="offerType" value="<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
 												</label>
 											</c:forEach>
 											<label class="input w150 col ml6">
@@ -1641,7 +1641,7 @@ function valueChange() {
 									<th colspan="2">상세내용</th>
 									<td colspan="9">
 										<label class="input wp100 col">
-										${dist.DIST_CN }
+											<c:out value="${dist.DIST_CN }"/>
 											<input type="hidden" value="<c:out value='${dist.DIST_CN }'/>" readonly>
 										</label>
 									</td>
@@ -1657,7 +1657,7 @@ function valueChange() {
 									<td colspan="9">
 										<c:out value="${dist.DIST_PLACE }"/>
 										<%-- <label class="input wp100 col">
-											<input type="text" value="<c:out value='${dist.DIST_PLACE }'/>" readonly>
+											<input type="text" value="${dist.DIST_PLACE }" readonly>
 										</label> --%>
 									</td>
 								</tr>
@@ -1825,7 +1825,7 @@ function valueChange() {
 														<input type="checkbox" class="registerRel registerMainRel mainRadio" name="registerRel14" value="Y" <c:out value="${register.REGISTER_REL14 eq 'Y' ? 'checked':''}"/> disabled><i></i>부상자
 													</label>
 													<label class="radio">신체손상 있음<input type="radio" class="registerRel registerRel14InjAt checkOpen" name="registerRel14InjAt" value="Y" <c:out value="${result.REGISTER_REL14_INJ_AT eq 'Y' ?'checked':''}"/>><i></i></label>
-														<span class="col mt10 mr5">(입원</span><label class="radio"><input type="radio" class="registerRel radioCheck" name="registerRel14InjDetail" value="01" <c:out value="${result.REGISTER_REL14_INJ_DETAIL eq '01' ?'checked':''}"/><c:out value="${result.REGISTER_REL14_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
+														<span class="col mt10 mr5">(입원</span><label class="radio"><input type="radio" class="registerRel radioCheck" name="registerRel14InjDetail" value="01" <c:out value="${result.REGISTER_REL14_INJ_DETAIL eq '01' ?'checked':''}"/> <c:out value="${result.REGISTER_REL14_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
 														<span class="col mt10 mr5">통원</span><label class="radio"><input type="radio" class="registerRel radioCheck" name="registerRel14InjDetail" value="02" <c:out value="${result.REGISTER_REL14_INJ_DETAIL eq '02' ?'checked':''}"/> <c:out value="${result.REGISTER_REL14_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
 														<span class="col mt10 mr5">치료받지 않음</span><label class="radio"><input type="radio" class="registerRel radioCheck" name="registerRel14InjDetail" value="03" <c:out value="${result.REGISTER_REL14_INJ_DETAIL eq '03' ?'checked':''}"/> <c:out value="${result.REGISTER_REL14_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
 														<span class="col mt10 mr10">)</span>
@@ -2227,7 +2227,7 @@ function valueChange() {
 												<input type="radio" name="protctEq1" value="Y" class="protctEq1 open" <c:out value="${result.PROTCT_EQ1 eq 'Y' ? 'checked':''}"/>><i></i>착용
 											</label>
 											<label class="radio">
-												<input type="radio" name="protctEq1" value="N" class="protctEq1" <c:out value="${result.PROTCT_EQ1 eq 'N' ? 'checked':''}"/><i></i>미착용
+												<input type="radio" name="protctEq1" value="N" class="protctEq1" <c:out value="${result.PROTCT_EQ1 eq 'N' ? 'checked':''}"/>><i></i>미착용
 											</label>
 										</div>
 									</td>
@@ -2515,10 +2515,8 @@ function valueChange() {
 											<label class="checkbox">
 												<input type="checkbox" name="physclSympt29" value="Y" class="physclSympt29 open" <c:out value="${result.PHYSCL_SYMPT29 eq 'Y' ? 'checked':''}"/>><i></i>기타
 											</label>
-											<label class="input dInblock" style="width:calc(100% - 60px);">"/>
-
-												<input type="text" id="physclSympt29Detail" name="physclSympt29Detail" value="<c:out value='${result.PHYSCL_SYMPT29_DETAIL}'/>"/>
-												" >
+											<label class="input dInblock" style="width:calc(100% - 60px);">
+												<input type="text" id="physclSympt29Detail" name="physclSympt29Detail" value="<c:out value='${result.PHYSCL_SYMPT29_DETAIL}'/>" >
 											</label>
 										</div>
 									</td>
@@ -2751,7 +2749,7 @@ function valueChange() {
 										<label class="select w50 col">
 											<select id="cognitiveSeverity3" name="cognitiveSeverity3" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="<c:out value='${stat.index}'/> <c:out value="${result.COGNITIVE_SEVERITY3 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
+													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.COGNITIVE_SEVERITY3 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -2919,7 +2917,7 @@ function valueChange() {
 										<label class="select w50 col">
 											<select id="memtalSeverity6" name="memtalSeverity6" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.MEMTAL_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/>></option>
+													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.MEMTAL_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -2947,7 +2945,7 @@ function valueChange() {
 										<label class="select w50 col">
 											<select id="physicalSeverity6" name="physicalSeverity6" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.PHYSICAL_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}'"/></option>
+													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.PHYSICAL_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -2961,7 +2959,7 @@ function valueChange() {
 										<label class="select w50 col">
 											<select id="cognitiveSeverity6" name="cognitiveSeverity6" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="${stat.index}'/>" <c:out value="${result.COGNITIVE_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
+													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.COGNITIVE_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -3235,7 +3233,7 @@ function valueChange() {
 									<td colspan="2">
 										<div class="inline-group col">
 											<label class="radio">
-												<input type="radio" name="suicideThinkAt" value="1" <c:out value="{result.SUICIDE_THINK_AT eq '1' ? 'checked':''}"/>><i></i>예
+												<input type="radio" name="suicideThinkAt" value="1" <c:out value="${result.SUICIDE_THINK_AT eq '1' ? 'checked':''}"/>><i></i>예
 											</label>
 											
 										</div>
@@ -3338,7 +3336,7 @@ function valueChange() {
 										<span class="col mt7 mr10">본인에게 도움을 줄 수 있는 사람이 있습니까?</span>
 										<div class="inline-group col textControl">
 											<label class="radio">
-												<input type="radio" class="resetSupport open" name="supportType" value="Y" <c:out value="${result.SUPPORT_TYPE eq 'Y' ?'checked':''}"><i></i>예
+												<input type="radio" class="resetSupport open" name="supportType" value="Y" <c:out value="${result.SUPPORT_TYPE eq 'Y' ?'checked':''}"/>><i></i>예
 											</label>
 											<label class="input w120 col mr20">
 												<input type="text" class="resetSupport radioInput" name="supportExper" value="<c:out value='${result.SUPPORT_EXPER}'/>" placeholder="관계: 직접기입">
@@ -3394,7 +3392,7 @@ function valueChange() {
 										<div class="inline-group">
 											<c:forEach var="cd" items="${codeMap.NCTS73 }">
 												<label class="radio">
-													<input type="radio" class="resetCure" name="treatmentAt1" value="<c:out value='${cd.CODE '/>}" <c:out value="${result.TREATMENT_AT1 eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
+													<input type="radio" class="resetCure" name="treatmentAt1" value="<c:out value='${cd.CODE }'/>" <c:out value="${result.TREATMENT_AT1 eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
 												</label>
 											</c:forEach>
 										</div>
@@ -3404,7 +3402,7 @@ function valueChange() {
 								<tr>
 									<td colspan="5">
 										<label class="checkbox">
-											<input type="checkbox" class="resetCure" name="historyAt4" value="Y" <c:out value="${result.HISTORY_AT4 eq 'Y' ?'checked':''}><i></i>정신과적 치료
+											<input type="checkbox" class="resetCure" name="historyAt4" value="Y" <c:out value="${result.HISTORY_AT4 eq 'Y' ?'checked':''}"/>><i></i>정신과적 치료
 										</label>
 									</td>
 									<td colspan="7">
@@ -3508,7 +3506,7 @@ function valueChange() {
 										<div class="inline-group">
 											<c:forEach var="cd" items="${codeMap.NCTS73 }">
 												<label class="radio">
-													<input type="radio" class="resetCure" name="treatmentAt3" value="${cd.CODE }" ${result.TREATMENT_AT3 eq cd.CODE ? 'checked':''}"/>><i></i>
+													<input type="radio" class="resetCure" name="treatmentAt3" value="<c:out value='${cd.CODE }'/>" <c:out value="${result.TREATMENT_AT3 eq cd.CODE ? 'checked':''}"/>><i></i>
 													<c:choose>
 														<c:when test="${cd.CODE eq '01'}">이용종결</c:when>
 														<c:when test="${cd.CODE eq '02'}">이용중</c:when>
@@ -3790,7 +3788,7 @@ function valueChange() {
 											<div class="inline-group m0">                                                                                                  
 												<label class="checkbox">                                                                                   
 													<input type="checkbox" id="stress28" class="stressCk" name="stress28" value="Y" <c:out value="${result.STRESS28 eq 'Y' ?'checked':''}"/>><i></i>법적 분쟁
-												</label>
+												</label>                                                                                                      
 											</div>                                                                                                         
 											<div class="inline-group m0 textControl">                                                                                                  
 												<label class="checkbox">                                                                                   
@@ -4325,7 +4323,7 @@ function valueChange() {
 									<td rowspan="2" class="tCenter">
 										<div class="dInblock">
 											<label class="radio">
-												<input type="radio" class="continuAt cstiResult" name="continuAt" value="Y" <c:out value="${result.CONTINU_AT eq 'Y' ?'checked':'' }"/>><i></i>예
+												<input type="radio" class="continuAt cstiResult" name="continuAt" value="Y" ${result.CONTINU_AT eq 'Y' ?'checked':'' }"/><i></i>예
 											</label>
 										</div>
 									</td>
@@ -4364,7 +4362,7 @@ function valueChange() {
 												<div class="inline-group m0 textControl">
 													<label class="radio">
 														<input type="radio" name="cstiResult" class="continuAtN cstiResult" value="<c:out value='${cd.CODE }'/>" <c:out value="${result.CSTI_RESULT eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
-													</label>"/>
+													</label>
 												</div>
 											</c:if>
 											<c:if test="${cd.CODE eq '01'}">

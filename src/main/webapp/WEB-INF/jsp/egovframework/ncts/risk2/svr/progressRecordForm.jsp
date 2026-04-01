@@ -4679,7 +4679,7 @@ function valueChange() {
 												</c:if>
 											</c:forEach>
 											<label class="input w150 col ml6">
-												<input type="text" id="continuTypeDetail" name="continuTypeDetail" class="radioInput" value="<c:out value='${result.CONTINU_TYPE_DETAIL}'/>"/>" placeholder="기타 선택시 입력">
+												<input type="text" id="continuTypeDetail" name="continuTypeDetail" class="radioInput" value="<c:out value='${result.CONTINU_TYPE_DETAIL}'/>" placeholder="기타 선택시 입력">
 											</label>
 										</div>
 									</td>

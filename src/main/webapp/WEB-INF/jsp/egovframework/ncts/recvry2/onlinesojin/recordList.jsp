@@ -189,8 +189,8 @@ $(function(){
 						<li class="w150 mr5">
 							<select name="searchCondition1" class="form-control">
 								<option value="">전체</option>
-								<option value="0" <c:out value="${"0" eq param.searchCondition1 ? 'selected=selected':''}"/>>개인</option>
-								<option value="1" <c:out value="${"1" eq param.searchCondition1 ? 'selected=selected':''}"/>>단체</option>
+								<option value="0" <c:out value="${'0' eq param.searchCondition1 ? 'selected=selected':''}"/>>개인</option>
+								<option value="1" <c:out value="${'1' eq param.searchCondition1 ? 'selected=selected':''}"/>>단체</option>
 							</select> <i></i>
 						</li>
 						

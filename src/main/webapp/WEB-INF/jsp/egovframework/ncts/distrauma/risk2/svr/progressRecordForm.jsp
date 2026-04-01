@@ -3689,7 +3689,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<th class="">PHQ-9</th>
 									<td colspan="2">
 										<label class="input w40 col">
-											<input type="text" class="evalSum loadvalue" data-type="PHQ_9" id="phq9" name="phq9" value="<c:out value='${result.PHQ_9 }'/>>" >
+											<input type="text" class="evalSum loadvalue" data-type="PHQ_9" id="phq9" name="phq9" value="<c:out value='${result.PHQ_9 }'/>" >
 										</label>
 										<label class="select w80 col ml5">
 											<select id="evalRs03" name="evalRs03" class="evlItem loadvalue" disabled>
@@ -3738,7 +3738,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<!-- <th class="evalStartBtn">GAD-7</th> -->
 									<td colspan="2">
 										<label class="input w40 col ">
-											<input type="text" class="evalSum loadvalue" data-type="GAD_7" id="gad7" name="gad7" value="<c:out value='${result.GAD_7 }'/>>" >
+											<input type="text" class="evalSum loadvalue" data-type="GAD_7" id="gad7" name="gad7" value="<c:out value='${result.GAD_7 }'/>" >
 										</label>
 										<label class="select w80 col ml5">
 											<select id="evalRs04" name="evalRs04" class="evlItem loadvalue" disabled>
@@ -3786,7 +3786,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<th class="">PHQ-15</th>
 									<td colspan="2">
 										<label class="input w40 col">
-											<input type="text" class="evalSum loadvalue" data-type="PHQ_15" id="phq15" name="phq15" value="<c:out value='${result.PHQ_15 }'/>>" >
+											<input type="text" class="evalSum loadvalue" data-type="PHQ_15" id="phq15" name="phq15" value="<c:out value='${result.PHQ_15 }'/>" >
 										</label>
 										<label class="select w80 col ml5">
 											<select id="evalRs05" name="evalRs05" class="evlItem loadvalue" disabled>
@@ -3829,7 +3829,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="supportAgency" value="01"  class="open loadvalue" <c:out value="${result.SUPPORT_AGENCY eq '01' ?'checked':'' }"/>><i></i>정신의료기관
 											</label>
 											<label class="input w150 col ml6">
-												<input type="text" name="supportAgencyDetail01" class="resetSupportAgency loadvalue radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_01}'/>>" <c:out value="${result.SUPPORT_AGENCY eq '01' ? '':'readonly' }"/> placeholder="정신의료기관 상세명">
+												<input type="text" name="supportAgencyDetail01" class="resetSupportAgency loadvalue radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_01}'/>" <c:out value="${result.SUPPORT_AGENCY eq '01' ? '':'readonly' }"/> placeholder="정신의료기관 상세명">
 											</label>											
 										</div>
 									</td>
@@ -3878,7 +3878,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="supportAgency" value="03" class="open loadvalue" <c:out value="${result.SUPPORT_AGENCY eq '03' ?'checked':'' }"/>><i></i>기타
 											</label>
 											<label class="input w150 col ml6">
-												<input type="text" name="supportAgencyDetail" class="resetSupportAgency loadvalue radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL}'/>>" placeholder="연계기관 상세명">
+												<input type="text" name="supportAgencyDetail" class="resetSupportAgency loadvalue radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL}'/>" placeholder="연계기관 상세명">
 											</label>
 										</div>
 									</td>

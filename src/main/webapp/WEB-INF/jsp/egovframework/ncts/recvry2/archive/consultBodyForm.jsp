@@ -157,7 +157,7 @@ $(function(){
 							<tr>
 								<td><label class="input"><input type="text" id="registerChannel" name="registerChannel" value="<c:out value='${result.REGISTER_CHANNEL }'/>" ></label></td>
 								<td><label class="input"><input type="text" id="registerDise" name="registerDise" value="<c:out value='${result.REGISTER_DISE }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerDiseType" name="registerDiseType" value="v${result.REGISTER_DISE_TYPE }'/>" ></label></td>
+								<td><label class="input"><input type="text" id="registerDiseType" name="registerDiseType" value="<c:out value='${result.REGISTER_DISE_TYPE }'/>" ></label></td>
 								<td colspan="4"><label class="input"><input type="text" id="programNm" name="programNm" value="<c:out value='${result.PROGRAM_NM }'/>" ></label></td>
 							</tr>
 							<tr>
@@ -166,19 +166,19 @@ $(function(){
 							<tr>
 								<th>동의서</th>
 								<td colspan="6">
-									<c:out value="${markup.markup1 }"/>
+									<c:out value="${markup.markup1 }" escapeXml="false"/>
 								</td>
 							</tr>
 							<tr>
 								<th>상담일지</th>
 								<td colspan="6">
-									<c:out value="${markup.markup2 }"/>
+									<c:out value="${markup.markup2 }" escapeXml="false"/>
 								</td>
 							</tr>
 							<tr>
 								<th>심리검사보고서</th>
 								<td colspan="6">
-									<c:out value="${markup.markup3 }"/>
+									<c:out value="${markup.markup3 }" escapeXml="false"/>
 								</td>
 							</tr>
 						</tbody>

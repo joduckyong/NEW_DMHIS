@@ -1446,7 +1446,7 @@ $(function(){
         	<tr>
 	        	<th>첨부파일</th>
 	        	<td colspan="9">
-	        		${markup}
+	        		<c:out value="${markup}" escapeXml="false"/>
 				</td>
         	</tr>
         </tbody>

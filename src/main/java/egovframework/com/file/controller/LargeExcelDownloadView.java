@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.net.URLEncoder;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -54,104 +56,187 @@ public class LargeExcelDownloadView {
 	private static int ROW_ACCESS_WINDOW_SIZE = 500;
 	private static final String fileStorePath = EgovProperties.getProperty("Globals.fileStorePath");
     
-	public void download(HttpServletRequest request, HttpServletResponse response, HashMap<String, Object> paramMap,
-			String fileName, String templateFile) throws IOException {
-		
-		String tempPath = request.getSession().getServletContext().getRealPath("/WEB-INF/report");
-		
-		if(fileName.indexOf("../") >= 0){
-			fileName = fileName.replaceAll("../", "");
-		}
-		if(templateFile.indexOf("../") >= 0){
-			templateFile = templateFile.replaceAll("../", "");
-		}
-		
-		SXSSFWorkbook sxssfWorkbook = null;
-		try {
-			 InputStream is = new BufferedInputStream(new FileInputStream(tempPath + "/" + templateFile));
-			 setDisposition(fileName,request,response);
-			 
-			 XSSFWorkbook xssfWorkbook = new XSSFWorkbook(is);
-			 int sheetNum = xssfWorkbook.getNumberOfSheets();
-			 sxssfWorkbook = new SXSSFWorkbook(xssfWorkbook, ROW_ACCESS_WINDOW_SIZE);
-			 
-			 for(int i=0; i<sheetNum; i++) {
-				 XSSFSheet orginSheet = xssfWorkbook.getSheetAt(i);
-				 int rowNo = orginSheet.getLastRowNum();
-				 
-				 Sheet sheet = null;
-				 Cell cell = null;
-				 
-				 // 셀 헤더 카운트
-				 // int cellHeaderIndex = 0;								
-				 int cellIndex = 0;								
-				 
-				 sheet = sxssfWorkbook.getSheetAt(i); // 워크시트 생성
-				 sxssfWorkbook.setCompressTempFiles(true); // 임시파일 압축
-				 
-				 List<HashMap<String, Object>> rslist = (List<HashMap<String, Object>>) paramMap.get("rslist"+i);
-				 /*String headerName = paramMap.get("headerName").toString();
-			String headerColnms[] = headerName.split(",");*/
-				 String name = paramMap.get("name"+i).toString();
-				 String columns[] = name.split(",");
-				 
-				 // Row row = sheet.createRow(rowNo);
-				 // header 생성
-				 /*for(String header : headerColnms) {
-					cell = row.createCell(cellHeaderIndex++);
-					cell.setCellValue(header);
-					//cell.setCellStyle(createBodyStyle(workbook, "CENTER");
-				}*/
-				 
-				 //row = sheet.createRow(rowNo);
-				 
-				 CellStyle cellStyle = getCellStyle(sxssfWorkbook);
-				 // 데이터 생성
-				 for (Map<String, Object> tempRow : rslist) {
-					 cellIndex = null == paramMap.get("cellIndex") ? 0 :Integer.parseInt(paramMap.get("cellIndex").toString());
-					 Row row = sheet.createRow(++rowNo);
-					 
-					 for(String key : columns) {
-						 if(StringUtils.isEmpty(key)) {
-							 continue;
-						 }
-						 
-						 cell = row.createCell(cellIndex);
-						 if(null != paramMap.get("cellStyle")) cell.setCellStyle(cellStyle);
-						 
-						 Object value = tempRow.get(key);
-						 
-						 if (value instanceof BigDecimal) {
-							 cell.setCellValue(((BigDecimal) value).toString());
-						 } else if (value instanceof Double) {
-							 cell.setCellValue(((Double) value).toString());
-						 } else if (value instanceof Long) {
-							 cell.setCellValue(((Long) value).toString());
-						 } else if (value instanceof Integer) {
-							 cell.setCellValue(((Integer) value).toString());
-						 } else {
-							 cell.setCellValue((String) value);
-						 }
-						 
-						 cellIndex++;
-					 }
-				 }	 
-				 ((SXSSFSheet) sheet).flushRows(rslist.size());
-			 }
-			 ServletOutputStream output = response.getOutputStream();
-			 output.flush();
-			 sxssfWorkbook.write(output);
-			 output.flush();			 
-			 output.close();	
-			 sxssfWorkbook.dispose();
-			
-		} catch (IOException e) {
-			if(log.isDebugEnabled()) log.debug(e.getMessage());
-		} catch (Exception e) {
-			if(log.isDebugEnabled()) log.debug(e.getMessage());
-		} finally {
-			if(null != sxssfWorkbook) sxssfWorkbook.close();
-		}
+//	public void download(HttpServletRequest request, HttpServletResponse response, HashMap<String, Object> paramMap,
+//			String fileName, String templateFile) throws IOException {
+//		
+//		String tempPath = request.getSession().getServletContext().getRealPath("/WEB-INF/report");
+//		
+//		if(fileName.indexOf("../") >= 0){
+//			fileName = fileName.replaceAll("../", "");
+//		}
+//		if(templateFile.indexOf("../") >= 0){
+//			templateFile = templateFile.replaceAll("../", "");
+//		}
+//		
+//		SXSSFWorkbook sxssfWorkbook = null;
+//		try {
+//			 InputStream is = new BufferedInputStream(new FileInputStream(tempPath + "/" + templateFile));
+//			 setDisposition(fileName,request,response);
+//			 
+//			 XSSFWorkbook xssfWorkbook = new XSSFWorkbook(is);
+//			 int sheetNum = xssfWorkbook.getNumberOfSheets();
+//			 sxssfWorkbook = new SXSSFWorkbook(xssfWorkbook, ROW_ACCESS_WINDOW_SIZE);
+//			 
+//			 for(int i=0; i<sheetNum; i++) {
+//				 XSSFSheet orginSheet = xssfWorkbook.getSheetAt(i);
+//				 int rowNo = orginSheet.getLastRowNum();
+//				 
+//				 Sheet sheet = null;
+//				 Cell cell = null;
+//				 
+//				 // 셀 헤더 카운트
+//				 // int cellHeaderIndex = 0;								
+//				 int cellIndex = 0;								
+//				 
+//				 sheet = sxssfWorkbook.getSheetAt(i); // 워크시트 생성
+//				 sxssfWorkbook.setCompressTempFiles(true); // 임시파일 압축
+//				 
+//				 List<HashMap<String, Object>> rslist = (List<HashMap<String, Object>>) paramMap.get("rslist"+i);
+//				 /*String headerName = paramMap.get("headerName").toString();
+//			String headerColnms[] = headerName.split(",");*/
+//				 String name = paramMap.get("name"+i).toString();
+//				 String columns[] = name.split(",");
+//				 
+//				 // Row row = sheet.createRow(rowNo);
+//				 // header 생성
+//				 /*for(String header : headerColnms) {
+//					cell = row.createCell(cellHeaderIndex++);
+//					cell.setCellValue(header);
+//					//cell.setCellStyle(createBodyStyle(workbook, "CENTER");
+//				}*/
+//				 
+//				 //row = sheet.createRow(rowNo);
+//				 
+//				 CellStyle cellStyle = getCellStyle(sxssfWorkbook);
+//				 // 데이터 생성
+//				 for (Map<String, Object> tempRow : rslist) {
+//					 cellIndex = null == paramMap.get("cellIndex") ? 0 :Integer.parseInt(paramMap.get("cellIndex").toString());
+//					 Row row = sheet.createRow(++rowNo);
+//					 
+//					 for(String key : columns) {
+//						 if(StringUtils.isEmpty(key)) {
+//							 continue;
+//						 }
+//						 
+//						 cell = row.createCell(cellIndex);
+//						 if(null != paramMap.get("cellStyle")) cell.setCellStyle(cellStyle);
+//						 
+//						 Object value = tempRow.get(key);
+//						 
+//						 if (value instanceof BigDecimal) {
+//							 cell.setCellValue(((BigDecimal) value).toString());
+//						 } else if (value instanceof Double) {
+//							 cell.setCellValue(((Double) value).toString());
+//						 } else if (value instanceof Long) {
+//							 cell.setCellValue(((Long) value).toString());
+//						 } else if (value instanceof Integer) {
+//							 cell.setCellValue(((Integer) value).toString());
+//						 } else {
+//							 cell.setCellValue((String) value);
+//						 }
+//						 
+//						 cellIndex++;
+//					 }
+//				 }	 
+//				 ((SXSSFSheet) sheet).flushRows(rslist.size());
+//			 }
+//			 ServletOutputStream output = response.getOutputStream();
+//			 output.flush();
+//			 sxssfWorkbook.write(output);
+//			 output.flush();			 
+//			 output.close();	
+//			 sxssfWorkbook.dispose();
+//			
+//		} catch (IOException e) {
+//			if(log.isDebugEnabled()) log.debug(e.getMessage());
+//		} catch (Exception e) {
+//			if(log.isDebugEnabled()) log.debug(e.getMessage());
+//		} finally {
+//			if(null != sxssfWorkbook) sxssfWorkbook.close();
+//		}
+//	}
+	
+	public void download(HttpServletRequest request, HttpServletResponse response,
+	        HashMap<String, Object> paramMap, String fileName, String templateFile) throws IOException {
+
+	    // 1. 경로 조작 방어: Path.normalize() + basePath 탈출 검증
+	    String tempPath = request.getSession().getServletContext().getRealPath("/WEB-INF/report");
+	    Path basePath = Paths.get(tempPath).toAbsolutePath().normalize();
+	    Path resolvedTemplate = basePath.resolve(templateFile).normalize();
+	    Path resolvedFileName = basePath.resolve(fileName).normalize();
+
+	    if (!resolvedTemplate.startsWith(basePath) || !resolvedFileName.startsWith(basePath)) {
+	        log.warn("경로 조작 시도 감지: fileName={}, templateFile={}", fileName, templateFile);
+	        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+	        return;
+	    }
+
+	    SXSSFWorkbook sxssfWorkbook = null;
+
+	    // 2. InputStream과 XSSFWorkbook을 try-with-resources로 자동 해제
+	    try (InputStream is = new BufferedInputStream(
+	                new FileInputStream(resolvedTemplate.toFile()));
+	         XSSFWorkbook xssfWorkbook = new XSSFWorkbook(is)) {
+
+	        setDisposition(resolvedFileName.getFileName().toString(), request, response);
+
+	        int sheetNum = xssfWorkbook.getNumberOfSheets();
+	        sxssfWorkbook = new SXSSFWorkbook(xssfWorkbook, ROW_ACCESS_WINDOW_SIZE);
+	        sxssfWorkbook.setCompressTempFiles(true);
+
+	        for (int i = 0; i < sheetNum; i++) {
+	            XSSFSheet originSheet = xssfWorkbook.getSheetAt(i);
+	            int rowNo = originSheet.getLastRowNum();
+
+	            Sheet sheet = sxssfWorkbook.getSheetAt(i);
+	            CellStyle cellStyle = getCellStyle(sxssfWorkbook);
+
+	            List<HashMap<String, Object>> rslist =
+	                (List<HashMap<String, Object>>) paramMap.get("rslist" + i);
+	            String[] columns = paramMap.get("name" + i).toString().split(",");
+
+	            for (Map<String, Object> tempRow : rslist) {
+	                int cellIndex = (paramMap.get("cellIndex") == null)
+	                    ? 0 : Integer.parseInt(paramMap.get("cellIndex").toString());
+
+	                Row row = sheet.createRow(++rowNo);
+
+	                for (String key : columns) {
+	                    if (StringUtils.isEmpty(key)) continue;
+
+	                    Cell cell = row.createCell(cellIndex);
+	                    if (paramMap.get("cellStyle") != null) cell.setCellStyle(cellStyle);
+
+	                    Object value = tempRow.get(key);
+	                    if      (value instanceof BigDecimal) cell.setCellValue(value.toString());
+	                    else if (value instanceof Double)     cell.setCellValue(value.toString());
+	                    else if (value instanceof Long)       cell.setCellValue(value.toString());
+	                    else if (value instanceof Integer)    cell.setCellValue(value.toString());
+	                    else                                  cell.setCellValue((String) value);
+
+	                    cellIndex++;
+	                }
+	            }
+	            ((SXSSFSheet) sheet).flushRows(rslist.size());
+	        }
+
+	        // 3. ServletOutputStream도 try-with-resources로 관리
+	        try (ServletOutputStream output = response.getOutputStream()) {
+	            sxssfWorkbook.write(output);
+	            output.flush();
+	        }
+	        sxssfWorkbook.dispose();
+
+	    } catch (IOException e) {
+	        if (log.isDebugEnabled()) log.debug(e.getMessage());
+	    } catch (Exception e) {
+	        if (log.isDebugEnabled()) log.debug(e.getMessage());
+	    } finally {
+	        // 4. SXSSFWorkbook은 Closeable이므로 finally에서 안전하게 해제
+	        if (sxssfWorkbook != null) {
+	            try { sxssfWorkbook.close(); } catch (IOException ignored) {}
+	        }
+	    }
 	}
 	
 	public void serverSave(HttpServletRequest request, HttpServletResponse response, HashMap<String, Object> paramMap,

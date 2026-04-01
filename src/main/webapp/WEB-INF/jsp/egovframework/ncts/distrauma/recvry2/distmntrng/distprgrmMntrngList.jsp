@@ -272,7 +272,7 @@ $(function(){
 								<li><button class="btn btn-primary ml2" type="button" id="updBtn" style="..."<i class="fa fa-edit" title="수정"></i> 수정</button></li>
 							</c:if>
 							<c:if test="${pageInfo.DELETE_AT eq 'Y' }">
-								<li><button class="btn btn-danger ml2"  type="button" id="delBtn" style="display:<c:out value='${rs.REGISTER_STATE_CD_CNT eq 0 ? 'block':'none'}'/>"><i class="fa fa-cut" title="삭제"></i> 삭제</button></li>
+								<li><button class="btn btn-danger ml2"  type="button" id="delBtn" style=display:<c:out value="${rs.REGISTER_STATE_CD_CNT eq 0 ? 'block':'none'}"/>><i class="fa fa-cut" title="삭제"></i> 삭제</button></li>
 							</c:if>
 						</ul>
 					</div>

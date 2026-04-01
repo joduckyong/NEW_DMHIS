@@ -19,7 +19,7 @@ $(function(){
 	}
 	// ckEditor Height 설정
 	CKEDITOR.replace('cstiCn1',{height : 200});
-
+	
 	$.setValidation = function(){
 		validator = $("#iForm").validate({
 			ignore : "",
@@ -43,21 +43,21 @@ $(function(){
 			}
 		});
 	}
-
+	
 	$.fn.noticeBtnBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
-
+			
 			$.popAction.width = 1500;
 			$.popAction.height = 900;
 			$.popAction.target = "popup03";
 			$.popAction.url = baseInfo.pop03;
 			$.popAction.form = document.popForm;
 			$.popAction.init();
-
+			
 		})
 	}
-
+	
 	$.fn.saveBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
@@ -65,22 +65,22 @@ $(function(){
 				validator.focusInvalid();
 				return false;
 			}
-
-			if($.saveItem()) $.saveProc();
+			
+			if($.saveItem()) $.saveProc();	
 		})
 	}
-
+	
 	$.saveItem = function(){
 		var isCheck = true;
-
+		
 		var continuAt = $("input[name='continuAt']:checked").val();
-
+			
 		var cstiDe = $(".cstiDe").val();
 		var cstiEndDe = $(".cstiEndDe").val();
-
+		
 		var cstiBeginTimeHour = $("#cstiBeginTimeHour").val();
 		var cstiEndTimeHour = $("#cstiEndTimeHour").val();
-
+		
 		if(cstiDe > cstiEndDe){
 			alert("상담시작일자가 상담종료일자보다 이후입니다.");
 			return;
@@ -90,7 +90,7 @@ $(function(){
 				return;
 			}
 		}
-
+		
 		if(continuAt == "Y"){
 			if($.isNullStr($("#continuDe").val())){
 				alert("다음 상담일자를 지정해주세요.");
@@ -98,7 +98,7 @@ $(function(){
 				return false;
 			}
 		}
-
+			
 		if($("input[name ='cognitiveAt1']:checked").val() == "Y") {
 			if($.isNullStr($("input[name='suicideThinkAt']:checked").val())){
 				alert("자살생각여부를 선택하시기 바랍니다.");
@@ -116,10 +116,10 @@ $(function(){
 				return false;
 			}
 		}
-
+		
 		return isCheck;
-	}
-
+	}	
+	
 	$.fn.importBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
@@ -131,17 +131,17 @@ $(function(){
 			$.popAction.init();
 		})
 	}
-
+	
 	$.saveProc = function(){
 		var searchSeq = $("#searchCondition1").val();
-
+		
 		if(!confirm("저장하시겠습니까?")) return false;
 		$(".stressCk").prop("disabled", false);
 		$(".resetCure").prop("disabled", false);
 		$(".radioCheck").prop("disabled", false);
 		$(".newUnknown").find("input").prop("disabled", false);
 		$(".newUnknown").find("select").prop("disabled", false);
-
+		
 		makeSnapshot(document.iForm, "cstiCn1");
 		$("#iForm").ajaxForm({
 			type: 'POST',
@@ -160,18 +160,18 @@ $(function(){
         });
 
         $("#iForm").submit();
-
+		
 	}
-
+	
 	$.fn.smsGuideBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
-			$.smsGuideProc();
+			$.smsGuideProc();	
 		});
 	};
-
+	
 	$.smsGuideProc = function(){
-
+		
 		if(!confirm("문자안내로 저장하시겠습니까?")) return false;
 		$.ajax({
 			type: 'POST',
@@ -187,10 +187,10 @@ $(function(){
 			}
         });
 
-
-
+        
+		
 	}
-
+	
 	$.searchAction = function(){
 		with(document.sForm){
 			action = baseInfo.lUrl;
@@ -198,7 +198,7 @@ $(function(){
 			submit();
 		}
 	}
-
+	
 	$.fn.distSearchBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
@@ -210,7 +210,7 @@ $(function(){
 			$.popAction.init();
 		})
 	}
-
+	
 	$.popDistSeqChange = function(obj){
 		$("#searchCondition1").val(obj.distSeq);
 		$("#distSeq").val(obj.distSeq);
@@ -218,11 +218,11 @@ $(function(){
 		$("#se").val(obj.se);
 		$("#searchKeyword1").val(obj.distNm);
 		$("#infectious").val(obj.infectious);
-
+		
 		$.searchAction();
-
+				
 	}
-
+	
 	$.fn.registerSearchBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
@@ -237,10 +237,10 @@ $(function(){
 			$.popAction.url = baseInfo.pop02;
 			$.popAction.form = document.sForm;
 			$.popAction.init();
-
+			
 		})
 	}
-
+	
 	$.fn.evalStartBtnOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
@@ -254,10 +254,10 @@ $(function(){
 			$.popAction.url = baseInfo.eval01;
 			$.popAction.form = document.popForm;
 			$.popAction.init();
-
+			
 		})
 	}
-
+	
 
 	$.fn.evalStartBtnEvt = function(){
 		var _this = $(this);
@@ -297,7 +297,7 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.loadCnncEvlResult = function(){
 		$.ajax({
 			type: 'POST',
@@ -315,44 +315,44 @@ $(function(){
 						} else {
 							$("[name='historyAt7']").prop("checked", false);
 						} */
-
+						
 						var p4 = data.rs.P4_G == undefined ? "" : data.rs.P4_G;
 						var pcPtsd = data.rs.PCPTSD_ALL_TOTAL == undefined ? "" : data.rs.PCPTSD_ALL_TOTAL;
 						var phq9 = data.rs.PHQ9_ALL_TOTAL == undefined ? "" : data.rs.PHQ9_ALL_TOTAL;
 						var gad7 = data.rs.GAD7_ALL_TOTAL == undefined ? "" : data.rs.GAD7_ALL_TOTAL;
 						var phq15 = data.rs.PHQ15_ALL_TOTAL == undefined ? "" : data.rs.PHQ15_ALL_TOTAL;
-
+						
 						if(p4 == "" && data.rs.P4_ALL_TOTAL != "") $("#p4").val(1);
 						else if(p4 == "") $("#p4").val("");
 						else if(p4==2) $("#p4").val(3);
 						else if(p4<=1) $("#p4").val(1);
-
+						
 						if(pcPtsd == "") $("#evalRs02").val("");
 						else if(pcPtsd> 2) $("#evalRs02").val(2);
 						else if(pcPtsd<=2) $("#evalRs02").val(1);
-
+						
 						if(phq9 == "") $("#evalRs03").val("");
 						else if(phq9> 9) $("#evalRs03").val(2);
 						else if(phq9<=9) $("#evalRs03").val(1);
-
+						
 						if(gad7 == "") $("#evalRs04").val("");
 						else if(gad7> 9) $("#evalRs04").val(2);
 						else if(gad7<=9) $("#evalRs04").val(1);
-
+						
 						if(phq15 == "") $("#evalRs05").val("");
 						else if(phq15> 9) $("#evalRs05").val(2);
 						else if(phq15<=9) $("#evalRs05").val(1);
-
+	
 						$("#pcPtsd").val(data.rs.PCPTSD_ALL_TOTAL);
 						$("#gad7").val(data.rs.GAD7_ALL_TOTAL);
 						$("#phq9").val(data.rs.PHQ9_ALL_TOTAL);
 						$("#phq15").val(data.rs.PHQ15_ALL_TOTAL);
-
+						
 						if(data.rs.VAS != undefined && data.rs.VAS != "") $("input[name='vas'][value="+data.rs.VAS+"]").prop("checked", true);
 						if( !$.isNullStr($("#p4").val()) && !$.isNullStr($("#evalRs02").val()) && !$.isNullStr($("#evalRs03").val()) && !$.isNullStr($("#evalRs04").val()) && !$.isNullStr($("#evalRs05").val()) ){
 							$.inspecResult();
 						}
-
+						
 						$("input[type='checkbox'][name^='stress']").each(function(){
 							var $element = $(this);
 							var inputName = $element.prop("name").toUpperCase();
@@ -360,16 +360,16 @@ $(function(){
 							else $element.prop("checked", false);
 						})
 						$("input[name='stress10Detail']").val(data.rs.STRESS_AT_DETAIL);
-
+						
 					} else {
 						$.loadEvalResult();
 					}
 				}
 			}
 		})
-
+		
 	}
-
+	
 	$.loadEvalResult = function(){
 		$.ajax({
 			type: 'POST',
@@ -382,35 +382,35 @@ $(function(){
 					var pcPtsd = data.rs.PC_PTSD == undefined ? "" : data.rs.PC_PTSD;
 					var phq9 = data.rs.PHQ_9 == undefined ? "" : data.rs.PHQ_9;
 					var gad7 = data.rs.GAD_7 == undefined ? "" : data.rs.GAD_7;
-					var phq15 = data.rs.PHQ_15 == undefined ? "" : data.rs.PHQ_15;
-
+					var phq15 = data.rs.PHQ_15 == undefined ? "" : data.rs.PHQ_15;					
+					
 					//P4수정
 					if(p4 == "") $("#p4").val("");
 					else if(p4==3) $("#p4").val(3);
 					else if(p4<=2) $("#p4").val(1);
-
+					
 					if(pcPtsd == "") $("#evalRs02").val("");
 					else if(pcPtsd> 2) $("#evalRs02").val(2);
 					else if(pcPtsd<=2) $("#evalRs02").val(1);
-
+					
 					if(phq9 == "") $("#evalRs03").val("");
 					else if(phq9> 9) $("#evalRs03").val(2);
 					else if(phq9<=9) $("#evalRs03").val(1);
-
+					
 					if(gad7 == "") $("#evalRs04").val("");
 					else if(gad7> 9) $("#evalRs04").val(2);
 					else if(gad7<=9) $("#evalRs04").val(1);
-
+					
 					if(phq15 == "") $("#evalRs05").val("");
 					else if(phq15> 9) $("#evalRs05").val(2);
 					else if(phq15<=9) $("#evalRs05").val(1);
-
+					
 
 					$("#pcPtsd").val(data.rs.PC_PTSD);
 					$("#gad7").val(data.rs.GAD_7);
 					$("#phq9").val(data.rs.PHQ_9);
 					$("#phq15").val(data.rs.PHQ_15);
-
+					
 					if(data.rs.VAS != undefined && data.rs.VAS != "") $("input[name='vas'][value="+data.rs.VAS+"]").prop("checked", true);
 					/* 고위험군 – P4 ‘임상군’ (다른조건무관) OR 3개 척도 이상 ‘임상군’
 					관심군 – 1개 척도 이상 ‘임상군‘
@@ -422,7 +422,7 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.inspecResult = function(){
 		var p4 = $("#p4").val();
 		var pcPtsd = $("#evalRs02").val();
@@ -430,17 +430,17 @@ $(function(){
 		var gad7 = $("#evalRs04").val();
 		var phq15 = $("#evalRs05").val();
 		var highCnt = 0;
-
+		
 		if(pcPtsd==2) highCnt++;
 		if(phq9==2) highCnt++;
 		if(gad7==2) highCnt++;
 		if(phq15==2) highCnt++;
-
+		
 		if(p4 == 3 || highCnt >= 3) $("input[name='inspecResult'][value='3']").prop("checked",true);
 		else if(highCnt >= 1) $("input[name='inspecResult'][value='2']").prop("checked",true);
 		else $("input[name='inspecResult'][value='1']").prop("checked",true);
 	}
-
+	
 	$.fn.p4OnChangeEvt = function(){
 		$(this).on("change", function(){
 			if(!$.isNullStr($("#p4").val()) && !$.isNullStr($("#evalRs02").val()) && !$.isNullStr($("#evalRs03").val()) && !$.isNullStr($("#evalRs04").val()) && !$.isNullStr($("#evalRs05").val()) ){
@@ -448,7 +448,7 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.fn.riskSumOnChangeEvt = function(){
 		var _this = $(this);
 		_this.on("change", function(){
@@ -464,7 +464,7 @@ $(function(){
 			} */
 		})
 	}
-
+	
 	$.fn.evalSumOnChangeEvt = function(){
 		var _this = $(this);
 		_this.on("change", function(){
@@ -476,7 +476,7 @@ $(function(){
 				$this.val("");
 				return false;
 			}
-
+			
 			if(type=="PC_PTSD"){
 				if($this.val()>5){
 					alert("0~5로 입력해주세요.");
@@ -486,7 +486,7 @@ $(function(){
 				if($this.val()>2) $("#evalRs02").val(2);
 				else if($this.val()<=2) $("#evalRs02").val(1);
 			}
-
+			
 			if(type=="PHQ_9"){
 				if($this.val()>27){
 					alert("0~27로 입력해주세요.");
@@ -496,7 +496,7 @@ $(function(){
 				if($this.val()>9) $("#evalRs03").val(2);
 				else if($this.val()<=9) $("#evalRs03").val(1);
 			}
-
+			
 			if(type=="GAD_7"){
 				if($this.val()>21){
 					alert("0~21로 입력해주세요.");
@@ -506,7 +506,7 @@ $(function(){
 				if($this.val()>9) $("#evalRs04").val(2);
 				else if($this.val()<=9) $("#evalRs04").val(1);
 			}
-
+			
 			if(type=="PHQ_15"){
 				if($this.val()>30){
 					alert("0~30로 입력해주세요.");
@@ -516,13 +516,13 @@ $(function(){
 				if($this.val()>9) $("#evalRs05").val(2);
 				else if($this.val()<=9) $("#evalRs05").val(1);
 			}
-
+			
 			if( !$.isNullStr($("#p4").val()) && !$.isNullStr($("#evalRs02").val()) && !$.isNullStr($("#evalRs03").val()) && !$.isNullStr($("#evalRs04").val()) && !$.isNullStr($("#evalRs05").val()) ){
 				$.inspecResult();
 			}
 		})
 	}
-
+	
 	$.fn.unKnownOnClickEvt = function(){
 		var _this = $(this);
 		_this.on("click", function(){
@@ -545,7 +545,7 @@ $(function(){
 			}else if(type=='supportAgency'){
 				target = ".resetSupportAgency";
 			}
-
+			
 			if(checked){
 				$(target).each(function(){
 					var $this =$(this);
@@ -581,28 +581,28 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.stressUnKnownOnSetting = function(){
 		var $stressUnKnown = $(".stressUnknown:checked"); // 코로나 - 스트레스
 		var $historyUnknown = $(".historyUnknown:checked"); // 재난 전 치료력
 		var $defaultStressUnknown = $(".defaultStressUnknown:checked"); // 표준 - 스트레스
-
+		
 		$stressUnKnown.each(function(){
 			$(".stressCk").prop("disabled", true);
 			$(".stressCk").prop("readonly", true);
 		})
-
+		
 		$historyUnknown.each(function(){
 			$(".resetCure").prop("disabled", true);
 			$(".resetCure").prop("readonly", true);
 		})
-
+		
 		$defaultStressUnknown.each(function(){
 			$(".defaultStress").find("input[type='checkbox']").prop("disabled", true);
 			$(".defaultStress").find("input[type='text']").prop("readonly", true);
 		})
 	}
-
+	
 	$.fn.stressUnKnownOnClickEvt = function(){
 		$(this).on("click", function(){
 			var $stressUnknown = $(".stressUnknown:checked");
@@ -611,7 +611,7 @@ $(function(){
 			var stressCnt = 0;
 			var historyCnt = 0;
 			var defaultStressCnt = 0;
-
+			
 			$stressUnknown.each(function(){
 				stressCnt++;
 			})
@@ -623,7 +623,7 @@ $(function(){
 				$(".stressCk").prop("disabled", false);
 				$(".stressCk").not(".radioInput").prop("readonly", false);
 			}
-
+			
 			$historyUnknown.each(function(){
 				historyCnt++;
 			})
@@ -635,7 +635,7 @@ $(function(){
 				$(".resetCure").prop("disabled", false);
 				$(".resetCure").prop("readonly", false);
 			}
-
+			
 			$defaultStressUnknown.each(function(){
 				defaultStressCnt++;
 			})
@@ -649,7 +649,7 @@ $(function(){
 			}
 		})
 	}
-
+	
 	// 방법-전화(핫라인) / 경험자 구분-피해자-유(중상,경상)
 	$.fn.checkboxControlOnChangeEvt = function(){
 		$(this).on("change", function(){
@@ -663,16 +663,16 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.fn.textControlOnChangeEvt = function(){
 		$(this).on("change", function(){
 			var $this = $(this);
 			var $td = $this.closest("td");
 			var type = $this.prop("type");
 			var name = $this.prop("name");
-
+			
 			if(type == "select-one") $this = $this.find("option:checked");
-
+			
 			if(name == "supportAgency") {
 				$td = $this.closest("label").next("label");
 				$td.find(".radioInput").prop("readonly", false);
@@ -691,12 +691,12 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.fn.newUnknownOnChangeEvt = function(){
 		$(this).on("change", function(){
 			var $this = $(this);
 			var $target = $this.closest("th").next(".newUnknownTarget");
-
+			
 			if($this.is(":checked")) {
 				$target.find("input[type='radio']").prop("disabled", true);
 				$target.find("input[type='radio']").prop("checked", false);
@@ -713,20 +713,20 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.fn.registerRelOnChangeEvt = function(){
 		$(this).on("change", function(){
 			var $this = $(this);
 			var $tr = $this.closest("tr");
 			var rowspan = $this.closest("td").prop("rowspan");
-
+			
 			for(var i=0; i<rowspan; i++) {
-				if(i != 0) $tr = $tr.next("tr");
+				if(i != 0) $tr = $tr.next("tr"); 
 				var $radio = $tr.find("input[type='radio']");
 				var $checkbox = $tr.find("input[type='checkbox']");
 				var $text = $tr.find("input[type='text']");
 				var $select = $tr.find("select");
-
+				
 				if($this.is(":checked")) {
 					$radio.not(".radioCheck").prop("disabled", false);
 					$checkbox.prop("disabled", false);
@@ -745,11 +745,11 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.fn.selectOpenOnChangeEvt = function(){
 		$(this).on("change", function(){
 			var $this = $(this);
-
+			
 			if($this.is(":checked")) {
 				$this.closest("label").next(".radioSelect").css("display", "block");
 			} else {
@@ -760,33 +760,33 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.formSetting = function(){
 		var $newUnknown = $(".newUnknown");
 		var $mainRadio = $(".mainRadio");
-
+		
 		$newUnknown.each(function(){
 			var $this = $(this);
 			var $td = $this.closest("th").next(".newUnknownTarget");
-
+			
 			if($this.is(":checked")) {
 				$td.find("input[type='radio']").prop("disabled", true);
 				$td.find("input[type='text']").prop("readonly", true);
-			}
+			} 
 		})
-
+		
 		$mainRadio.each(function(){
 			var $this = $(this);
 			var $tr = $this.closest("tr");
 			var rowspan = $this.closest("td").prop("rowspan");
-
+			
 			for(var i=0; i<rowspan; i++) {
-				if(i != 0) $tr = $tr.next("tr");
+				if(i != 0) $tr = $tr.next("tr"); 
 				var $radio = $tr.find("input[type='radio']");
 				var $checkbox = $tr.find("input[type='checkbox']");
 				var $text = $tr.find("input[type='text']");
 				var $select = $tr.find("select");
-
+				
 				if($this.is(":checked")) {
 					$radio.not(".radioCheck, .notRadio").prop("disabled", false);
 					$checkbox.not(".mainRadio").prop("disabled", false);
@@ -803,10 +803,10 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.cstiAbsenceSettings = function(){
 		var cstiAbsence = $("input[name=cstiAbsence]");
-
+		
 		if(cstiAbsence.prop("checked")) {
 			$("input[name=continuAt][value='Y']").prop("checked", true);
 			$("input[name=continuAt][value='N']").prop("disabled", true);
@@ -817,15 +817,15 @@ $(function(){
 			$(".continuAtN").prop("disabled", false);
 		}
 	}
-
+	
 	$.fn.cstiAbsenceOnChangeEvt = function(){
 		var _this = $(this);
-
+		
 		_this.on("change", function(){
 			$.cstiAbsenceSettings();
 		})
 	}
-
+	
 	$.continuAtSettings = function(){
 		var continuAt = $("input[name='continuAt']:checked").val();
 
@@ -835,25 +835,25 @@ $(function(){
 		} else if(continuAt == "N") {
 			$(".continuAtY").prop("disabled", true).prop("checked", false);
 			$(".continuAtN").prop("disabled", false).prop("checked", true);
-			$("[name='continuType']").prop("checked", false);
+			$("[name='continuType']").prop("checked", false);	
 		}
 	}
 
 	$.fn.continuAtOnChangeEvt = function(){
 		var _this = $(this);
-
+		
 		_this.on("change", function(){
 			$.continuAtSettings();
 		})
 	}
-
+	
 	$.fn.mntrngTypeOnChangeEvt = function(){
 		var _this = $(this);
 		_this.on("change", function(){
 			var $this = $(this);
 			if($this.val()!='03'){
 				$("#mntrngType").val($this.val());
-
+				
 				$.ajax({
 					type: 'POST',
 					url: "/ncts/distrauma/risk2/svr/mntrngTypeDupChk.do",
@@ -869,14 +869,14 @@ $(function(){
 			}
 		})
 	}
-
+	
 	$.popRegisterSeqChange = function(obj){
 		$("#registerSeq").val(obj.registerSeq);
 		$("#searchKeyword2").val(obj.registerNm);
-
+		
 		$.searchAction();
 	}
-
+	
 	$.saveCstiProc = function(){
 		var flag = false;
 		if($.saveItem()) {
@@ -906,11 +906,11 @@ $(function(){
 				}
 	        });
 	        $("#iForm").submit();
-		}
-
+		}		
+		
 		return flag;
 	}
-
+	
 	$.fn.evalBtnOnClickEvt = function(){
 		$(this).on("click", function(){
 			if($.isNullStr($("#registerSeq").val())){
@@ -926,24 +926,24 @@ $(function(){
 			} else {
 				$.evalPopupOpen($(this).prop("id"));
 			}
-		})
+		})		
 	}
-
+	
 	$.evalPopupOpen = function(id){
 		if(id == "evalImport") {
 			document.sForm.sGubun.value = "1";
 			document.sForm.searchKeyword6.value = "<c:out value='${register.REGISTER_NM}'/>";
 		}
-
+		
 		$.popAction.width = 1200;
 		$.popAction.height = 700;
 		$.popAction.target = id == "evalImport" ? "popup04" : "evlInsertPop";
 		$.popAction.url = id == "evalImport" ? baseInfo.pop04 : baseInfo.evalInsertPop;
 		$.popAction.form = document.sForm;
 		$.popAction.init();
-
-	}
-
+		
+	}	
+	
 	$.fn.onlyNumber2 = function(max){
 		var _this = $(this);
 		_this.css("IME-MODE","disabled");
@@ -953,21 +953,21 @@ $(function(){
 		        var code = window.event.keyCode;
 		    else // 타브라우저
 		        var code = event.which;
-		    if ((code > 34 && code < 41) ||
-		    	(code > 47 && code < 58) ||
-		    	(code > 95 && code < 106) ||
-		    	code == 8 ||
-		    	code == 9 ||
-		    	code == 13 ||
-		    	code == 46
+		    if ((code > 34 && code < 41) || 
+		    	(code > 47 && code < 58) || 
+		    	(code > 95 && code < 106) || 
+		    	code == 8 || 
+		    	code == 9 || 
+		    	code == 13 || 
+		    	code == 46 
 		    ){
 		    	window.event.returnValue = true;
 		        return;
 		    }
-	    	event.preventDefault();
+	    	event.preventDefault(); 
 		}).on("keyup focusout", function(event){
 			var $this = $(this);
-			var inputVal = parseInt($this.val());
+			var inputVal = parseInt($this.val()); 
 			if($this.hasClass("hh") && inputVal > 23){
 				alert("00~23로 입력해주세요.")
 				$this.val("");
@@ -979,14 +979,14 @@ $(function(){
 			        var code = window.event.keyCode;
 			    else // 타브라우저
 			        var code = event.which;
-
+				
 				$this.val($this.val().replace(/[^0-9]/g,""));
-
+				
 				return false;
 			}
 		})
-	}
-
+	}	
+	
 	$.popCstiSeqChange = function(obj){
 		$("#cstiSeq").val(obj.cstiSeq);
 		 $.ajax({
@@ -1003,7 +1003,7 @@ $(function(){
 					$("input[name='offerTypeDetail']").val(data.rs.OFFER_TYPE_DETAIL);
 					$("input[name='offerHp']").val(data.rs.OFFER_HP);
 					$("input:radio[name='reqestCours']:radio[value='"+data.rs.REQEST_COURS+"']").prop('checked', true);
-					if(data.rs.FAM_UNKNOWN == 'Y'){$("input[name='famUnknown']").prop("checked",true);}
+					if(data.rs.FAM_UNKNOWN == 'Y'){$("input[name='famUnknown']").prop("checked",true);} 
 					$("input[name='familyType']").val(data.rs.FAMILY_TYPE).prop("selected",true);
 					$("input[name='familyTypeDetail']").val(data.rs.FAMILY_TYPE_DETAIL);
 				    if(data.rs.PAST_CRDT_UNKNOWN == 'Y'){$("input[name='pastCrdtUnknown']").prop("checked",true);}
@@ -1079,12 +1079,12 @@ $(function(){
 				     $("input[name='cognitiveSeverity4']").val(data.rs.COGNITIVE_SEVERITY4).prop("selected",true);
 				     $("input[name='cognitiveSeverity5']").val(data.rs.COGNITIVE_SEVERITY5).prop("selected",true);
 				     $("input[name='cognitiveSeverity6']").val(data.rs.COGNITIVE_SEVERITY6).prop("selected",true);
-				     $("input[name='cognitiveSeverity7']").val(data.rs.COGNITIVE_SEVERITY7).prop("selected",true);
+				     $("input[name='cognitiveSeverity7']").val(data.rs.COGNITIVE_SEVERITY7).prop("selected",true); 
 				     $("input:radio[name='vas']:radio[value='"+data.rs.VAS+"']").prop("checked", true);
 				     if(data.rs.SUPPORT_UNKNOWN == 'Y'){$("input[name='supportUnknown']").prop("checked",true);}
 				     if(data.rs.SUPPORT_TYPE == 'Y'){$("input[name='supportType]']").prop("checked",true);}
 				     $("input[name='supportExper']").val(data.rs.SUPPORT_EXPER);
-				     if(data.rs.HISTORY_AT1 == 'Y'){$("input[name='historyAt1']").prop("checked",true);}
+				     if(data.rs.HISTORY_AT1 == 'Y'){$("input[name='historyAt1']").prop("checked",true);}  
 				     if(data.rs.HISTORY_AT2 == 'Y'){$("input[name='historyAt2']").prop("checked",true);}
 				     if(data.rs.HISTORY_AT3 == 'Y'){$("input[name='historyAt3']").prop("checked",true);}
 				     if(data.rs.HISTORY_AT4 == 'Y'){$("input[name='historyAt4']").prop("checked",true);}
@@ -1137,12 +1137,12 @@ $(function(){
 				     if(data.rs.SUPPORT_PROV3 == 'Y'){$("input[name='supportProv3']").prop("checked",true);}
 				     if(data.rs.SUPPORT_PROV4 == 'Y'){$("input[name='supportProv4']").prop("checked",true);}
 				     $("input[name='supportConn3']").val(data.rs.SUPPORT_CONN3).prop("selected",true);
-				     $("input[name='supportConn4']").val(data.rs.SUPPORT_CONN4).prop("selected",true);
+				     $("input[name='supportConn4']").val(data.rs.SUPPORT_CONN4).prop("selected",true); 
 				}
 			}
-		})
+		}) 
 	}
-
+	
 	$.fn.loadvalueOnClickEvt = function(){
 		var _this = $(this);
 			var $this = $(this);
@@ -1159,14 +1159,14 @@ $(function(){
 				$this.prop("selected",false);
 			}
 	}
-
+	
 	$.initView = function(){
 		$(".noticeBtn").noticeBtnBtnOnClickEvt();
 		$(".inputcal").each(function(){ $(this).userDatePicker({ yearRange : '1900:'+currentYear}); });
-
+		
 		var distDate = $("#distDate").val();
 		 var cstiDe = $(".cstiDe").val();
-
+		 
 		$(".onlyNum").onlyNumber2(2);
 		$("#listBtn").goBackList($.searchAction);
 		$.onClickTableTr();
@@ -1175,45 +1175,45 @@ $(function(){
 		$.continuAtSettings();
 		$("#importBtn").importBtnOnClickEvt();
 		$("#searchBtn").searchBtnOnClickEvt($.searchAction);
-
+		
 		$("#saveBtn").saveBtnOnClickEvt();
-
+		
 		$("#smsGuideBtn").smsGuideBtnOnClickEvt();
-
+		
 		$("#distSearchBtn").distSearchBtnOnClickEvt();
-
+		
 		$("#registerSearchBtn").registerSearchBtnOnClickEvt();
-
+		
 		$("input[name=cstiAbsence]").cstiAbsenceOnChangeEvt();
 		$(".continuAt").continuAtOnChangeEvt();
 		$("input[name=mntrngType]").mntrngTypeOnChangeEvt();
-
+		
 		$("input[name=cgiS]").change(function(){
 			if($(this).val()>=4) $("input[name=mntrngRsAt01][value='Y']").prop("checked",true);
 			else  $("input[name=mntrngRsAt01][value='N']").prop("checked",true);
 		})
-
+		
 		$("#residenceType").change(function(){
 			if( $(this).val() == '01') $("#residence2").val($("#residence1").val());
 		});
-
+		
 		$(".riskSum").riskSumOnChangeEvt();
 		$(".evalSum").evalSumOnChangeEvt();
-
+		
 		$(".unknown").unKnownOnClickEvt();
 		$(".stressUnknown, .historyUnknown, .defaultStressUnknown").stressUnKnownOnClickEvt();
 		$.stressUnKnownOnSetting();
-
+		
 		$(".resetAfter").on("change",function(){
 			if($(this).val()>="1") $("input[name='afterDistReac']").prop("checked",false);
 		});
-
+		
 		$("#manualBtn").click(function(){
 			location.href = "/downLoad.do?path=file/&fileName=모니터링 기록지(입력안내).pdf";
 		})
-
+		
 		$.loadCnncEvlResult();
-
+		
 		$(".deDel").click(function(){
 			var $this = $(this);
 			if(!$this.is(":checked")){
@@ -1221,23 +1221,23 @@ $(function(){
 				$this.closest("div").find("input[type='hidden']").val("");
 			}
 		})
-
+		
 		$("#telUpdateBtn").on("click", function(){
 			if($.isNullStr($("[name=registerTel1]").val())){
 				alert("전화번호를 입력하시기 바랍니다.");
 				$("[name=registerTel1]").focus();
 				return false;
 			}
-
+			
 			if($.isNullStr($("[name=registerHp1]").val())){
 				alert("휴대폰번호를 입력하시기 바랍니다.");
 				$("[name=registerHp1]").focus();
 				return false;
 			}
-
+			
 			if(!confirm("연락처를 수정하시겠습니까?")) return false;
-
-
+			
+			
 			$.ajax({
 				type: 'POST',
 				url: "/ncts/distrauma/risk2/spt/msfrtnRegisterProcess.do",
@@ -1256,9 +1256,9 @@ $(function(){
 					}
 				}
 			})
-
+			
 		})
-
+		
 		$("[name='continuType']").on("change", function(){
 			var checkval = $("[name='continuAt']:checked").val();
 			if($.isNullStr(checkval)){
@@ -1270,9 +1270,9 @@ $(function(){
 				$("[name='continuType']").prop("checked", false);
 				return false;
 			}
-
+			
 		})
-
+		
 		$(".counsultingType, .registerRel1InjAt, .registerRel14InjAt").checkboxControlOnChangeEvt();
 		$(".textControl input, .textControl select").not(".textControl input[type='text']").textControlOnChangeEvt();
 		$(".newUnknown").newUnknownOnChangeEvt();
@@ -1281,26 +1281,26 @@ $(function(){
 		$.formSetting();
 		$("#p4").p4OnChangeEvt();
 		$(".evalBtn").evalBtnOnClickEvt();
-
+		
 		$("[name='cognitiveAt1']:checked").each(function(index, item){
 			$(".sucideY").prop('disabled',false);
 		      });
 			$("[name='cognitiveAt1']:not(:checked)").each(function(index, item){
-				$(".sucideY").prop("checked", false);
+				$(".sucideY").prop("checked", false); 
 				$(".sucideY").prop('disabled',true);
 		      });
-
+		
 		$("[name='cognitiveAt1']").on("change", function(){
 			$("[name='cognitiveAt1']:checked").each(function(index, item){
 				$(".sucideY").prop('disabled',false);
-				$(".sucideY").prop("checked", false);
+				$(".sucideY").prop("checked", false); 
 		      });
 			$("[name='cognitiveAt1']:not(:checked)").each(function(index, item){
-				$(".sucideY").prop("checked", false);
+				$(".sucideY").prop("checked", false); 
 				$(".sucideY").prop('disabled',true);
 		      });
 		})
-
+		
 		$(".afterR:checked").each(function(index, item){
 			 var checkVal = $(item).val();
 			 $(item).parent().parent().next("td").find("select").prop('disabled',false);
@@ -1309,7 +1309,7 @@ $(function(){
 			 var checkVal = $(item).val();
 			 $(item).parent().parent().next("td").find("select").prop('disabled',true);
 	      });
-
+		
 			 $(".afterR").on("change", function(){
 				 $(".afterR:checked").each(function(index, item){
 					 var checkVal = $(item).val();
@@ -1320,11 +1320,11 @@ $(function(){
 					 $(item).parent().parent().next("td").find("select").val(0);
 					 $(item).parent().parent().next("td").find("select").prop('disabled',true);
 			      });
-			})
+			}) 
 	}
-
-	$.initView();
-
+	
+	$.initView(); 
+	
 })
 function jusoCallBack(addrInfo){
 	var $target = $("."+addrClass).closest("tr").next().find(".addrTxt");
@@ -1344,13 +1344,13 @@ $(function(){
 	var listtable = document.querySelector(".listtable");
 	if(listtable){
 		$(listtable).find("tbody tr:first").click();
-	}
+	}	
 })
 
 $(".table-bordered tbody tr.edge").last().addClass("last-child");
 </script>
 
-
+		
 <jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/ribbon.jsp" flush="false" />
 
 <form name="popForm" method="post"  class="smart-form"  >
@@ -1370,7 +1370,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 <!-- MAIN CONTENT -->
 <div id="content">
 	<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/menuTitle.jsp" flush="false" />
-
+	
 	<!-- widget grid start -->
 	<section id="widget-grid" class="">
 		<!-- Search 영역 시작 -->
@@ -1384,12 +1384,12 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 				<input type="hidden" id="cstiSeq" name="cstiSeq" value="<c:out value='${param.cstiSeq}'/>">
 				<input type="hidden" name="se" value="<c:out value='${param.se}'/>">
 				<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.distSeq}'/>">
-
+				
 				<input type="hidden" id="seSeq" name="seSeq" value="<c:out value='${param.seSeq}'/>">
 				<input type="hidden" id="infectious" name="infectious" value="<c:out value='${param.infectious}'/>">
 				<input type="hidden" id="registerSeq" name="registerSeq" value="<c:out value='${param.registerSeq}'/>">
-				<input type="hidden" id="registerNo" name="registerNo" value="<c:out value='${register.REGISTER_NO }'/>">
-
+				<input type="hidden" id="registerNo" name="registerNo" value="<c:out value='${register.REGISTER_NO }'/>" />
+				
 				<input type="hidden" id="sGubun" name="sGubun" value="">
 				<input type="hidden" name="cstiType" value="M"/>
 				<input type="hidden" name="importSn" value=""/>
@@ -1399,14 +1399,14 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 				<input type="hidden" id="tempSeq" name="tempSeq" value="<c:out value='${tempSeq }'/>">
 				<input type="hidden" id="searchKeyword6" name="searchKeyword6" value="">
 				<input type="hidden" name="centerCd" value="<c:out value='${register.CENTER_CD }'/>">
-
+				
 				<div class="fL wp50">
 					<ul class="searchAreaBox">
 					</ul>
 				</div>
 				<div class="fR wp30">
 					<ul class="searchAreaBox fR">
-						<li><button class="btn btn-warning ml2" type="button" id="importBtn"><i class="fa fa-edit" title="저장"></i>상담기록 불러오기</button></li>
+						<li><button class="btn btn-warning ml2" type="button" id="importBtn"><i class="fa fa-edit" title="저장"></i>상담기록 불러오기</button></li>	
 						<li><button class="btn btn-primary ml2"  type="button" id="smsGuideBtn"><i class="fa fa-edit" title="저장"></i> 문자안내</button></li>
 						<li><button class="btn btn-primary ml2" type="button" id="saveBtn"><i class="fa fa-edit" title="저장"></i> 저장</button></li>
 						<li><button class="btn btn-primary ml2" type="button" id="listBtn"><i class="fa fa-edit" title="목록"></i>목록으로</button></li>
@@ -1416,16 +1416,16 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 			</form>
 		</div>
 		<!-- Search 영역 끝 -->
-
+	
 		<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/tabmenu.jsp" flush="false" />
-
+		
 		<div class="content">
 			<!-- row 메뉴조회 시작 -->
 			<div class="row">
 				<article class="col-md-12 col-lg-12">
 					<form name="iForm2" id="iForm2" method="post" class="smart-form">
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
-						<input type="hidden" name="registerSeq" value="<c:out value='${register.REGISTER_SEQ}'/>">
+						<input type="hidden" name="registerSeq" value="${register.REGISTER_SEQ}'/>">
 						<input type="hidden" name="cstiType" value="M">
 					</form>
 					<form name="iForm" id="iForm" method="post" class="smart-form" enctype="multipart/form-data">
@@ -1440,7 +1440,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 						<input type="hidden" id="distDate" name="distDate" value="<c:out value='${dist.DIST_DATE }'/>" >
 						<input type="hidden" class="cstiDe2" id="cstiDe2" name="cstiDe2" value="" onchange="valueChange()">
 						<input type="hidden" name="cnncSeq" value="">
-
+						
 						<table class="table table-bordered tb_type03" style="width: 100%;table-layout: fixed;">
 							<colgroup>
 								<col style="width: 8%;">
@@ -1493,9 +1493,9 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 											<label class="checkbox ml5 mr0">
 												<input type="checkbox" name="cstiAbsence" value="Y" <c:out value="${result.CSTI_ABSENCE eq 'Y' ? 'checked':''}"/>><i></i>대상자 부재 (연락 안 됨)
 											</label>
-										</div>
+										</div>	
 									</td>
-
+									
 									<th>*상담자</th>
 									<td>
 										<c:choose>
@@ -1513,7 +1513,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<sec:authentication property="principal.userQualfNm"/>
 											</c:when>
 											<c:otherwise>
-												<c:out value="${register.USER_QUALF_NM }"/>
+												<c:out value="${register.USER_QUALF_NM }	"/>
 											</c:otherwise>
 										</c:choose>
 									</td>
@@ -1523,14 +1523,14 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<button class="btn btn-warning" type="button" id="manualBtn"><i class="fa fa-info-circle mr5" title="작성방법"></i>작성방법</button>
 									</td>
 								</tr>
-
+								
 								<tr class="edge">
 									<th>*방법</th>
 									<td colspan="8">
 										<div class="inline-group col textControl">
 											<c:forEach var="cd" items="${codeMap.NCTS40 }">
 													<label class="radio">
-														<input type="radio" name="counsultingType" value="<c:out value='${cd.CODE }'/>" class="counsultingType <c:out value="${cd.CODE eq '02' ? 'checkOpen':''}"/><c:out value="${cd.CODE eq '05' ? 'open':''}"/> <c:out value="${result.COUNSULTING_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
+														<input type="radio" name="counsultingType" value="<c:out value='${cd.CODE }'/>" class="counsultingType <c:out value="${cd.CODE eq '02' ? 'checkOpen':''}"/><c:out value="${cd.CODE eq '05' ? 'open':''}"/>" <c:out value="${result.COUNSULTING_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
 													</label>
 												<c:if test="${cd.CODE eq '02'}">
 													<span class="fLeft fs15" style="margin: 5px 2px 5px -8px;">(</span>
@@ -1566,7 +1566,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 											<label class="radio"><input type="radio" name="cstiCl" value="04" <c:out value="${result.CSTI_CL eq '04' ? 'checked':''}"/>><i></i>기타민원</label>
 										</div>
 									</td>
-								</tr>"/>
+								</tr>
 								<c:if test="${(register.DIST_TYPE eq '4' or register.DIST_TYPE eq '5'  or register.DIST_TYPE eq '6' ) and register.DIST_TYPE_FRM ne '1'}">
 								<tr class="edge">
 									<th>*유입경로</th>
@@ -1619,8 +1619,8 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<th rowspan="5">*대상자</th>
 									<th>성명</th>
 									<td colspan="3">
-										<c:out value="${register.REGISTER_NM}
-										<c:out value="${register.FOREIGN_AT eq 'Y' ? '(외국인)':'(내국인)'}
+										<c:out value="${register.REGISTER_NM}"/>
+										<c:out value="${register.FOREIGN_AT eq 'Y' ? '(외국인)':'(내국인)'}"/>
 									</td>
 									<th>성별</th>
 									<td colspan="3">
@@ -1641,12 +1641,12 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 											</label>
 										</td>
 								</tr>
-
+								
 								<tr class="edge">
 									<th>생년월일</th>
 									<td colspan="3">
 										<label class="input w120 col"><i class="icon-append fa fa-calendar"></i>
-											<input type="text" class="date inputcal" id="registerBirthday" value="${register.REGISTER_BIRTHDAY }'/>" disabled>
+											<input type="text" class="date inputcal" id="registerBirthday" value="<c:out value='${register.REGISTER_BIRTHDAY }'/>" disabled>
 										</label>
 									</td>
 									<th>연령</th>
@@ -1733,7 +1733,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										</div>
 									</td>
 								</tr>
-
+								
 								<tr class="edge">
 									<td colspan="7">
 										<div class="inline-group m0">
@@ -1817,8 +1817,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<th>*상세내용</th>
 									<td colspan="10">
 										<label class="input wp100 col">
-										<c:out value="${dist.DIST_CN }"/>
-											<input type="hidden" value="<c:out value='${dist.DIST_CN }'/>" readonly>
+											<c:out value="${dist.DIST_CN}" escapeXml="false" />
 										</label>
 									</td>
 								</tr>
@@ -1846,68 +1845,68 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<div class="dInblock">
 											<label class="radio">
 												<input type="radio" name="cgiS" value="1" <c:out value="${result.CGI_S eq '1' ? 'checked' :'' }"/>><i></i>정상
-											</label>
-										</div>
-									</td>
-									<td colspan="3" class="tCenter">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+										</div>                                          
+									</td>                                               
+									<td colspan="3" class="tCenter">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="cgiS" value="2" <c:out value="${result.CGI_S eq '2' ? 'checked' :'' }"/>><i></i>정상~경도
-											</label>
-										</div>
-									</td>
-									<td colspan="2" class="tCenter">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+										</div>                                          
+									</td>                                               
+									<td colspan="2" class="tCenter">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="cgiS" value="3" <c:out value="${result.CGI_S eq '3' ? 'checked' :'' }"/>><i></i>경도
-											</label>
-										</div>
-									</td>
-									<td colspan="3" class="tCenter">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+										</div>                                          
+									</td>                                               
+									<td colspan="3" class="tCenter">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="cgiS" value="4" <c:out value="${result.CGI_S eq '4' ? 'checked' :'' }"/>><i></i>경도~중등도
-											</label>
-									</div></td>
-									<td colspan="2" class="tCenter">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+									</div></td>                                         
+									<td colspan="2" class="tCenter">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="cgiS" value="5" <c:out value="${result.CGI_S eq '5' ? 'checked' :'' }"/>><i></i>중등도
-											</label>
-										</div>
-									</td>
-									<td class="tCenter">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+										</div>                                          
+									</td>                                               
+									<td class="tCenter">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="cgiS" value="6" <c:out value="${result.CGI_S eq '6' ? 'checked' :'' }"/>><i></i>심함
-											</label>
-										</div>
-									</td>
-									<td colspan="4" class="tCenter">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+										</div>                                          
+									</td>                                               
+									<td colspan="4" class="tCenter">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="cgiS" value="7" <c:out value="${result.CGI_S eq '7' ? 'checked' :'' }"/>><i></i>극심함
 											</label>
 										</div>
 									</td>
-								</tr>
+								</tr>				
 								<tr class="edge">
 									<th colspan="20">모니터링 동의</th>
 								</tr>
 								<tr class="edge last-child">
-									<td class="tCenter" colspan="10">
-										<div class="dInblock">
-											<label class="radio">
+									<td class="tCenter" colspan="10">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="mntrngAt"  value="Y"  <c:out value="${result.MNTRNG_AT eq 'Y' ?'checked':'' }"/> ><i></i>예
-											</label>
-										</div>
-									</td>
-									<td class="tCenter" colspan="10">
-										<div class="dInblock">
-											<label class="radio">
+											</label>                                    
+										</div>                                          
+									</td>  
+									<td class="tCenter" colspan="10">                    
+										<div class="dInblock">                          
+											<label class="radio">                       
 												<input type="radio" name="mntrngAt" value="N"  <c:out value="${result.MNTRNG_AT eq 'N' ?'checked':'' }"/> ><i></i>파악중
-											</label>
-										</div>
+											</label>                                    
+										</div>                                          
 									</td>
 								</tr>
 								<tr>
@@ -1934,7 +1933,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 								</tr>
 										<tr>
 											<th rowspan="9">경험자 구분</th>
-											<td rowspan="4" colspan="3"><span class="col mt5 ml5 mr20">1차 경험자</span><label class="checkbox checkboxCenter col"><input type="checkbox" class="registerRel registerMainRel mainRadio" name="registerRel1" value="Y" <c:out value="${register.REGISTER_REL1 eq 'Y' ? 'checked':''}"/> disabled><i></i></label></td>
+											<td rowspan="4" colspan="3"><span class="col mt5 ml5 mr20">1차 경험자</span><label class="checkbox checkboxCenter col"><input type="checkbox" class="registerRel registerMainRel mainRadio" name="registerRel1" value="Y" ${register.REGISTER_REL1 eq 'Y' ? 'checked':''} disabled><i></i></label></td>
 											<td colspan="17">
 												<div class="inline-group m0">
 													<c:choose>
@@ -2003,7 +2002,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 													</label>
 												</div>
 											</td>
-										</tr>
+										</tr>	
 										<tr>
 											<td colspan="3"><span class="col mt5 ml5 mr20">1차경험자 생존</span><label class="checkbox checkboxCenter col"><input type="checkbox" class="registerRel registerMainRel mainRadio" name="registerRel3" value="Y" <c:out value="${register.REGISTER_REL3 eq 'Y' ? 'checked':''}"/> disabled><i></i></label></td>
 											<td colspan="17">
@@ -2215,7 +2214,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<td colspan="5" class="">
 										<div class="inline-group m0 textControl">
 											<label class="radio">
-												<input type="radio" name="exposureAt1" value="01" class="exposureAt1 open" <c:out value="${result.EXPOSURE_AT1 eq '01' ? 'checked':''}"/>><i></i>직접노출(오염) 
+												<input type="radio" name="exposureAt1" value="01" class="exposureAt1 open" <c:out value="${result.EXPOSURE_AT1 eq '01' ? 'checked':''}"/>><i></i>직접노출(오염)
 											</label>
 											<label class="radio">
 												<input type="radio" name="exposureAt1" value="02" class="exposureAt1 open" <c:out value="${result.EXPOSURE_AT1 eq '02' ? 'checked':''}"/>><i></i>단순노출(피폭)
@@ -2245,7 +2244,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="protctEq1" value="Y" class="protctEq1 open" <c:out value="${result.PROTCT_EQ1 eq 'Y' ? 'checked':''}"/>><i></i>착용
 											</label>
 											<label class="radio">
-												<input type="radio" name="protctEq1" value="N" class="protctEq1"<c:out value=" ${result.PROTCT_EQ1 eq 'N' ? 'checked':''}"/>><i></i>미착용		
+												<input type="radio" name="protctEq1" value="N" class="protctEq1" <c:out value="${result.PROTCT_EQ1 eq 'N' ? 'checked':''}"/>><i></i>미착용
 											</label>
 										</div>
 									</td>
@@ -2705,7 +2704,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<label class="select w50 col">
 											<select id="cognitiveSeverity4" name="cognitiveSeverity4" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.COGNITIVE_SEVERITY4 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
+													<option value="<c:out value='${stat.index}'/>"<c:out value="${result.COGNITIVE_SEVERITY4 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -2784,7 +2783,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<label class="select w50 col">
 											<select id="memtalSeverity6" name="memtalSeverity6" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.MEMTAL_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/>"/></option>
+													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.MEMTAL_SEVERITY6 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -3511,7 +3510,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 											<select id="p4" name="p4" class="evlItem">
 												<option value="">선택</option>
 												<option value="1" <c:out value="${result.P4 eq '1' or result.P4 eq '2'? 'selected':''}"/>>정상</option>
-												<option value="3" <c:out value="{result.P4 eq '3'? 'selected':''}"/>>임상군</option>
+												<option value="3" <c:out value="${result.P4 eq '3'? 'selected':''}"/>>임상군</option>
 											</select><i></i>
 										</label>
 									</td>
@@ -3572,7 +3571,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									</td>
 									<td>
 										<label class="checkbox only">
-											<input type="checkbox" name="supportProv2" value="Y"<c:out value="${result.SUPPORT_PROV2 eq 'Y' ?'checked':'' }"/>><i></i>
+											<input type="checkbox" name="supportProv2" value="Y" <c:out value="${result.SUPPORT_PROV2 eq 'Y' ?'checked':'' }"/>><i></i>
 										</label>
 									</td>
 									<td colspan="4"></td>
@@ -3597,30 +3596,30 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<label class="select w60 col">
 											<select id="stress" name="stress" class="riskSum">
 												<option value="">선택</option>
-												<option value="1" <c:out value="${result.STRESS eq '1'? 'selected':''}/>">>있음</option>
-												<option value="2" <c:out value="${result.STRESS eq '2'? 'selected':''}/>">>없음</option>
-												<option value="3" <c:out value="${result.STRESS eq '3'? 'selected':''}/>">>모름</option>
+												<option value="1" <c:out value="${result.STRESS eq '1'? 'selected':''}"/>>있음</option>
+												<option value="2" <c:out value="${result.STRESS eq '2'? 'selected':''}"/>>없음</option>
+												<option value="3" <c:out value="${result.STRESS eq '3'? 'selected':''}"/>>모름</option>
 											</select><i></i>
 										</label>
 									</td>
 									<td colspan="5">
 										<label class="checkbox">
-											<input type="checkbox" name="supportAt3" value="Y" <c:out value="${result.SUPPORT_AT3 eq 'Y' ?'checked':'' }/>"><i></i>
+											<input type="checkbox" name="supportAt3" value="Y" <c:out value="${result.SUPPORT_AT3 eq 'Y' ?'checked':'' }"/>><i></i>
 										정신의학적 지원 (약물치료 등 정신건강의학과 진료)
 										</label>	
 									</td>
 									<td>
 										<label class="checkbox only">
-											<input type="checkbox" name="supportProv3" value="Y" <c:out value="${result.SUPPORT_PROV3 eq 'Y' ?'checked':'' }/>"><i></i>
+											<input type="checkbox" name="supportProv3" value="Y" <c:out value="${result.SUPPORT_PROV3 eq 'Y' ?'checked':'' }"/>><i></i>
 										</label>
 									</td>
 									<td colspan="4">
 										<label class="select w80 col">
 											<select id="supportConn3" name="supportConn3">
 												<option value="">선택</option>
-												<option value="99" <c:out value="${result.SUPPORT_CONN3 eq '99' ?'selected':'' }/>">>해당없음</option>
-												<option value="01" <c:out value="${result.SUPPORT_CONN3 eq '01' ?'selected':'' }/>">>동의</option>
-												<option value="02" <c:out value="${result.SUPPORT_CONN3 eq '02' ?'selected':'' }/>">>비동의</option>
+												<option value="99" <c:out value="${result.SUPPORT_CONN3 eq '99' ?'selected':'' }"/>>해당없음</option>
+												<option value="01" <c:out value="${result.SUPPORT_CONN3 eq '01' ?'selected':'' }"/>>동의</option>
+												<option value="02" <c:out value="${result.SUPPORT_CONN3 eq '02' ?'selected':'' }"/>>비동의</option>
 											</select><i></i>
 										</label>
 									</td>
@@ -3688,7 +3687,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										</label>
 									</td>
 									<th colspan="2">합계</th>
-									<td colspan="2" class="inspecSum"><c:out value="${result.INSPEC_SUM }"/>"</td>
+									<td colspan="2" class="inspecSum"><c:out value="${result.INSPEC_SUM }"/></td>
 									<td colspan="10"></td>
 								</tr>
 								<tr>
@@ -3719,7 +3718,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="supportAgency" value="01" class="open" <c:out value="${result.SUPPORT_AGENCY eq '01' ?'checked':'' }"/>><i></i>정신의료기관
 											</label>
 											<label class="input w150 col ml6">
-												<input type="text" name="supportAgencyDetail01" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_01}'/>"> <c:out value="${result.SUPPORT_AGENCY eq '01' ? '':'readonly' }"/>" placeholder="정신의료기관 상세명">
+												<input type="text" name="supportAgencyDetail01" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_01}'/>" <c:out value="${result.SUPPORT_AGENCY eq '01' ? '':'readonly' }"/> placeholder="정신의료기관 상세명">
 											</label>											
 										</div>
 									</td>
@@ -3732,10 +3731,10 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<td colspan="9">
 										<div class="inline-group col textControl">
 											<label class="radio w110">
-												<input type="radio" name="supportAgency" value="04" class="open" <c:out value="${result.SUPPORT_AGENCY eq '04' ?'checked':'' }"/>><i></i>트라우마센터
+												<input type="radio" name="supportAgency" value="04" class="open" ${result.SUPPORT_AGENCY eq '04' ?'checked':'' }><i></i>트라우마센터
 											</label>
 											<label class="input w150 col ml6">
-												<input type="text" name="supportAgencyDetail02" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_02}'/>"> <c:out value="${result.SUPPORT_AGENCY eq '04' ? '':'readonly' }"/>"> placeholder="트라우마센터 상세명">
+												<input type="text" name="supportAgencyDetail02" class="resetSupportAgency radioInput supportAgencyDetail" value="${result.SUPPORT_AGENCY_DETAIL_02}" ${result.SUPPORT_AGENCY eq '04' ? '':'readonly' } placeholder="트라우마센터 상세명">
 											</label>											
 										</div>
 									</td>
@@ -3748,10 +3747,10 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<td colspan="9">
 										<div class="inline-group col textControl">
 											<label class="radio w110">
-												<input type="radio" name="supportAgency" value="02" class="open" <c:out value="${result.SUPPORT_AGENCY eq '02' ?'checked':'' }/>"><i></i>정신건강복지센터
+												<input type="radio" name="supportAgency" value="02" class="open" <c:out value="${result.SUPPORT_AGENCY eq '02' ?'checked':'' }"/>><i></i>정신건강복지센터
 											</label>
 											<label class="input w150 col ml6">
-												<input type="text" name="supportAgencyDetail03" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_03}'/>"> <c:out value="${result.SUPPORT_AGENCY eq '02' ? '':'readonly' }"/>" placeholder="정신건강복지센터 상세명">
+												<input type="text" name="supportAgencyDetail03" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_03}'/>" <c:out value="${result.SUPPORT_AGENCY eq '02' ? '':'readonly' }"/> placeholder="정신건강복지센터 상세명">
 											</label>											
 										</div>
 									</td>

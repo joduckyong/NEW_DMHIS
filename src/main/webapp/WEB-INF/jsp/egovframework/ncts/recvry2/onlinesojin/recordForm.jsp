@@ -536,7 +536,7 @@ $(function(){
 							<tr>
 								<th>별첨내용</th>
 								<td colspan="5">
-									<c:out value="${markup }"/>
+									<c:out value="${markup}" escapeXml="false"/>
 								</td>
 							</tr>
 						</tbody>

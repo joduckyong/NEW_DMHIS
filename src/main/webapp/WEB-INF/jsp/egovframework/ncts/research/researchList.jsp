@@ -728,7 +728,7 @@ $(function(){
 				<input type="hidden" name="researchRegistGubun" id="researchRegistGubun" value="<c:out value='${empty RESEARCH_REGIST_GUBUN ? param.researchRegistGubun : RESEARCH_REGIST_GUBUN}'/>">
                 <input type="hidden" name="orderSeq" value="<c:out value='${param.orderSeq }'/>">
                 <input type="hidden" name="orderVal" value="<c:out value='${param.orderVal }'/>">
-                <input type="hidden" name="recordCountPerPage" id="recordCountPerPage" value="<c:out value='${empty param.recordCountPerPage ? '10':param.recordCountPerPage }'/>">
+                <input type="hidden" name="recordCountPerPage" id="recordCountPerPage" value="<c:out value="${empty param.recordCountPerPage ? '10':param.recordCountPerPage }"/>">
                 <input type="hidden" name="researchRegistSeqs" value="">	
                 <input type="hidden" name="pagingClickAt" value="">	
                 			

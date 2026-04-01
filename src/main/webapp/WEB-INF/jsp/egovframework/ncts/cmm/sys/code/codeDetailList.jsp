@@ -171,11 +171,11 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
-									<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.CODE }'/>"><input type="hidden" value=<c:out value="${list.CODE_ID }"></td>
-									<td class="codeIdTd"><c:out value="${list.CODE_ID }"/></td>
-									<td><c:out value="${list.CODE }"/></td>
-									<td><c:out value="${list.CODE_NM }"/></td>
-									<td><c:out value="${list.USE_YN }"/></td>
+									<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.CODE }'/>"><input type="hidden" value="<c:out value='${list.CODE_ID }'/>"></td>
+									<td class="codeIdTd"><c:out value='${list.CODE_ID }'/></td>
+									<td><c:out value='${list.CODE }'/></td>
+									<td><c:out value='${list.CODE_NM }'/></td>
+									<td><c:out value='${list.USE_YN }'/></td>
 								</tr>
 							</c:forEach>
 						</tbody>

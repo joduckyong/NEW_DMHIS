@@ -387,7 +387,7 @@ $(function(){
 								<tr>
                                     <th scope="row">대표이미지 </th>
                                     <td colspan="5">
-                                        <c:out value="${markup }"/>
+                                        <c:out value="${markup}" escapeXml="false"/>
                                         <c:set var="fileNm" value="${result.STRE_FILE_NM }" />
                                             <c:if test="${not empty fileNm }">
                                                 <img name="modiImg" src="/utl/web/imageSrc.do?path=mngr/<c:out value='${result.STRE_FILE_NM }'/>" width="240" height="135"/>

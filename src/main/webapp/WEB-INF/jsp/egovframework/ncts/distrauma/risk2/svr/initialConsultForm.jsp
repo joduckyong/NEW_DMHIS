@@ -3,12 +3,13 @@
 <script type="text/JavaScript" src="<c:url value='/js/egovframework/ckeditFun.js' />"></script>
 <script>   
 $(function(){
+	// ckEditor Height 설정
 	CKEDITOR.replace('cstiCn1',{height : 200});
 	var baseInfo = {
 			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
 			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
 			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
 			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
 			dUrl : "/ncts/distrauma/risk/svr/deleteIndvdlRegister.do",
 			pop01: "/ncts/distrauma/dist/common/distListPopup01.do",
@@ -399,7 +400,7 @@ $(function(){
 			dataType: "json",
 			async : false,
 			success: function(data) {
-				if(data.success == "success"){
+				if(data.success == "success" && data.rs != null && data.rs != undefined){
 					var p4 = data.rs.P4 == undefined ? "" : data.rs.P4;
 					var pcPtsd = data.rs.PC_PTSD == undefined ? "" : data.rs.PC_PTSD;
 					var phq9 = data.rs.PHQ_9 == undefined ? "" : data.rs.PHQ_9;
@@ -1189,7 +1190,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 				
 				
 				<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>">
-				<input type="hidden" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${not empty param.registerSeq ?param.searchKeyword2:""}'/>">
+				<input type="hidden" id="searchKeyword2" name="searchKeyword2" value="<c:out value="${not empty param.registerSeq ?param.searchKeyword2:''}"/>">
 				<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>">
 				<input type="hidden" id="se" name="se" value="<c:out value='${param.se}'/>">
 				
@@ -1322,7 +1323,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 											<c:forEach var="cd" items="${codeMap.NCTS40 }">
 												<c:if test="${cd.CODE ne '01' }">
 													<label class="radio">
-														<input type="radio" name="counsultingType" value="<c:out value='${cd.CODE }'/>" class="counsultingType <c:out value="${cd.CODE eq '02' ? 'checkOpen':''}"/><c:out value="${cd.CODE eq '05' ? 'open':''}"/> <c:out value="${result.COUNSULTING_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
+														<input type="radio" name="counsultingType" value="<c:out value='${cd.CODE }'/>" class=counsultingType <c:out value="${cd.CODE eq '02' ? 'checkOpen':''}"/><c:out value="${cd.CODE eq '05' ? 'open':''}"/> <c:out value="${result.COUNSULTING_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
 													</label>
 													<c:if test="${cd.CODE eq '02'}">
 														<span class="fLeft fs15" style="margin: 5px 2px 5px -8px;">(</span>
@@ -1407,16 +1408,16 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="reqestCours" value="6" <c:out value="${result.REQEST_COURS eq '6' ? 'checked':''}"/>><i></i>정신건강복지센터
 											</label>
 											<label class="radio">
-												<input type="radio" name="reqestCours" value="7" <c:out value="${result.REQEST_COURS eq '7' ? 'checked':''}"/>><i></i>트라우마센터  
+												<input type="radio" name="reqestCours" value="7" <c:out value="${result.REQEST_COURS eq '7' ? 'checked':''}"/>><i></i>트라우마센터
 											</label>
 											<label class="radio">
-												<input type="radio" name="reqestCours" value="8" <c:out value="${result.REQEST_COURS eq '8' ? 'checked':''}"/>><i></i>병의원   
+												<input type="radio" name="reqestCours" value="8" <c:out value="${result.REQEST_COURS eq '8' ? 'checked':''}"/>><i></i>병의원
 											</label>
 											<label class="radio">
 												<input type="radio" name="reqestCours" value="9" <c:out value="${result.REQEST_COURS eq '9' ? 'checked':''}"/>><i></i>마음안심버스
 											</label>
 											<label class="radio">
-												<input type="radio" name="reqestCours" value="10" <c:out value="${result.REQEST_COURS eq '10' ? 'checked':''}"/>><i></i>문자발송   
+												<input type="radio" name="reqestCours" value="10" <c:out value="${result.REQEST_COURS eq '10' ? 'checked':''}"/>><i></i>문자발송
 											</label>
 											<label class="radio">
 												<input type="radio" name="reqestCours" value="11" <c:out value="${result.REQEST_COURS eq '11' ? 'checked':''}"/>><i></i>선개입요청
@@ -1604,7 +1605,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<th>*정보제공자</th>
 									<td colspan="10">
 										<div class="inline-group col">
-											<c:forEach var="cd" items="<c:out value='${codeMap.NCTS47 }'/>">
+											<c:forEach var="cd" items="${codeMap.NCTS47 }">
 												<label class="radio">
 													<input type="radio" name="offerType" value="<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_TYPE eq cd.CODE ? 'checked':''}"/>><i></i><c:out value="${cd.CODE_NM }"/>
 												</label>
@@ -1616,7 +1617,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="text" id="offerHp" name="offerHp" value="<c:out value='${result.OFFER_HP}'/>" placeholder="연락처: 직접기입">
 											</label>
 										</div>
-									</td>'/>
+									</td>
 								</tr>
 								<tr class="edge">
 									<th>*재난유형</th>
@@ -1630,7 +1631,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<th>*상세내용</th>
 									<td colspan="10">
 										<label class="input wp100 col">
-"/>									<c:out value="${dist.DIST_CN }"/>
+										<c:out value="${dist.DIST_CN }"/>
 											<input type="hidden" value="<c:out value='${dist.DIST_CN }'/>" readonly>
 										</label>
 									</td>
@@ -1660,7 +1661,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<td colspan="3" class="tCenter">
 										<div class="dInblock">
 											<label class="radio">
-												<input type="radio" name="cgiS" value="1"<c:out value="${result.CGI_S eq '1' ? 'checked' :'' }"/>><i></i>정상
+												<input type="radio" name="cgiS" value="1" <c:out value="${result.CGI_S eq '1' ? 'checked' :'' }"/>><i></i>정상
 											</label>                                    
 										</div>                                          
 									</td>                                               
@@ -1858,7 +1859,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 								</tr>	
 										<tr>
 											<th rowspan="9">경험자 구분</th>
-											<td rowspan="4" colspan="3"><span class="col mt5 ml5 mr20">1차 경험자</span><label class="checkbox checkboxCenter col"><input type="checkbox" class="registerRel registerMainRel mainRadio" name="registerRel1" value="Y" ${register.REGISTER_REL1 eq 'Y' ? 'checked':''} disabled><i></i></label></td>
+											<td rowspan="4" colspan="3"><span class="col mt5 ml5 mr20">1차 경험자</span><label class="checkbox checkboxCenter col"><input type="checkbox" class="registerRel registerMainRel mainRadio" name="registerRel1" value="Y" <c:out value="${register.REGISTER_REL1 eq 'Y' ? 'checked':''}"/> disabled><i></i></label></td>
 											<td colspan="17">
 												<div class="inline-group m0">
 													<c:choose>
@@ -1882,7 +1883,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<div class="inline-group m0">
 													<span class="col mt5 mr10">부상/상해 : </span>
 													<label class="radio" style="margin-top:0px;">유<input type="radio" class="registerRel registerRel1InjAt checkOpen" name="registerRel1InjAt" value="Y" <c:out value="${result.REGISTER_REL1_INJ_AT eq 'Y' ?'checked':''}"/>><i></i></label>
-													<span class="col mt5 mr5">(중상</span><label class="radio" style="margin-top:0px;"><input type="radio" class="registerRel radioCheck" name="registerRel1InjDetail" value="01" <c:out value="${result.REGISTER_REL1_INJ_DETAIL eq '01' ?'checked':''}"/> <c:out value="${result.REGISTER_REL1_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
+													<span class="col mt5 mr5">(중상</span><label class="radio" style="margin-top:0px;"><input type="radio" class="registerRel radioCheck" name="registerRel1InjDetail" value="01" $<c:out value="{result.REGISTER_REL1_INJ_DETAIL eq '01' ?'checked':''}"/> <c:out value="${result.REGISTER_REL1_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
 													<span class="col mt5 mr5">경상</span><label class="radio" style="margin-top:0px;"><input type="radio" class="registerRel radioCheck" name="registerRel1InjDetail" value="02" <c:out value="${result.REGISTER_REL1_INJ_DETAIL eq '02' ?'checked':''}"/> <c:out value="${result.REGISTER_REL1_INJ_AT eq 'Y' ? '':'disabled' }"/>><i></i></label>
 													<span class="col mt5 mr10">)</span>
 												</div>
@@ -1949,16 +1950,13 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 													<label class="select col w150 mr5">
 														<select class="firstGubun" data-main="2"  disabled>
 															<option value="">선택</option>
-															<option value="01" ${register.REGISTER_REL_DETAIL03 eq '01' ? 'selected':''}>경찰</option>
-															<option value="02" ${register.REGISTER_REL_DETAIL03 eq '02' ? 'selected':''}>소방</option>
-															<option value="03" ${register.REGISTER_REL_DETAIL03 eq '03' ? 'selected':''}>의료</option>
-															<option value="04" ${register.REGISTER_REL_DETAIL03 eq '04' ? 'selected':''}>행정</option>
-															<option value="05" ${register.REGISTER_REL_DETAIL03 eq '05' ? 'selected':''}>기타</option>
+															<option value="01" <c:out value="${register.REGISTER_REL_DETAIL03 eq '01' ? 'selected':''}"/>>경찰</option>
+															<option value="02" <c:out value="${register.REGISTER_REL_DETAIL03 eq '02' ? 'selected':''}"/>>소방</option>
+															<option value="03" <c:out value="${register.REGISTER_REL_DETAIL03 eq '03' ? 'selected':''}"/>>의료</option>
+															<option value="04" <c:out value="${register.REGISTER_REL_DETAIL03 eq '04' ? 'selected':''}"/>>행정</option>
+															<option value="05" <c:out value="${register.REGISTER_REL_DETAIL03 eq '05' ? 'selected':''}"/>>기타</option>
 														</select> <i></i>
 													</label>
-													<%-- <label class="input w150 col">
-														<input type="text" name="registerRel4BeingSufrerDetail" class="radioInput" data-sub="2" maxlength="25" value="${result.REGISTER_REL3_BEING_SUFRER_DETAIL}" ${result.REGISTER_REL3_BEING_SUFRER_RELATE eq '05' ? '':'readonly' }>
-													</label> --%>
 												</div>
 											</td>
 										</tr>
@@ -1985,7 +1983,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 													</label> --%>
 												</div>
 											</td>
-										</tr>							
+										</tr>
 									<%-- </c:otherwise>
 								</c:choose>		 --%>
 								<c:if test="${dist.DIST_TYPE eq '4' and dist.DIST_TYPE_FRM ne '1'}">
@@ -2029,7 +2027,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									</td>
 									<td colspan="7">
 										<div class="inline-group m0">
-											<label class="checkbox w60">"/>
+											<label class="checkbox w60">
 												<input type="checkbox" class="deDel" name="releaseAt" value="Y" <c:out value="${result.RELEASE_AT eq 'Y'? 'checked':'' }"/>><i></i>해제
 											</label>
 											<span class="col mt7 mr5">해제일 : </span>
@@ -2101,7 +2099,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									</td>
 									<td colspan="7">
 										<label class="input wp100 col">
-											<input type="text" name="isolationDetail" value=<c:out value='${result.ISOLATION_DETAIL}'/>">
+											<input type="text" name="isolationDetail" value="<c:out value='${result.ISOLATION_DETAIL}'/>">
 										</label>
 									</td>
 								</tr>
@@ -2131,7 +2129,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<td colspan="5" class="">
 										<div class="inline-group m0 textControl">
 											<label class="radio">
-												<input type="radio" name="exposureAt1" value="01" class="exposureAt1 open" <c:out value="${result.EXPOSURE_AT1 eq '01' ? 'checked':''}"/>><i></i>직접노출(오염) 
+												<input type="radio" name="exposureAt1" value="01" class="exposureAt1 open" <c:out value="${result.EXPOSURE_AT1 eq '01' ? 'checked':''}"/>><i></i>직접노출(오염)
 											</label>
 											<label class="radio">
 												<input type="radio" name="exposureAt1" value="02" class="exposureAt1 open" <c:out value="${result.EXPOSURE_AT1 eq '02' ? 'checked':''}"/>><i></i>단순노출(피폭)
@@ -2161,7 +2159,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="protctEq1" value="Y" class="protctEq1 open" <c:out value="${result.PROTCT_EQ1 eq 'Y' ? 'checked':''}"/>><i></i>착용
 											</label>
 											<label class="radio">
-												<input type="radio" name="protctEq1" value="N" class="protctEq1" <c:out value="${result.PROTCT_EQ1 eq 'N' ? 'checked':''}"/>><i></i>미착용		
+												<input type="radio" name="protctEq1" value="N" class="protctEq1" <c:out value="${result.PROTCT_EQ1 eq 'N' ? 'checked':''}"/>><i></i>미착용
 											</label>
 										</div>
 									</td>
@@ -2199,14 +2197,14 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 									<td colspan="2" class="">
 										<div class="inline-group m0 textControl">
 											<label class="checkbox">
-												<input type="checkbox" name="physclSympt3" value="Y" class="physclSympt3 open"<c:out value=" ${result.PHYSCL_SYMPT3 eq 'Y' ? 'checked':''}"/>><i></i>설사
+												<input type="checkbox" name="physclSympt3" value="Y" class="physclSympt3 open" <c:out value="${result.PHYSCL_SYMPT3 eq 'Y' ? 'checked':''}"/>><i></i>설사
 											</label>
 										</div>
 									</td>
 									<td colspan="2" class="">
 										<div class="inline-group m0 textControl">
 											<label class="checkbox">
-												<input type="checkbox" name="physclSympt4" value="Y" class="physclSympt4 open"<c:out value="${result.PHYSCL_SYMPT4 eq 'Y' ? 'checked':''}"/>><i></i>발열
+												<input type="checkbox" name="physclSympt4" value="Y" class="physclSympt4 open" <c:out value="${result.PHYSCL_SYMPT4 eq 'Y' ? 'checked':''}"/>><i></i>발열
 											</label>
 										</div>
 									</td>
@@ -2608,7 +2606,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<c:if test="${stat.index ne 0}"><td colspan="2"></c:if>
 											<label class="radio only">
 												<c:if test="${result.NEED_ASSENT3 eq '' }"><input type="radio" name="needAssent3" class="resetNeed" value="<c:out value='${stat.index}'/>"><i></i></c:if>
-												<c:if test="${result.NEED_ASSENT3 ne '' }"><input type="radio" name="needAssent3" class="resetNeed" value="<c:out value='${stat.index}'/>" <c:out value="${result.NEED_ASSENT3 eq stat.index ? 'checked':''}"/>><i></i></c:if>											
+												<c:if test="${result.NEED_ASSENT3 ne '' }"><input type="radio" name="needAssent3" class="resetNeed" value="<c:out value='${stat.index}'/>" <c:out value="${result.NEED_ASSENT3 eq stat.index ? 'checked':''}"/>><i></i></c:if>
 											</label>
 										</td>
 									</c:forEach>
@@ -2652,7 +2650,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<label class="select w50 col">
 											<select id="physicalSeverity4" name="physicalSeverity4" class="resetAfter">
 												<c:forEach begin="0" end="3" step="1" varStatus="stat">
-													<option value="<c:out value='${stat.index}'/>" <c:out value="${result.PHYSICAL_SEVERITY4 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
+													<option value="${stat.index}" <c:out value="${result.PHYSICAL_SEVERITY4 eq stat.index ? 'selected':''}"/>><c:out value="${stat.index}"/></option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -2677,7 +2675,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<c:if test="${stat.index ne 0}"><td colspan="2"></c:if>
 											<label class="radio only">
 												<c:if test="${result.NEED_ASSENT4 eq '' }"><input type="radio" name="needAssent4" class="resetNeed" value="<c:out value='${stat.index}'/>"><i></i></c:if>
-												<c:if test="${result.NEED_ASSENT4 ne '' }"><input type="radio" name="needAssent4" class="resetNeed" value="<c:out value='${stat.index}'/>" <c:out value="${result.NEED_ASSENT4 eq stat.index ? 'checked':''}"/>><i></i></c:if>	
+												<c:if test="${result.NEED_ASSENT4 ne '' }"><input type="radio" name="needAssent4" class="resetNeed" value="<c:out value='${stat.index}'/>" <c:out value="${result.NEED_ASSENT4 eq stat.index ? 'checked':''}"/>><i></i></c:if>
 											</label>
 										</td>
 									</c:forEach>
@@ -2749,7 +2747,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										<c:if test="${stat.index ne 0}"><td colspan="2"></c:if>
 											<label class="radio only">
 												<c:if test="${result.NEED_ASSENT5 eq '' }"><input type="radio" name="needAssent5" class="resetNeed" value="<c:out value='${stat.index}'/>"><i></i></c:if>
-												<c:if test="${result.NEED_ASSENT5 ne '' }"><input type="radio" name="needAssent5" class="resetNeed" value="<c:out value='${stat.index}'/>" <c:out value="${result.NEED_ASSENT5 eq stat.index ? 'checked':''}"/>><i></i></c:if>	
+												<c:if test="${result.NEED_ASSENT5 ne '' }"><input type="radio" name="needAssent5" class="resetNeed" value="<c:out value='${stat.index}'/>" <c:out value="${result.NEED_ASSENT5 eq stat.index ? 'checked':''}"/>><i></i></c:if>
 											</label>
 										</td>
 									</c:forEach>
@@ -3185,7 +3183,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" class="resetSupport open" name="supportType" value="Y" <c:out value="${result.SUPPORT_TYPE eq 'Y' ?'checked':''}"/>><i></i>예
 											</label>
 											<label class="input w120 col mr20">
-												<input type="text" class="resetSupport radioInput" name="supportExper" value="<c:out value='${result.SUPPORT_EXPER}'/>"> placeholder="관계: 직접기입">
+												<input type="text" class="resetSupport radioInput" name="supportExper" value="<c:out value='${result.SUPPORT_EXPER}'/>" placeholder="관계: 직접기입">
 											</label>
 											<label class="radio">
 												<input type="radio" class="resetSupport" name="supportType" value="N" <c:out value="${result.SUPPORT_TYPE eq 'N' ?'checked':''}"/>><i></i>아니오
@@ -3719,7 +3717,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 										</label>
 									</td>
 									<th colspan="2">합계</th>
-									<td colspan="2" class="inspecSum"><c:out value="${result.INSPEC_SUM }"/></td>
+									<td colspan="2" class="inspecSum">${result.INSPEC_SUM }</td>
 									<td colspan="10"></td>
 								</tr>
 								
@@ -3751,7 +3749,7 @@ $(".table-bordered tbody tr.edge").last().addClass("last-child");
 												<input type="radio" name="supportAgency" value="01" class="open" <c:out value="${result.SUPPORT_AGENCY eq '01' ?'checked':'' }"/>><i></i>정신의료기관
 											</label>
 											<label class="input w150 col ml6">
-												<input type="text" name="supportAgencyDetail01" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_01}'/>" <c:out value="${result.SUPPORT_AGENCY eq '01' ? '':'readonly' }"/> placeholder="정신의료기관 상세명">
+												<input type="text" name="supportAgencyDetail01" class="resetSupportAgency radioInput supportAgencyDetail" value="<c:out value='${result.SUPPORT_AGENCY_DETAIL_01}'/>" <c:out value="${result.SUPPORT_AGENCY eq '01' ? '':'readonly' }"/>  placeholder="정신의료기관 상세명">
 											</label>											
 										</div>
 									</td>
