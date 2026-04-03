@@ -58,7 +58,7 @@ $(function(){
 								<select id="centerCd" name="centerCd" class="form-control">
 									<option value="">선택</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 									</c:forEach>
 								</select> <i></i>
 							</li>
@@ -70,7 +70,7 @@ $(function(){
 							<select id="searchKeyword1" name="searchKeyword1" class="form-control">
 								<option value="">선택</option>
 								<c:forEach var="csti" items="${cstiList }" varStatus="idx">
-									<option value="<c:out value='${csti.URL}'/>"><c:out value="${csti.EVAL_NM }"/></option>
+									<option value="${csti.URL}">${csti.EVAL_NM }</option>
 								</c:forEach>
 							</select> <i></i>
 						</li>

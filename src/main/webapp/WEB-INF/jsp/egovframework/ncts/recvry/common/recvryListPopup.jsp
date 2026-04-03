@@ -3,9 +3,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
 			lUrl : "/ncts/recvry/common/recvryListPopup.do",
 			sUrl : "/ncts/recvry/common/recvryListPopup.do"
 	}
@@ -74,7 +74,7 @@ $(function(){
 								<select name="centerCd" class="form-control">
 									<option value="">선택</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 									</c:forEach>
 								</select> <i></i>
 							</li>
@@ -89,7 +89,7 @@ $(function(){
 						    <label class="label">상담자명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${paginationInfo.searchKeyword1}'/>" class="form-control"/>
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${paginationInfo.searchKeyword1}" class="form-control"/>
 						</li>
 						<li class="ml10">
 							<button class="btn btn-primary searchReset" type="button" id="searchBtn"><i class="fa fa-search"></i> 검색</button>
@@ -134,23 +134,23 @@ $(function(){
 								<c:forEach var="list" items="${rslist }" varStatus="idx">
 									<tr>
 										<td class="invisible">
-											<input type="checkbox" class="index" value="<c:out value='${list.REGISTER_NO }'/>">
-											<input type="hidden" name="registerNo" value="<c:out value='${list.REGISTER_NO }'/>">
-											<input type="hidden" name="ihidnum01" value="<c:out value='${list.IHIDNUM01 }'/>">
-											<input type="hidden" name="ihidnum02" value="<c:out value='${list.IHIDNUM02 }'/>">
-											<input type="hidden" name="ihidnum02Txt" value="<c:out value='${list.IHIDNUM02_TXT }'/>">
-											<input type="hidden" name="ihidnum02First" value="<c:out value='${list.IHIDNUM02_FIRST }'/>">
-											<input type="hidden" name="moblphon01" value="<c:out value='${list.MOBLPHON01 }'/>">
-											<input type="hidden" name="moblphon02" value="<c:out value='${list.MOBLPHON02 }'/>">
-											<input type="hidden" name="moblphon03" value="<c:out value='${list.MOBLPHON03 }'/>">
-											<input type="hidden" name="registerGender" value="<c:out value='${list.REGISTER_GENDER }'/>">
-											<input type="hidden" name="registerNm" value="<c:out value='${list.REGISTER_NM }'/>">
-											<input type="hidden" name="centerCd" value="<c:out value='${list.CENTER_CD }'/>">
-											<input type="hidden" name="tmeSeq" value="<c:out value='${list.TME_SEQ }'/>">
+											<input type="checkbox" class="index" value="${list.REGISTER_NO }">
+											<input type="hidden" name="registerNo" value="${list.REGISTER_NO }">
+											<input type="hidden" name="ihidnum01" value="${list.IHIDNUM01 }">
+											<input type="hidden" name="ihidnum02" value="${list.IHIDNUM02 }">
+											<input type="hidden" name="ihidnum02Txt" value="${list.IHIDNUM02_TXT }">
+											<input type="hidden" name="ihidnum02First" value="${list.IHIDNUM02_FIRST }">
+											<input type="hidden" name="moblphon01" value="${list.MOBLPHON01 }">
+											<input type="hidden" name="moblphon02" value="${list.MOBLPHON02 }">
+											<input type="hidden" name="moblphon03" value="${list.MOBLPHON03 }">
+											<input type="hidden" name="registerGender" value="${list.REGISTER_GENDER }">
+											<input type="hidden" name="registerNm" value="${list.REGISTER_NM }">
+											<input type="hidden" name="centerCd" value="${list.CENTER_CD }">
+											<input type="hidden" name="tmeSeq" value="${list.TME_SEQ }">
 										</td>
-										<td><c:out value="${list.REGISTER_NO }"/></td>
-										<td><c:out value="${list.CENTER_NM }"/></td>
-										<td><c:out value="${list.REGISTER_NM}"/></td>
+										<td>${list.REGISTER_NO }</td>
+										<td>${list.CENTER_NM }</td>
+										<td>${list.REGISTER_NM}</td>
 										
 									</tr>
 								</c:forEach>

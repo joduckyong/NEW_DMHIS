@@ -5,7 +5,7 @@ $(function(){
 	
 	var baseInfo = {
 			lUrl : "/ncts/recvry2/archive/consultBodyList.do",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }",
 	}
 	
 	$.searchAction = function(){
@@ -67,7 +67,7 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" id="archiveSeq" name="archiveSeq" value="<c:out value='${result.ARCHIVE_SEQ}'/>"/>
+          		<input type="hidden" id="archiveSeq" name="archiveSeq" value="${result.ARCHIVE_SEQ}"/>
 				<div class="fL wp50">
 					<ul class="searchAreaBox">
 					</ul>
@@ -91,8 +91,8 @@ $(function(){
 				<article class="col-md-12 col-lg-12">
 					<form name="iForm" id="iForm" method="post" class="smart-form" enctype="multipart/form-data">
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
-						<input type="hidden" id="archiveSeq" name="archiveSeq" value="<c:out value='${result.ARCHIVE_SEQ}'/>"/>
-						<input type="hidden" name="atchFileId" value="<c:out value='${result.ATCH_FILE_ID }'/>">
+						<input type="hidden" id="archiveSeq" name="archiveSeq" value="${result.ARCHIVE_SEQ}"/>
+						<input type="hidden" name="atchFileId" value="${result.ATCH_FILE_ID }">
 						<table class="table table-bordered tb_type03">
 						<colgroup>
 							<col width="14%">
@@ -114,17 +114,17 @@ $(function(){
 								<th>생년월일</th>
 							</tr>
 							<tr>
-								<td><label class="input"><input type="text" id="registerNo" name="registerNo" value="<c:out value='${result.REGISTER_NO eq "" || empty result.REGISTER_NO ? "P" : result.REGISTER_NO }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerNm" name="registerNm" value="<c:out value='${result.REGISTER_NM }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerStaDe" name="registerStaDe" value="<c:out value='${result.REGISTER_STA_DE }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerEndDe" name="registerEndDe" value="<c:out value='${result.REGISTER_END_DE }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerTel" name="registerTel" value="<c:out value='${result.REGISTER_TEL }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerGender" name="registerGender" value="<c:out value='${result.REGISTER_GENDER }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerBirthday" name="registerBirthday" value="<c:out value='${result.REGISTER_BIRTHDAY }'/>" ></label></td>
+								<td><label class="input"><input type="text" id="registerNo" name="registerNo" value="${result.REGISTER_NO}" ></label></td>
+								<td><label class="input"><input type="text" id="registerNm" name="registerNm" value="${result.REGISTER_NM }" ></label></td>
+								<td><label class="input"><input type="text" id="registerStaDe" name="registerStaDe" value="${result.REGISTER_STA_DE }" ></label></td>
+								<td><label class="input"><input type="text" id="registerEndDe" name="registerEndDe" value="${result.REGISTER_END_DE }" ></label></td>
+								<td><label class="input"><input type="text" id="registerTel" name="registerTel" value="${result.REGISTER_TEL }" ></label></td>
+								<td><label class="input"><input type="text" id="registerGender" name="registerGender" value="${result.REGISTER_GENDER }" ></label></td>
+								<td><label class="input"><input type="text" id="registerBirthday" name="registerBirthday" value="${result.REGISTER_BIRTHDAY }" ></label></td>
 							</tr>
 							<tr>
 								<th>거주지</th>
-								<td colspan="6"><label class="input"><input type="text" id="registerAddr" name="registerAddr" value="<c:out value='${result.REGISTER_ADDR }'/>" ></label></td>
+								<td colspan="6"><label class="input"><input type="text" id="registerAddr" name="registerAddr" value="${result.REGISTER_ADDR }" ></label></td>
 							</tr>
 							<tr>
 								<th scope="row">센터 </th>
@@ -134,7 +134,7 @@ $(function(){
 											<select id="centerCd" name="centerCd">
 												<option value="">선택</option>
 												<c:forEach var="center" items="${centerList }" varStatus="idx">
-													<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq result.CENTER_CD ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+													<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq result.CENTER_CD ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 												</c:forEach>
 											</select> <i></i>
 										</label>
@@ -155,10 +155,10 @@ $(function(){
 								<th colspan="4">프로그램명</th>
 							</tr>
 							<tr>
-								<td><label class="input"><input type="text" id="registerChannel" name="registerChannel" value="<c:out value='${result.REGISTER_CHANNEL }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerDise" name="registerDise" value="<c:out value='${result.REGISTER_DISE }'/>" ></label></td>
-								<td><label class="input"><input type="text" id="registerDiseType" name="registerDiseType" value="<c:out value='${result.REGISTER_DISE_TYPE }'/>" ></label></td>
-								<td colspan="4"><label class="input"><input type="text" id="programNm" name="programNm" value="<c:out value='${result.PROGRAM_NM }'/>" ></label></td>
+								<td><label class="input"><input type="text" id="registerChannel" name="registerChannel" value="${result.REGISTER_CHANNEL }" ></label></td>
+								<td><label class="input"><input type="text" id="registerDise" name="registerDise" value="${result.REGISTER_DISE }" ></label></td>
+								<td><label class="input"><input type="text" id="registerDiseType" name="registerDiseType" value="${result.REGISTER_DISE_TYPE }" ></label></td>
+								<td colspan="4"><label class="input"><input type="text" id="programNm" name="programNm" value="${result.PROGRAM_NM }" ></label></td>
 							</tr>
 							<tr>
 								<td colspan="7"></td>
@@ -166,19 +166,19 @@ $(function(){
 							<tr>
 								<th>동의서</th>
 								<td colspan="6">
-									<c:out value="${markup.markup1 }" escapeXml="false"/>
+									${markup.markup1 }
 								</td>
 							</tr>
 							<tr>
 								<th>상담일지</th>
 								<td colspan="6">
-									<c:out value="${markup.markup2 }" escapeXml="false"/>
+									${markup.markup2 }
 								</td>
 							</tr>
 							<tr>
 								<th>심리검사보고서</th>
 								<td colspan="6">
-									<c:out value="${markup.markup3 }" escapeXml="false"/>
+									${markup.markup3 }
 								</td>
 							</tr>
 						</tbody>

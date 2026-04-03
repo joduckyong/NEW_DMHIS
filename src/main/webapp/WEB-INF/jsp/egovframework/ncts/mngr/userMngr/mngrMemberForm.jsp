@@ -6,9 +6,9 @@
 $(function(){
 	// ckEditor Height 설정
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-            updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-            deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+            updateKey : "${common.baseType[1].key() }",
+            deleteKey : "${common.baseType[2].key() }",
             lUrl : "/ncts/mngr/userMngr/mngrMemberList.do",
             fUrl : "/ncts/mngr/userMngr/mngrMemberForm.do",
             dUrl : "/ncts/mngr/userMngr/mngrDeleteMember.do"
@@ -233,7 +233,7 @@ $(function(){
 			url  : "/ncts/mngr/userMngr/selectEmailChk.do",
 			data : {
 				"userEmail" : $("#userEmail").val(),
-				"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
+				"${_csrf.parameterName}" : "${_csrf.token}"
 			},
 			dataType: "json",
 			async : false,
@@ -251,7 +251,7 @@ $(function(){
 		var isChk = "";
 		var obj = $("#userEmail");
 		var cnt = infoChk.CNT;
-		if(cnt == 0 || (cnt >=1 && infoChk.USER_NO == "<c:out value='${result.USER_NO }'/>")) {
+		if(cnt == 0 || (cnt >=1 && infoChk.USER_NO == "${result.USER_NO }")) {
 			if(type!="N") alert("사용가능한 이메일입니다.");
 			obj.siblings("#emailChk").val("Y");
 			obj.prop("readonly", true);
@@ -310,9 +310,9 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" name="userNo" id="userNo"  value="<c:out value='${result.USER_NO }'/>">
-          		<input type="hidden" name="userEmail" value="<c:out value='${result.USER_EMAIL }'/>">
-          		<input type="hidden" name="userNm" value="<c:out value='${result.USER_NM }'/>">
+          		<input type="hidden" name="userNo" id="userNo"  value="${result.USER_NO }">
+          		<input type="hidden" name="userEmail" value="${result.USER_EMAIL }">
+          		<input type="hidden" name="userNm" value="${result.USER_NM }">
 				<div class="fL wp50">
 					<ul class="searchAreaBox">
 					</ul>
@@ -335,8 +335,8 @@ $(function(){
 				<article class="col-md-12 col-lg-12">
 					<form name="iForm" id="iForm" method="post" class="smart-form">
 					    <jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
-						<input type="hidden" name="userNo" value="<c:out value='${result.USER_NO}'/>">
-						<input type="hidden" id="currentJobNm" name="currentJobNm" value="<c:out value='${result.CURRENT_JOB_NM}'/>"/>
+						<input type="hidden" name="userNo" value="${result.USER_NO}">
+						<input type="hidden" id="currentJobNm" name="currentJobNm" value="${result.CURRENT_JOB_NM}"/>
 						<input type="hidden" id="centerCd" name="centerCd" value="<sec:authentication property="principal.centerId"/>" >
 						<table class="table table-bordered tb_type03">
 							<colgroup>
@@ -350,13 +350,13 @@ $(function(){
 							<tbody>
 								<tr>
 									<th>아이디</th>
-									<td colspan="6"><c:out value="${result.USER_ID}"/></td>
+									<td colspan="6">${result.USER_ID}</td>
 								</tr>
 								<tr>
 						            <th>이메일 </th>
 						            <td>
 										<label class="input w250 col">
-											<input type="text" id="userEmail" name="userEmail" value="<c:out value='${result.USER_EMAIL}'/>">
+											<input type="text" id="userEmail" name="userEmail" value="${result.USER_EMAIL}">
 											<input type="hidden" id="emailChk" name="emailChk" value="">
 										</label>
 										<label class="input col ml5">
@@ -370,7 +370,7 @@ $(function(){
 											<select id="gradeCd" name="gradeCd">
 											    <option value="">선택</option>
 											    <c:forEach var="list" items="${codeMap.DMH03 }" varStatus="idx">
-                                                    <option value="<c:out value='${list.CODE }'/>" <c:out value="${result.GRADE_CD eq list.CODE ? 'selected=selected':'' }"/>><c:out value="${list.CODE_NM }"/></option>
+                                                    <option value="${list.CODE }" ${result.GRADE_CD eq list.CODE ? 'selected="selected"':'' }>${list.CODE_NM }</option>
                                                 </c:forEach>
                                             </select> <i></i>
 										</label>
@@ -381,7 +381,7 @@ $(function(){
                                             <select id="detailGradeCd" name="detailGradeCd">
                                                 <option value="">선택</option>
                                                 <c:forEach var="list" items="${codeMap.DMH04 }" varStatus="idx">
-                                                    <option value="<c:out value='${list.CODE }'/>" <c:out value="${result.DETAIL_GRADE_CD eq list.CODE ? 'selected=selected':'' }"/>>
+                                                    <option value="${list.CODE }" ${result.DETAIL_GRADE_CD eq list.CODE ? 'selected="selected"':'' }>
                                                     	<c:choose>
                                                     		<c:when test="${list.CODE eq '' or empty list.CODE}">
                                                     			회원가입
@@ -396,7 +396,7 @@ $(function(){
 	                                                    		중급과정 수료자
 	                                                    	</c:when>
 	                                                    	<c:otherwise>
-																<c:out value="${list.CODE_NM }"/><c:if test="${!empty list.CODE_NM }"><c:out value="${list.CODE_NM eq '강사' ? '':'과정' }"/></c:if>
+	                                                    		${list.CODE_NM }<c:if test="${!empty list.CODE_NM }">${list.CODE_NM eq '강사' ? '':'과정' }</c:if>
 	                                                    	</c:otherwise>
                                                     	</c:choose>
                                                     </option>
@@ -489,13 +489,13 @@ $(function(){
                                     <th>이름</th>
                                     <td>
                                         <label class="input w250 col">
-                                            <input type="text" id="userNm" name="userNm" value="<c:out value='${result.USER_NM}'/>">
+                                            <input type="text" id="userNm" name="userNm" value="${result.USER_NM}">
                                         </label>
                                     </td>
                                     <th>생년월일</th>
                                     <td colspan = "3">
                                         <label class="input w250 col"> <i class="icon-append fa fa-calendar"></i>
-                                            <input type="text" class="date inputcal" id="userBirthYmd" name="userBirthYmd" value="<c:out value='${result.USER_BIRTH_YMD}'/>"/>
+                                            <input type="text" class="date inputcal" id="userBirthYmd" name="userBirthYmd" value="${result.USER_BIRTH_YMD}"/>
                                         </label>
                                     </td>
                                 </tr>
@@ -538,7 +538,7 @@ $(function(){
                                             <select id="activeAreaCd1" name="activeAreaCd1">
                                                 <option value="">선택</option>
                                                 <c:forEach var="list" items="${codeMap.DMH07 }" varStatus="idx">
-                                                    <option value="<c:out value='${list.CODE }'/>" <c:out value="${result.ACTIVE_AREA_CD1 eq list.CODE ? 'selected=selected':'' }"/>><c:out value="${list.CODE_NM }"/></option>
+                                                    <option value="${list.CODE }" ${result.ACTIVE_AREA_CD1 eq list.CODE ? 'selected="selected"':'' }>${list.CODE_NM }</option>
                                                 </c:forEach>
                                                 <%-- <option value="01" ${result.ACTIVE_AREA_CD eq '01' ?'selected="selected"':''}>서울</option>
                                                 <option value="02" ${result.ACTIVE_AREA_CD eq '02' ?'selected="selected"':''}>부산</option>
@@ -561,7 +561,7 @@ $(function(){
                                             <select id="activeAreaCd2" name="activeAreaCd2">
                                                 <option value="">선택</option>
                                                 <c:forEach var="list" items="${codeMap.DMH07 }" varStatus="idx">
-                                                    <option value="<c:out value='${list.CODE }'/>" <c:out value="${result.ACTIVE_AREA_CD2 eq list.CODE ? 'selected=selected':'' }"/>><c:out value="${list.CODE_NM }"/></option>
+                                                    <option value="${list.CODE }" ${result.ACTIVE_AREA_CD2 eq list.CODE ? 'selected="selected"':'' }>${list.CODE_NM }</option>
                                                 </c:forEach>
                                                 <%-- <option value="01" ${result.ACTIVE_AREA_CD eq '01' ?'selected="selected"':''}>서울</option>
                                                 <option value="02" ${result.ACTIVE_AREA_CD eq '02' ?'selected="selected"':''}>부산</option>
@@ -584,7 +584,7 @@ $(function(){
                                     <th>전화번호</th>
                                     <td colspan = "3">
                                         <label class="input w250 col">
-                                            <input type="text" id="userHpNo" name="userHpNo" value="<c:out value='${result.USER_HP_NO }'/>" maxlength="13">
+                                            <input type="text" id="userHpNo" name="userHpNo" value="${result.USER_HP_NO }" maxlength="13">
                                         </label>
                                     </td>
                                 </tr>

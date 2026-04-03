@@ -5,7 +5,7 @@ $(function(){
 	var excelPg = 0;
 	var baseInfo = {
 			nowDate : new Date(),
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
 			pop01: "/ncts/distrauma/dist/common/distListPopup02.do",
 			excel : "/ncts/distrauma/stat/std/stStdDistrauma02Download.do"
 	}
@@ -179,7 +179,7 @@ $(function(){
 				<input type="hidden" name="excelFileNm">
 				<input type="hidden" name="excelPageNm">
 				<input type="hidden" name="registerSeq">
-				<input type="hidden" name="distSeq" id="distSeq" value="<c:out value='${param.searchCondition1}'/>">
+				<input type="hidden" name="distSeq" id="distSeq" value="${param.searchCondition1}">
 				<input type="hidden" name="sGubun1" id="sGubun1">
 				<!-- 추가 -->
 				<input type="hidden" name="distGubun" id="distGubun" value="STANDARD">				
@@ -189,8 +189,8 @@ $(function(){
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
-							<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
+							<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -203,19 +203,19 @@ $(function(){
 						<li class="w130">
 							<select id="sGubun" name="sGubun" class="form-control">
 								<option value="">선택</option>
-								<option value="01" <c:out value="${param.sGubun eq '01' ?'selected=selected':'' }"/>>행위시간 기준</option>
-								<option value="02" <c:out value="${param.sGubun eq '02' ?'selected=selected':'' }"/>>최초저장 기준</option>
+								<option value="01" ${param.sGubun eq '01' ?'selected="selected"':'' }>행위시간 기준</option>
+								<option value="02" ${param.sGubun eq '02' ?'selected="selected"':'' }>최초저장 기준</option>
 							</select> <i></i>
 						</li>
 						<div class="selectDate">
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate01" value="<c:out value='${param.sDate01 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate01" value="${param.sDate01 }"/>
 	                            </label>
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sHour01" value="<c:out value='${param.sHour01 }'/>" class="onlyNum hh" maxlength="2"/>
+	                                <input type="text" name="sHour01" value="${param.sHour01 }" class="onlyNum hh" maxlength="2"/>
 	                            </label>
 							</li>
 							<li class="ml5 mt7">
@@ -223,7 +223,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sMin01" value="<c:out value='${param.sMin01 }'/>" class="onlyNum mm" maxlength="2"/>
+	                                <input type="text" name="sMin01" value="${param.sMin01 }" class="onlyNum mm" maxlength="2"/>
 	                            </label>
 							</li>
 	                        <li class="ml5 mr5 mt7">
@@ -231,12 +231,12 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${param.sDate02 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate02" value="${param.sDate02 }"/>
 	                            </label>
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sHour02" value="<c:out value='${param.sHour02 }'/>" class="onlyNum hh" maxlength="2"/>
+	                                <input type="text" name="sHour02" value="${param.sHour02 }" class="onlyNum hh" maxlength="2"/>
 	                            </label>
 							</li>
 							<li class="ml5 mt7">
@@ -244,7 +244,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sMin02" value="<c:out value='${param.sMin02 }'/>" class="onlyNum mm" maxlength="2"/>
+	                                <input type="text" name="sMin02" value="${param.sMin02 }" class="onlyNum mm" maxlength="2"/>
 	                            </label>
 							</li>
                         </div>
@@ -312,17 +312,17 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${stat00 }" varStatus="idx">
 								<tr class="dbEvt">
-									<td><c:out value="${list.TEXT }"/></td>
-									<td><c:out value="${list.DIST_MANAGE_NM }"/></td>
-									<td><c:out value="${list.TOTAL_REGISTER_CNT }"/></td>
-									<td><c:out value="${list.COUN_REAL_CNT }"/></td>
-									<td><c:out value="${list.COUN_CNT }"/></td>
-									<td><c:out value="${list.FST_COUN_CNT }"/></td>
-									<td><c:out value="${list.CSTI_RESULT_1 }"/></td>
-									<td><c:out value="${list.CSTI_RESULT_2 }"/></td>
-									<td><c:out value="${list.CSTI_RESULT_3 }"/></td>
-									<td><c:out value="${list.CSTI_RESULT_4 }"/></td>
-									<td><c:out value="${list.CSTI_RESULT_5 }"/></td>
+									<td>${list.TEXT }</td>
+									<td>${list.DIST_MANAGE_NM }</td>
+									<td>${list.TOTAL_REGISTER_CNT }</td>
+									<td>${list.COUN_REAL_CNT }</td>
+									<td>${list.COUN_CNT }</td>
+									<td>${list.FST_COUN_CNT }</td>
+									<td>${list.CSTI_RESULT_1 }</td>
+									<td>${list.CSTI_RESULT_2 }</td>
+									<td>${list.CSTI_RESULT_3 }</td>
+									<td>${list.CSTI_RESULT_4 }</td>
+									<td>${list.CSTI_RESULT_5 }</td>
 								</tr>
 								</c:forEach>
 						</tbody>

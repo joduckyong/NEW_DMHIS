@@ -183,11 +183,11 @@ $(function(){
 						<tbody>
 							<tr>
 								<th>가입된 센터</th>
-								<td> <input type="text" class="ina" value="<c:out value='${mainStat.STAT01}'/>" readonly>개</td>
+								<td> <input type="text" class="ina" value="${mainStat.STAT01}" readonly>개</td>
 							</tr>
 							<tr>
 								<th>등록된 인원</th>
-								<td> <input type="text" class="ina" value="<c:out value='${mainStat.STAT02}'/>" readonly>명</td>
+								<td> <input type="text" class="ina" value="${mainStat.STAT02}" readonly>명</td>
 							</tr>
 						</tbody>
 					</table>
@@ -205,11 +205,11 @@ $(function(){
 						<tbody>
 							<tr>
 								<th>등록된 재난정보</th>
-								<td> <input type="text" class="inb" value="<c:out value='${mainStat.STAT03}'/>" readonly>개</td>
+								<td> <input type="text" class="inb" value="${mainStat.STAT03}" readonly>개</td>
 							</tr>
 							<tr>
 								<th>진행중 재난정보</th>
-								<td> <input type="text" class="inb" value="<c:out value='${mainStat.STAT04}'/>" readonly>개</td>
+								<td> <input type="text" class="inb" value="${mainStat.STAT04}" readonly>개</td>
 							</tr>
 						</tbody>
 					</table>
@@ -226,11 +226,11 @@ $(function(){
 						<tbody>
 							<tr>
 								<th>재난프로그램</th>
-								<td> <input type="text" class="inc" value="<c:out value='${mainStat.STAT05}'/>" readonly>개</td>
+								<td> <input type="text" class="inc" value="${mainStat.STAT05}" readonly>개</td>
 							</tr>
 							<tr>
 								<th>재난프로그램 인원수</th>
-								<td> <input type="text" class="inc" value="<c:out value='${mainStat.STAT06}'/>" readonly>명</td>
+								<td> <input type="text" class="inc" value="${mainStat.STAT06}" readonly>명</td>
 							</tr>
 						</tbody>
 					</table>
@@ -248,11 +248,11 @@ $(function(){
 						<tbody>
 							<tr>
 								<th>의뢰 접수</th>
-								<td><input type="text" class="ind" value="<c:out value='${mainStat.STAT07}'/>" readonly>개</td>
+								<td><input type="text" class="ind" value="${mainStat.STAT07}" readonly>개</td>
 							</tr>
 							<tr>
 								<th>등록 접수</th>
-								<td><input type="text" class="ind" value="<c:out value='${mainStat.STAT08}'/>" readonly>개</td>
+								<td><input type="text" class="ind" value="${mainStat.STAT08}" readonly>개</td>
 							</tr>
 						</tbody>
 					</table>
@@ -264,20 +264,20 @@ $(function(){
 						<input type="hidden" name="searchKeyword2" value=""/>
 						<input type="hidden" name="cstiType" value=""/>
 						<input type="hidden" name="currentPageNo" value="1">
-						<input type="hidden" name="<c:out value='${_csrf.parameterName}'/>" value="<c:out value='${_csrf.token}'/>" />
-						<input type="hidden" name="procType" value="<c:out value='${common.procType }'/>">
+						<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+						<input type="hidden" name="procType" value="${common.procType }">
 					<div class="top-bar">
 						<a href="javascript:void(0);" class="tarr">접기</a>
 						<p><b><sec:authentication property="principal.userNm"/></b>님의 위기대응 개입 현황</p>
-							<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.distSeq}'/>">
+							<input type="hidden" id="distSeq" name="distSeq" value="${param.distSeq}">
 							<div class="fL wp70">
 								<ul class="searchAreaBox">
 									<li class="smart-form">
 									    <label class="label" style="color:white;padding-left:15px;">재난명</label>
 									</li>
 									<li class="w150">
-										<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
-										<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
+										<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
+										<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
 									</li>
 									<li class="ml-1">
 										<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -321,15 +321,15 @@ $(function(){
 								</c:if>
 								<c:forEach var="list" items="${rslist }" varStatus="idx">
 									<tr>
-										<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.DIST_SEQ  }'/>" data-distNm="<c:out value='${list.DIST_NM}'/>" data-registerseq="<c:out value='${list.REGISTER_SEQ  }'/>" data-registerNm="<c:out value='${list.REGISTER_NM  }'/>" data-cstiType="<c:out value='${list.CSTI_TYPE  }'/>"></td>
-										<td><c:out value="${list.TEXT}"/></td>
-										<td><c:out value="${list.DIST_NM  }"/></td>
-										<td><c:out value="${list.REGISTER_NM  }"/></td>
-										<td><c:out value="${list.REGISTER_REL  }"/></td>
-										<td><c:out value="${list.CSTI_TYPE_TXT  }"/></td>
-										<td><c:out value="${list.CSTI_RESULT}"/></td>
-										<td><c:out value="${list.CONTINU_DE }"/></td>
-										<td><c:out value="${list.REGISTER_HP1 }"/></td>
+										<td class="invisible"><input type="checkbox" class="index" value="${list.DIST_SEQ  }" data-distNm="${list.DIST_NM}" data-registerseq="${list.REGISTER_SEQ  }" data-registerNm="${list.REGISTER_NM  }" data-cstiType="${list.CSTI_TYPE  }"></td>
+										<td>${list.TEXT}</td>
+										<td>${list.DIST_NM  }</td>
+										<td>${list.REGISTER_NM  }</td>
+										<td>${list.REGISTER_REL  }</td>
+										<td>${list.CSTI_TYPE_TXT  }</td>
+										<td>${list.CSTI_RESULT}</td>
+										<td>${list.CONTINU_DE }</td>
+										<td>${list.REGISTER_HP1 }</td>
 									</tr>
 								</c:forEach>
 							</tbody>
@@ -360,8 +360,8 @@ $(function(){
 						<tbody>
 							<c:forEach var="list" items="${mainNoticeList}" varStatus="idx">
 								<tr>
-									<th scope="row"><a href="/ncts/sche/selectScheNoticeList.do"><c:out value="${list.NOTICE_TITLE}"/></a></th>
-									<td><c:out value="${list.FRST_REGIST_PNTTM}"/></td>
+									<th scope="row"><a href="/ncts/sche/selectScheNoticeList.do">${list.NOTICE_TITLE}</a></th>
+									<td>${list.FRST_REGIST_PNTTM}</td>
 								</tr>
 							</c:forEach>
 						</tbody>
@@ -378,8 +378,8 @@ $(function(){
 						<tbody>
 							<c:forEach var="list" items="${mainRefList}" varStatus="idx">
 								<tr>
-									<th scope="row"><a href="/ncts/ref/selectRefList.do"><c:out value="${list.REF_TITLE}"/></a></th>
-									<td><c:out value="${list.FRST_REGIST_PNTTM}"/></td>
+									<th scope="row"><a href="/ncts/ref/selectRefList.do">${list.REF_TITLE}</a></th>
+									<td>${list.FRST_REGIST_PNTTM}</td>
 								</tr>
 							</c:forEach>
 						</tbody>
@@ -422,11 +422,11 @@ $(function(){
 								</c:if>
 								<c:forEach var="list" items="${rslist3 }" varStatus="idx">
 									<tr>
-										<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.DIST_SEQ  }'/>" data-distNm="<c:out value='${list.DIST_NM}'/>" data-registerseq="<c:out value='${list.REGISTER_SEQ  }'/>" data-registerNm="<c:out value='${list.REGISTER_NM  }'/>"></td>
-										<td style="text-align: left;padding-left: 10px;"><c:out value="${list.DIST_NM}"/></td>
-										<td><c:out value="${list.CYCLE_TERM  }"/></td>
-										<td><c:out value="${list.REGISTER_CNT }"/></td>
-										<td><c:out value="${list.EXPECT_MNTRNG }"/></td>
+										<td class="invisible"><input type="checkbox" class="index" value="${list.DIST_SEQ  }" data-distNm="${list.DIST_NM}" data-registerseq="${list.REGISTER_SEQ  }" data-registerNm="${list.REGISTER_NM  }"></td>
+										<td style="text-align: left;padding-left: 10px;">${list.DIST_NM}</td>
+										<td>${list.CYCLE_TERM  }</td>
+										<td>${list.REGISTER_CNT }</td>
+										<td>${list.EXPECT_MNTRNG }</td>
 									</tr>
 								</c:forEach>
 							</tbody>
@@ -467,10 +467,10 @@ $(function(){
 								</c:if>
 								<c:forEach var="list" items="${rslist2 }" varStatus="idx">
 									<tr>
-										<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.DIST_SEQ  }'/>" data-distNm="<c:out value='${list.DIST_NM}'/>" data-registerseq="<c:out value='${list.REGISTER_SEQ  }'/>" data-registerNm="<c:out value='${list.REGISTER_NM  }'/>"></td>
-										<td style="text-align: left;padding-left: 10px;"><c:out value="${list.DIST_NM}"/></td>
-										<td><c:out value="${list.REGISTER_NM  }"/></td>
-										<td><c:out value="${list.EXPECT_MNTRNG }"/></td>
+										<td class="invisible"><input type="checkbox" class="index" value="${list.DIST_SEQ  }" data-distNm="${list.DIST_NM}" data-registerseq="${list.REGISTER_SEQ  }" data-registerNm="${list.REGISTER_NM  }"></td>
+										<td style="text-align: left;padding-left: 10px;">${list.DIST_NM}</td>
+										<td>${list.REGISTER_NM  }</td>
+										<td>${list.EXPECT_MNTRNG }</td>
 									</tr>
 								</c:forEach>
 							</tbody>

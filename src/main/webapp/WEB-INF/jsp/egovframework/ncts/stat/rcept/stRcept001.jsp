@@ -10,11 +10,11 @@ $(function(){
 		}); */
 	
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }",
 			excel : "/ncts/stat/common/statExcelDownload.do",
 	}
 	
@@ -101,7 +101,7 @@ $(function(){
 								<select name="centerCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 									</c:forEach>
 								</select> <i></i>
 							</li>
@@ -118,9 +118,9 @@ $(function(){
 						<li class="w90">
 							<select id="sGubun" name="sGubun" class="form-control">
 								<option value="">선택</option>
-								<option value="01" <c:out value="${param.sGubun eq '01' ?'selected=selected':'' }"/>>연도별</option>
-								<option value="02" <c:out value="${param.sGubun eq '02' ?'selected=selected':'' }"/>>월별</option>
-								<option value="03" <c:out value="${param.sGubun eq '03' ?'selected=selected':'' }"/>>일별</option>
+								<option value="01" ${param.sGubun eq '01' ?'selected="selected"':'' }>연도별</option>
+								<option value="02" ${param.sGubun eq '02' ?'selected="selected"':'' }>월별</option>
+								<option value="03" ${param.sGubun eq '03' ?'selected="selected"':'' }>일별</option>
 							</select> <i></i>
 						</li>
 						<div class="selectYear" style="display:none">
@@ -128,7 +128,7 @@ $(function(){
 	                            <select id="sYear" name="sYear" class="form-control">
 	                                <option value="">연도선택</option>
 	                                <c:forEach var="year" items="${cal.year }">
-										<option value="<c:out value='${year }'/>" <c:out value="${param.sYear eq year?'selected=selected':'' }"/> ><c:out value="${year }"/></option>
+										<option value="${year }" ${param.sYear eq year?'selected="selected"':'' } >${year }</option>
 									</c:forEach>
 	                            </select> <i></i>
 	                        </li>
@@ -138,7 +138,7 @@ $(function(){
 								<select id="sMonth" name="sMonth" class="form-control">
 									<option value="">선택</option>
 									<c:forEach var="month" items="${cal.month }">
-										<option value="<c:out value='${month }'/>" $<c:out value="${param.sMonth eq month?'selected=selected':'' }"/> ><c:out value="${month }"/>월</option>
+										<option value="${month }" ${param.sMonth eq month?'selected="selected"':'' } >${month }월</option>
 									</c:forEach>
 								</select> <i></i>
 	                        </li>
@@ -146,7 +146,7 @@ $(function(){
                         <div class="selectDate" style="display:none">
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate01" value="<c:out value='${param.sDate01 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate01" value="${param.sDate01 }"/>
 	                            </label>
 	                        </li>
 	                        <li class="ml5 mr5 mt7">
@@ -154,7 +154,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${param.sDate02 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate02" value="${param.sDate02 }"/>
 	                            </label>
 	                        </li>
 	                    </div>
@@ -257,39 +257,39 @@ $(function(){
 								<tr>
 									<td>
 										<c:choose>
-											<c:when test="${param.sGubun eq '01'}"><c:out value="${param.sYear}"/>년</c:when>
-											<c:when test="${param.sGubun eq '02'}"><c:out value="${param.sYear}"/>년 <c:out value="${param.sMonth}"/>월</c:when>
-											<c:when test="${param.sGubun eq '03'}"><c:out value="${param.sDate01}"/> ~ <c:out value="${param.sDate02}"/></c:when>
+											<c:when test="${param.sGubun eq '01'}">${param.sYear}년</c:when>
+											<c:when test="${param.sGubun eq '02'}">${param.sYear}년 ${param.sMonth}월</c:when>
+											<c:when test="${param.sGubun eq '03'}">${param.sDate01} ~ ${param.sDate02}</c:when>
 											<c:otherwise>-</c:otherwise>
 										</c:choose>
 									</td>
-									<td><c:out value="${list.REAL_REGISTER_CNT }"/></td>
-									<td><c:out value="${list.ALL_TRGTER_GENDER }"/></td>
-									<td><c:out value="${list.TRGTER_GENDER_01  }"/></td>
-									<td><c:out value="${list.TRGTER_GENDER_02  }"/></td>
-									<td><c:out value="${list.ALL_REAL_AGE      }"/></td>
-									<td><c:out value="${list.REAL_AGE_01       }"/></td>
-									<td><c:out value="${list.REAL_AGE_02       }"/></td>
-									<td><c:out value="${list.REAL_AGE_03       }"/></td>
-									<td><c:out value="${list.REAL_AGE_04       }"/></td>
-									<td><c:out value="${list.REAL_AGE_05       }"/></td>
-									<td><c:out value="${list.REAL_AGE_06       }"/></td>
-									<td><c:out value="${list.REAL_AGE_07       }"/></td>
-									<td><c:out value="${list.ALL_INFO_PATH     }"/></td>
-									<td><c:out value="${list.INFO_PATH_01      }"/></td>
-									<td><c:out value="${list.INFO_PATH_02      }"/></td>
-									<td><c:out value="${list.INFO_PATH_03      }"/></td>
-									<td><c:out value="${list.INFO_PATH_04      }"/></td>
-									<td><c:out value="${list.INFO_PATH_05      }"/></td>
-									<td><c:out value="${list.INFO_PATH_06      }"/></td>
-									<td><c:out value="${list.INFO_PATH_07      }"/></td>
-									<td><c:out value="${list.INFO_PATH_08      }"/></td>
-									<td><c:out value="${list.INFO_PATH_09      }"/></td>
-									<td><c:out value="${list.ALL_CNSLT_HIST    }"/></td>
-									<td><c:out value="${list.CNSLT_HIST_01     }"/></td>
-									<td><c:out value="${list.CNSLT_HIST_02     }"/></td>
-									<td><c:out value="${list.CNSLT_HIST_03     }"/></td>
-									<td><c:out value="${list.CNSLT_HIST_04     }"/></td>
+									<td>${list.REAL_REGISTER_CNT      }</td>
+									<td>${list.ALL_TRGTER_GENDER      }</td>
+									<td>${list.TRGTER_GENDER_01      }</td>
+									<td>${list.TRGTER_GENDER_02      }</td>
+									<td>${list.ALL_REAL_AGE      }</td>
+									<td>${list.REAL_AGE_01      }</td>
+									<td>${list.REAL_AGE_02      }</td>
+									<td>${list.REAL_AGE_03      }</td>
+									<td>${list.REAL_AGE_04      }</td>
+									<td>${list.REAL_AGE_05      }</td>
+									<td>${list.REAL_AGE_06      }</td>
+									<td>${list.REAL_AGE_07      }</td>
+									<td>${list.ALL_INFO_PATH      }</td>
+									<td>${list.INFO_PATH_01      }</td>
+									<td>${list.INFO_PATH_02      }</td>
+									<td>${list.INFO_PATH_03      }</td>
+									<td>${list.INFO_PATH_04      }</td>
+									<td>${list.INFO_PATH_05      }</td>
+									<td>${list.INFO_PATH_06      }</td>
+									<td>${list.INFO_PATH_07      }</td>
+									<td>${list.INFO_PATH_08      }</td>
+									<td>${list.INFO_PATH_09      }</td>
+									<td>${list.ALL_CNSLT_HIST      }</td>
+									<td>${list.CNSLT_HIST_01      }</td>
+									<td>${list.CNSLT_HIST_02      }</td>
+									<td>${list.CNSLT_HIST_03      }</td>
+									<td>${list.CNSLT_HIST_04      }</td>
 								</tr>
 							</c:forEach>
 						</tbody>
@@ -359,33 +359,33 @@ $(function(){
 								<tr>
 									<td>
 										<c:choose>
-											<c:when test="${param.sGubun eq '01'}"><c:out value="${param.sYear}"/>년</c:when>
-											<c:when test="${param.sGubun eq '02'}"><c:out value="${param.sYear}"/>년 <c:out value="${param.sMonth}"/>월</c:when>
-											<c:when test="${param.sGubun eq '03'}"><c:out value="${param.sDate01}"/> ~ <c:out value="${param.sDate02}"/></c:when>
+											<c:when test="${param.sGubun eq '01'}">${param.sYear}년</c:when>
+											<c:when test="${param.sGubun eq '02'}">${param.sYear}년 ${param.sMonth}월</c:when>
+											<c:when test="${param.sGubun eq '03'}">${param.sDate01} ~ ${param.sDate02}</c:when>
 											<c:otherwise>-</c:otherwise>
 										</c:choose>
 									</td>
-									<td><c:out value="${list.ALL_CNSLT_TYPE  }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_01   }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_02   }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_03   }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_04   }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_07   }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_05   }"/></td>
-									<td><c:out value="${list.CNSLT_TYPE_06   }"/></td>
-									<td><c:out value="${list.ALL_CNSLT_KIND  }"/></td>
-									<td><c:out value="${list.CNSLT_KIND_01   }"/></td>
-									<td><c:out value="${list.CNSLT_KIND_03   }"/></td>
-									<td><c:out value="${list.CNSLT_KIND_04   }"/></td>
-									<td><c:out value="${list.CNSLT_KIND_05   }"/></td>
-									<td><c:out value="${list.CNSLT_KIND_06   }"/></td>
-									<td><c:out value="${list.CNSLT_KIND_07   }"/></td>
-									<td><c:out value="${list.ALL_TRMA_TYPE   }"/></td>
-									<td><c:out value="${list.TRMA_TYPE_01    }"/></td>
-									<td><c:out value="${list.TRMA_TYPE_02    }"/></td>
-									<td><c:out value="${list.TRMA_TYPE_03    }"/></td>
-									<td><c:out value="${list.TRMA_TYPE_04    }"/></td>
-									<td><c:out value="${list.TRMA_TYPE_05    }"/></td>
+									<td>${list.ALL_CNSLT_TYPE      }</td>
+									<td>${list.CNSLT_TYPE_01       }</td>
+									<td>${list.CNSLT_TYPE_02       }</td>
+									<td>${list.CNSLT_TYPE_03       }</td>
+									<td>${list.CNSLT_TYPE_04       }</td>
+									<td>${list.CNSLT_TYPE_07       }</td>
+									<td>${list.CNSLT_TYPE_05       }</td>
+									<td>${list.CNSLT_TYPE_06       }</td>
+									<td>${list.ALL_CNSLT_KIND      }</td>
+									<td>${list.CNSLT_KIND_01       }</td>
+									<td>${list.CNSLT_KIND_03       }</td>
+									<td>${list.CNSLT_KIND_04       }</td>
+									<td>${list.CNSLT_KIND_05       }</td>
+									<td>${list.CNSLT_KIND_06       }</td>
+									<td>${list.CNSLT_KIND_07       }</td>
+									<td>${list.ALL_TRMA_TYPE       }</td>
+									<td>${list.TRMA_TYPE_01 }</td>
+									<td>${list.TRMA_TYPE_02 }</td>
+									<td>${list.TRMA_TYPE_03 }</td>
+									<td>${list.TRMA_TYPE_04 }</td>
+									<td>${list.TRMA_TYPE_05 }</td>
 								</tr>
 							</c:forEach>
 						</tbody>
@@ -440,26 +440,26 @@ $(function(){
 								<tr>
 									<td>
 										<c:choose>
-											<c:when test="${param.sGubun eq '01'}"><c:out value="${param.sYear}"/>년</c:when>
-											<c:when test="${param.sGubun eq '02'}"><c:out value="${param.sYear}"/>년 <c:out value="${param.sMonth}"/>월</c:when>
-											<c:when test="${param.sGubun eq '03'}"><c:out value="${param.sDate01}"/> ~ <c:out value="${param.sDate02}"/></c:when>
+											<c:when test="${param.sGubun eq '01'}">${param.sYear}년</c:when>
+											<c:when test="${param.sGubun eq '02'}">${param.sYear}년 ${param.sMonth}월</c:when>
+											<c:when test="${param.sGubun eq '03'}">${param.sDate01} ~ ${param.sDate02}</c:when>
 											<c:otherwise>-</c:otherwise>
 										</c:choose>
 									</td>
-									<td><c:out value="${list.ALL_EXPER_TYPE      }"/></td>
-									<td><c:out value="${list.EXPER_TYPE_01       }"/></td>
-									<td><c:out value="${list.EXPER_TYPE_02       }"/></td>
-									<td><c:out value="${list.EXPER_TYPE_02_1     }"/></td>
-									<td><c:out value="${list.EXPER_TYPE_03       }"/></td>
-									<td><c:out value="${list.EXPER_TYPE_04       }"/></td>
-									<td><c:out value="${list.EXPER_TYPE_05       }"/></td>
-									<td><c:out value="${list.ALL_CNSLT_RESULT    }"/></td>
-									<td><c:out value="${list.CNSLT_RESULT_01     }"/></td>
-									<td><c:out value="${list.CNSLT_RESULT_02     }"/></td>
-									<td><c:out value="${list.CNSLT_RESULT_03     }"/></td>
-									<td><c:out value="${list.CNSLT_RESULT_06     }"/></td>
-									<td><c:out value="${list.CNSLT_RESULT_07     }"/></td>
-									<td><c:out value="${list.CNSLT_RESULT_08     }"/></td>
+									<td>${list.ALL_EXPER_TYPE      }</td>
+									<td>${list.EXPER_TYPE_01       }</td>
+									<td>${list.EXPER_TYPE_02       }</td>
+									<td>${list.EXPER_TYPE_02_1       }</td>
+									<td>${list.EXPER_TYPE_03       }</td>
+									<td>${list.EXPER_TYPE_04       }</td>
+									<td>${list.EXPER_TYPE_05       }</td>
+									<td>${list.ALL_CNSLT_RESULT      }</td>
+									<td>${list.CNSLT_RESULT_01       }</td>
+									<td>${list.CNSLT_RESULT_02       }</td>
+									<td>${list.CNSLT_RESULT_03       }</td>
+									<td>${list.CNSLT_RESULT_06       }</td>
+									<td>${list.CNSLT_RESULT_07       }</td>
+									<td>${list.CNSLT_RESULT_08       }</td>
 								</tr>
 							</c:forEach>
 						</tbody>

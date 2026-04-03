@@ -5,7 +5,7 @@ $(function(){
 	var excelPg = 0;
 	var baseInfo = {
 			nowDate : new Date(),
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
 			pop01: "/ncts/distrauma/dist/common/distListPopup02.do",
 			excel : "/ncts/distrauma/stat/std/stStdDistrauma08Download.do"
 	}
@@ -178,7 +178,7 @@ $(function(){
 				<input type="hidden" name="excelFileNm">
 				<input type="hidden" name="excelPageNm">
 				<input type="hidden" name="registerSeq">
-				<input type="hidden" name="distSeq" id="distSeq" value="<c:out value='${param.searchCondition1}'/>">
+				<input type="hidden" name="distSeq" id="distSeq" value="${param.searchCondition1}">
 				<input type="hidden" name="sGubun1" id="sGubun1">
 				<!-- 추가 -->
 				<input type="hidden" name="distGubun" id="distGubun" value="STANDARD">				
@@ -188,8 +188,8 @@ $(function(){
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
-							<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
+							<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -200,19 +200,19 @@ $(function(){
 						    <label class="label">상담자</label>
 						</li>
 						<li class="w100">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${param.searchKeyword2}'/>"  class="form-control">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${param.searchKeyword2}"  class="form-control">
 						</li>
 						<li class="smart-form">
 						    <label class="label">경험자</label>
 						</li>
 						<li class="w100">
-							<input type="text" id="searchKeyword3" name="searchKeyword3" value="<c:out value='${param.searchKeyword3}'/>"  class="form-control">
+							<input type="text" id="searchKeyword3" name="searchKeyword3" value="${param.searchKeyword3}"  class="form-control">
 						</li>
 						<li class="smart-form">
 						    <label class="label">전화번호</label>
 						</li>
 						<li class="w100">
-							<input type="text" id="searchKeyword4" name="searchKeyword4" value="<c:out value='${param.searchKeyword4}'/>"  class="form-control">
+							<input type="text" id="searchKeyword4" name="searchKeyword4" value="${param.searchKeyword4}"  class="form-control">
 						</li>
 						<li class="ml5 smart-form">
 						    <label class="label">구분</label>
@@ -220,19 +220,19 @@ $(function(){
 						<li class="w130">
 							<select id="sGubun" name="sGubun" class="form-control">
 								<option value="">선택</option>
-								<option value="01" <c:out value="${param.sGubun eq '01' ?'selected=selected':'' }"/>>행위시간 기준</option>
-								<option value="02" <c:out value="${param.sGubun eq '02' ?'selected=selected':'' }"/>>최초저장 기준</option>
+								<option value="01" ${param.sGubun eq '01' ?'selected="selected"':'' }>행위시간 기준</option>
+								<option value="02" ${param.sGubun eq '02' ?'selected="selected"':'' }>최초저장 기준</option>
 							</select> <i></i>
 						</li>
 						<div class="selectDate">
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal" name="sDate01" value="<c:out value='${param.sDate01 }'/>">
+	                                <input type="text" class="date inputcal"name="sDate01" value="${param.sDate01 }"/>
 	                            </label>
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sHour01" value="<c:out value='${param.sHour01 }'/>" class="onlyNum hh" maxlength="2"/>
+	                                <input type="text" name="sHour01" value="${param.sHour01 }" class="onlyNum hh" maxlength="2"/>
 	                            </label>
 							</li>
 							<li class="ml5 mt7">
@@ -240,7 +240,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sMin01" value="<c:out value='${param.sMin01 }'/>" class="onlyNum mm" maxlength="2"/>
+	                                <input type="text" name="sMin01" value="${param.sMin01 }" class="onlyNum mm" maxlength="2"/>
 	                            </label>
 							</li>
 	                        <li class="ml5 mr5 mt7">
@@ -248,12 +248,12 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${param.sDate02 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate02" value="${param.sDate02 }"/>
 	                            </label>
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sHour02" value="<c:out value='${param.sHour02 }'/>" class="onlyNum hh" maxlength="2"/>
+	                                <input type="text" name="sHour02" value="${param.sHour02 }" class="onlyNum hh" maxlength="2"/>
 	                            </label>
 							</li>
 							<li class="ml5 mt7">
@@ -261,7 +261,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form ml5">
 							    <label class="input w50">
-	                                <input type="text" name="sMin02" value="<c:out value='${param.sMin02 }'/>" class="onlyNum mm" maxlength="2"/>
+	                                <input type="text" name="sMin02" value="${param.sMin02 }" class="onlyNum mm" maxlength="2"/>
 	                            </label>
 							</li>
                         </div>
@@ -326,16 +326,16 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${stat01 }" varStatus="idx">
 								<tr class="dbEvt">
-									<td><c:out value="${list.FRST_REGIST_PNTTM }"/></td>
-									<td><c:out value="${list.CSTI_DE }"/></td>
-									<td><c:out value="${list.COUNSLT_TYPE }"/></td>
-									<td><c:out value="${list.FRST_USER_NM }"/></td>
-									<td><c:out value="${list.REQEST_COURS }"/></td>
-									<td><c:out value="${list.REGISTER_NM }"/></td>
-									<td><c:out value="${list.REGISTER_HP1 }"/></td>
-									<td><c:out value="${list.REGISTER_BIRTHDAY }"/></td>
-									<td><c:out value="${list.REGISTER_GENDER }"/></td>
-									<td><c:out value="${list.RESIDENCE }"/></td>
+									<td>${list.FRST_REGIST_PNTTM }</td>
+									<td>${list.CSTI_DE }</td>
+									<td>${list.COUNSLT_TYPE }</td>
+									<td>${list.FRST_USER_NM }</td>
+									<td>${list.REQEST_COURS }</td>
+									<td>${list.REGISTER_NM }</td>
+									<td>${list.REGISTER_HP1 }</td>
+									<td>${list.REGISTER_BIRTHDAY }</td>
+									<td>${list.REGISTER_GENDER }</td>
+									<td>${list.RESIDENCE }</td>
 								</tr>
 								</c:forEach>
 						</tbody>

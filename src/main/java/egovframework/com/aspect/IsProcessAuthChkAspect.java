@@ -139,43 +139,6 @@ public class IsProcessAuthChkAspect implements InitializingBean {
 			logService.insertSystemLogs(logParam);
 		}
 		
-		if(ProcType.UPDATE.equals(type)){
-			
-			logParam = new HashMap<>();
-			logParam.put("UDPUSER_ID", userId);
-			
-			if(req.getRequestURI().indexOf("/ncts/cmm/sys/auth/authStaffMappingProcess.do") > -1 ) {
-				
-				logParam.put("NEW_STAT", req.getParameter("groupId"));
-				String[] userIds = req.getParameterValues("tUserId");
-				String[] centerCds = req.getParameterValues("centerCd");
-				String[] authGroupIds = req.getParameterValues("authGroupId");
-
-			    if (userIds != null) {
-			        for (int i = 0; i < userIds.length; i++) {
-			            logParam.put("LOG_TYPE", "1");
-			            logParam.put("USER_ID", userIds[i]);
-			            logParam.put("CENTER_CD", centerCds[i]);
-			            logParam.put("CUR_STAT", authGroupIds[i]);
-//			            System.out.println("✅ userId: " + userIds[i]
-//			                    + ", centerCd: " + centerCds[i]
-//			                    + ", authGroupId: " + authGroupIds[i]);
-
-			            logService.insertSysAuthlog(logParam);
-			        }
-			    }
-			}else if(req.getRequestURI().indexOf("/ncts/cmm/sys/center/manageProcess.do") > -1 || req.getRequestURI().indexOf("/ncts/cmm/sys/user/userProcess.do") > -1) {
-				logParam.put("USER_ID", req.getParameter("tUserId"));
-				logParam.put("CENTER_CD", req.getParameter("centerCd"));
-				logParam.put("CUR_STAT", req.getParameter("curStat"));
-				logParam.put("NEW_STAT", req.getParameter("roleId"));
-				logParam.put("LOG_TYPE", req.getParameter("logType"));
-				logService.insertSysAuthlog(logParam);
-			}
-			
-		}
-		
-		
 		return returnValue;
 	}
 	

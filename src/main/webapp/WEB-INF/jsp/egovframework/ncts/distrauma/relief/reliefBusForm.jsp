@@ -8,11 +8,11 @@
 $(function(){
 	
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }",
 			pop01: "/ncts/distrauma/dist/common/distListPopup01.do",
 	}
 	
@@ -102,7 +102,7 @@ $(function(){
 			url				: "/ncts/distrauma/relief/reliefSelMinorClassCode.do",
 			data			: {
 								majorClassCd : $(obj).find("option:selected").val(),
-								"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
+								"${_csrf.parameterName}" : "${_csrf.token}"
 			},
 			dataType		: 'json',
 			success			: function(data) {
@@ -215,7 +215,7 @@ $(function(){
 		<div class="content">
 			<!-- row 메뉴조회 시작 -->
 			<form name="iForm" id="iForm" method="post" class="smart-form" enctype="multipart/form-data">
-			<input type="hidden" id="reliefSeq" name="reliefSeq" value="<c:out value='${result.RELIEF_SEQ}'/>">
+			<input type="hidden" id="reliefSeq" name="reliefSeq" value="${result.RELIEF_SEQ}">
 			<div class="row">
 				<article class="col-md-12 col-lg-12">
 					<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
@@ -236,7 +236,7 @@ $(function(){
 										<select id="majorClassCd" name="majorClassCd" class="firstGubun essntl" data-title="대분류">
 											<option value="">선택</option>
 											<c:forEach var="list" items="${codeMap.NCTS133 }" varStatus="idx">
-												<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq result.MAJOR_CLASS_CD ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
+												<option value="${list.CODE}" ${list.CODE eq result.MAJOR_CLASS_CD ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
 											</c:forEach>
 										</select> <i></i>
 									</label>
@@ -244,9 +244,9 @@ $(function(){
 								<th>재난명</th>
 								<td>
 									<label class="input w150 col">
-										<input type="text" id="distNm" name="distNm" value="<c:out value='${result.DIST_NM }'/>" data-title="재난명" <c:out value="${'01' eq result.MAJOR_CLASS_CD ? '' : 'disabled'}"/> >
+										<input type="text" id="distNm" name="distNm" value="${result.DIST_NM }" data-title="재난명" ${'01' eq result.MAJOR_CLASS_CD ? '' : 'disabled'}>
 									</label>
-									<button class="btn btn-default" type="button" id="distSearchBtn" <c:out value="${'01' eq result.MAJOR_CLASS_CD ? '' : 'disabled'}"/>>
+									<button class="btn btn-default" type="button" id="distSearchBtn" ${'01' eq result.MAJOR_CLASS_CD ? '' : 'disabled'}>
 										<i class="fa fa-search" title="조회"></i>
 									</button>
 								</td>
@@ -256,7 +256,7 @@ $(function(){
 										<select id="minorClassCd" name="minorClassCd" class="firstGubun essntl" data-title="소분류">
 											<option value="">선택</option>
 											<c:forEach var="list" items="${codeMap.NCTS134 }" varStatus="idx">
-												<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq result.MINOR_CLASS_CD ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
+												<option value="${list.CODE}" ${list.CODE eq result.MINOR_CLASS_CD ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
 											</c:forEach>
 										</select> <i></i>
 									</label>
@@ -267,12 +267,12 @@ $(function(){
 								<td>
 									<span class="smart-form dInblock">
 			                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-			                                <input type="text" class="date inputcal essntl" name="reliefStartDe" value="<c:out value='${result.RELIEF_START_DE }'/>" data-title="시작일시(일)"/>
+			                                <input type="text" class="date inputcal essntl" name="reliefStartDe" value="${result.RELIEF_START_DE }" data-title="시작일시(일)"/>
 			                            </label>
 			                        </span>
 			                        <span class="smart-form dInblock">
 									    <label class="input w50">
-			                                <input type="text" name="reliefStartHh" value="<c:out value='${result.RELIEF_START_HH }'/>" class="onlyNum hh essntl" maxlength="2"  data-title="시작일시(시)"/>
+			                                <input type="text" name="reliefStartHh" value="${result.RELIEF_START_HH }" class="onlyNum hh essntl" maxlength="2"  data-title="시작일시(시)"/>
 			                            </label>
 									</span>
 									<span class="dInblock mt7">
@@ -280,7 +280,7 @@ $(function(){
 			                        </span>
 			                        <span class="smart-form dInblock">
 									    <label class="input w50">
-			                                <input type="text" name="reliefStartMm" value="<c:out value='${result.RELIEF_START_MM }'/>" class="onlyNum mm essntl" maxlength="2"  data-title="시작일시(분)"/>
+			                                <input type="text" name="reliefStartMm" value="${result.RELIEF_START_MM }" class="onlyNum mm essntl" maxlength="2"  data-title="시작일시(분)"/>
 			                            </label>
 									</span>
 			                        <span class="mt7">
@@ -288,12 +288,12 @@ $(function(){
 			                        </span>
 			                        <span class="smart-form dInblock">
 			                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-			                                <input type="text" class="date inputcal essntl" name="reliefEndDe" value="<c:out value='${result.RELIEF_END_DE }'/>" data-title="종료일시(일)"/>
+			                                <input type="text" class="date inputcal essntl" name="reliefEndDe" value="${result.RELIEF_END_DE }" data-title="종료일시(일)"/>
 			                            </label>
 			                        </span>
 			                        <span class="smart-form dInblock">
 									    <label class="input w50">
-			                                <input type="text" name="reliefEndHh" value="<c:out value='${result.RELIEF_END_HH }'/>" class="onlyNum hh essntl" maxlength="2" data-title="종료일시(시)"/>
+			                                <input type="text" name="reliefEndHh" value="${result.RELIEF_END_HH }" class="onlyNum hh essntl" maxlength="2" data-title="종료일시(시)"/>
 			                            </label>
 									</span>
 									<span class="dInblock mt7">
@@ -301,7 +301,7 @@ $(function(){
 			                        </span>
 			                        <span class="smart-form dInblock">
 									    <label class="input w50">
-			                                <input type="text" name="reliefEndMm" value="<c:out value='${result.RELIEF_END_MM }'/>" class="onlyNum mm essntl" maxlength="2" data-title="종료일시(분)"/>
+			                                <input type="text" name="reliefEndMm" value="${result.RELIEF_END_MM }" class="onlyNum mm essntl" maxlength="2" data-title="종료일시(분)"/>
 			                            </label>
 									</span>
 								</td>
@@ -311,34 +311,34 @@ $(function(){
 										<select id="servicePlaceCd" name="servicePlaceCd" class="firstGubun essntl" data-title="운행지역">
 											<option value="">선택</option>
 											<c:forEach var="list" items="${codeMap.DMH25 }" varStatus="idx">
-												<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq result.SERVICE_PLACE_CD ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
+												<option value="${list.CODE}" ${list.CODE eq result.SERVICE_PLACE_CD ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
 											</c:forEach>
 										</select> <i></i>
 									</label>
 								</td>
 								<th>센터명</th>
 								<td>
-									<c:out value="${paginationInfo.centerNm }"/>
+									${paginationInfo.centerNm }
 								</td>
 							</tr>
 							<tr>
 								<th>지원요청기관</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="requestOrgNm" name="requestOrgNm" class="essntl" value="<c:out value='${result.REQUEST_ORG_NM }'/>" data-title="지원요청기관">
+										<input type="text" id="requestOrgNm" name="requestOrgNm" class="essntl" value="${result.REQUEST_ORG_NM }" data-title="지원요청기관">
 									</label>
 								</td>
 								<th>장소</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="reliefPlace" name="reliefPlace" value="<c:out value='${result.RELIEF_PLACE }'/>" data-title="장소">
+										<input type="text" id="reliefPlace" name="reliefPlace" value="${result.RELIEF_PLACE }" data-title="장소">
 									</label>
 								</td>
 								<th>작성자</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="realFrstUserNm" name="realFrstUserNm" class="essntl" readonly="readonly" value="<c:out value='${paginationInfo.userNm }'/>" data-title="작성자">
-										<input type="hidden" id="frstRegisterId" name="frstRegisterId" value="<c:out value='${paginationInfo.userId }'/>" />
+										<input type="text" id="realFrstUserNm" name="realFrstUserNm" class="essntl" readonly="readonly" value="${paginationInfo.userNm }" data-title="작성자">
+										<input type="hidden" id="frstRegisterId" name="frstRegisterId" value="${paginationInfo.userId }" />
 									</label>
 								</td>
 							</tr>
@@ -346,7 +346,7 @@ $(function(){
 								<th>실인원</th>
 								<td colspan="5">
 									<label class="input w200">
-										<input type="text" id="realPrtcpnt" name="realPrtcpnt" class="onlyNum10 essntl" value="<c:out value='${result.REAL_PRTCPNT }'/>" maxlength="10" data-title="실인원">
+										<input type="text" id="realPrtcpnt" name="realPrtcpnt" class="onlyNum10 essntl" value="${result.REAL_PRTCPNT }" maxlength="10" data-title="실인원">
 									</label>
 								</td>
 							</tr>
@@ -373,7 +373,7 @@ $(function(){
 								<th>총계(A+a)</th>
 								<td colspan="5">
 									<label class="input w200">
-										<input type="text" id="total" name="total" readonly="readonly" class="onlyNum10 essntl" value="<c:out value='${result.TOTAL }'/>" maxlength="10" data-title="총계(A+a)">
+										<input type="text" id="total" name="total" readonly="readonly" class="onlyNum10 essntl" value="${result.TOTAL }" maxlength="10" data-title="총계(A+a)">
 									</label>
 								</td>
 							</tr>
@@ -400,7 +400,7 @@ $(function(){
 								<th>연인원(A=B+C+D)</th>
 								<td colspan="5">
 									<label class="input w200">
-										<input type="text" id="servTotalPrtcpnt" name="servTotalPrtcpnt" class="onlyNum10 essntl" readonly="readonly" maxlength="10" value="<c:out value='${result.SERV_TOTAL_PRTCPNT }'/>" data-title="연인원(A=B+C+D)">
+										<input type="text" id="servTotalPrtcpnt" name="servTotalPrtcpnt" class="onlyNum10 essntl" readonly="readonly" maxlength="10" value="${result.SERV_TOTAL_PRTCPNT }" data-title="연인원(A=B+C+D)">
 									</label>
 								</td>
 							</tr>
@@ -408,19 +408,19 @@ $(function(){
 								<th>상담(B)</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="servCoun" name="servCoun" class="onlyNum10 essntl" value="<c:out value='${result.SERV_COUN }'/>" maxlength="10" data-title="상담(B)">
+										<input type="text" id="servCoun" name="servCoun" class="onlyNum10 essntl" value="${result.SERV_COUN }" maxlength="10" data-title="상담(B)">
 									</label>
 								</td>
 								<th>스트레스(C)</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="servStress" name="servStress" class="onlyNum10 essntl" value="<c:out value='${result.SERV_STRESS }'/>" maxlength="10" data-title="스트레스(C)">
+										<input type="text" id="servStress" name="servStress" class="onlyNum10 essntl" value="${result.SERV_STRESS }" maxlength="10" data-title="스트레스(C)">
 									</label>
 								</td>
 								<th>기타(D)</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="servEtc" name="servEtc" class="onlyNum10 essntl" value="<c:out value='${result.SERV_ETC }'/>" maxlength="10" data-title="기타(D)">
+										<input type="text" id="servEtc" name="servEtc" class="onlyNum10 essntl" value="${result.SERV_ETC }" maxlength="10" data-title="기타(D)">
 									</label>
 								</td>
 							</tr>
@@ -447,7 +447,7 @@ $(function(){
 								<th>소계(a=b+c)</th>
 								<td colspan="5">
 									<label class="input w200">
-										<input type="text" id="infoSubtotal" name="infoSubtotal" class="onlyNum10 essntl" readonly="readonly" value="<c:out value='${result.INFO_SUBTOTAL }'/>" maxlength="10" data-title="소계(a=b+c)">
+										<input type="text" id="infoSubtotal" name="infoSubtotal" class="onlyNum10 essntl" readonly="readonly" value="${result.INFO_SUBTOTAL }" maxlength="10" data-title="소계(a=b+c)">
 									</label>
 								</td>
 							</tr>
@@ -455,13 +455,13 @@ $(function(){
 								<th>인쇄물(b)</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="infoPrint" name="infoPrint" class="onlyNum10 essntl" value="<c:out value='${result.INFO_PRINT }'/>" maxlength="10" data-title="인쇄물(b)">
+										<input type="text" id="infoPrint" name="infoPrint" class="onlyNum10 essntl" value="${result.INFO_PRINT }" maxlength="10" data-title="인쇄물(b)">
 									</label>
 								</td>
 								<th>홍보물품(c)</th>
 								<td colspan="3">
 									<label class="input w200">
-										<input type="text" id="infoPromotion" name="infoPromotion" class="onlyNum10 essntl" value="<c:out value='${result.INFO_PROMOTION }'/>" maxlength="10" data-title="홍보물품(c)">
+										<input type="text" id="infoPromotion" name="infoPromotion" class="onlyNum10 essntl" value="${result.INFO_PROMOTION }" maxlength="10" data-title="홍보물품(c)">
 									</label>
 								</td>
 							</tr>
@@ -488,13 +488,13 @@ $(function(){
 								<th>의사</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="nmprDoctor" name="nmprDoctor" class="onlyNum10 essntl" value="<c:out value='${result.NMPR_DOCTOR }'/>" maxlength="10" data-title="의사">
+										<input type="text" id="nmprDoctor" name="nmprDoctor" class="onlyNum10 essntl" value="${result.NMPR_DOCTOR }" maxlength="10" data-title="의사">
 									</label>
 								</td>
 								<th>정신건강전문요원</th>
 								<td colspan="3">
 									<label class="input w200">
-										<input type="text" id="nmprMentalPrfsnl" name="nmprMentalPrfsnl" class="onlyNum10 essntl" value="<c:out value='${result.NMPR_MENTAL_PRFSNL }'/>" maxlength="10" data-title="정신건강전문요원">
+										<input type="text" id="nmprMentalPrfsnl" name="nmprMentalPrfsnl" class="onlyNum10 essntl" value="${result.NMPR_MENTAL_PRFSNL }" maxlength="10" data-title="정신건강전문요원">
 									</label>
 								</td>
 							</tr>
@@ -502,26 +502,26 @@ $(function(){
 								<th>운전원</th>
 								<td>
 									<label class="input w200">
-										<input type="text" id="nmprDriver" name="nmprDriver" class="onlyNum10 essntl" value="<c:out value='${result.NMPR_DRIVER }'/>" maxlength="10" data-title="운전원">
+										<input type="text" id="nmprDriver" name="nmprDriver" class="onlyNum10 essntl" value="${result.NMPR_DRIVER }" maxlength="10" data-title="운전원">
 									</label>
 								</td>
 								<th>그 외</th>
 								<td colspan="3">
 									<label class="input w200">
-										<input type="text" id="nmprOthers" name="nmprOthers" class="onlyNum10 essntl" value="<c:out value='${result.NMPR_OTHERS }'/>" maxlength="10" data-title="그 외">
+										<input type="text" id="nmprOthers" name="nmprOthers" class="onlyNum10 essntl" value="${result.NMPR_OTHERS }" maxlength="10" data-title="그 외">
 									</label>
 								</td>
 							</tr>
 							<tr>
 								<th>투입인력명단</th>
 								<td colspan="5">
-									<textarea cols="29" rows="5" id="nmprListCn" name="nmprListCn" class="part_long board_contents essntl" style="width: 100%; min-width: 100%; border:1px solid #BDBDBD;" data-title="투입인력명단"><c:out value="${result.NMPR_LIST_CN }"/></textarea>
+									<textarea cols="29" rows="5" id="nmprListCn" name="nmprListCn" class="part_long board_contents essntl" style="width: 100%; min-width: 100%; border:1px solid #BDBDBD;" data-title="투입인력명단">${result.NMPR_LIST_CN }</textarea>
 								</td>
 							</tr>
 							<tr>
 								<th>비고</th>
 								<td colspan="5">
-									<textarea cols="29" rows="5" id="nmprComment" name="nmprComment" class="part_long board_contents" style="width: 100%; min-width: 100%; border:1px solid #BDBDBD;" data-title="비고"><c:out value="${result.NMPR_COMMENT }"/></textarea>
+									<textarea cols="29" rows="5" id="nmprComment" name="nmprComment" class="part_long board_contents" style="width: 100%; min-width: 100%; border:1px solid #BDBDBD;" data-title="비고">${result.NMPR_COMMENT }</textarea>
 								</td>
 							</tr>
 						</tbody>

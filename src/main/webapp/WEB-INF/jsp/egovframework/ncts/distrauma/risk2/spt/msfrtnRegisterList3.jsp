@@ -6,11 +6,11 @@
 <script type="text/javascript">
 $(function(){
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }",
 			dUrl : "/ncts/distrauma/risk2/spt/deleteMsfrtnRegister.do",
 			pop01: "/ncts/distrauma/dist/common/distListPopup01.do",
 			pop02: "/ncts/distrauma/risk2/spt/dplctListPopup.do",
@@ -860,24 +860,24 @@ function jusoCallBack(addrInfo){
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
                 <input type="hidden" name="distType" value="B">
-				<input type="hidden" name="registerSeq" value="<c:out value='${param.registerSeq}'/>">
+				<input type="hidden" name="registerSeq" value="${param.registerSeq}">
 				<input type="hidden" name="singleFamily" value="">
-				<input type="hidden" id="distSeq" name="distSeq" value="<c:out value='${param.distSeq}'/>">
+				<input type="hidden" id="distSeq" name="distSeq" value="${param.distSeq}">
 				<%-- <input type="hidden" id="centerCd" name="centerCd" value="${param.centerCd}"> --%>
-				<input type="hidden" id="seSeq" name="seSeq" value="<c:out value='${param.seSeq}'/>">
-				<input type="hidden" id="infectious" name="infectious" value="<c:out value='${param.infectious}'/>">
+				<input type="hidden" id="seSeq" name="seSeq" value="${param.seSeq}">
+				<input type="hidden" id="infectious" name="infectious" value="${param.infectious}">
 				<input type="hidden" id="trSeq" name="trSeq">
 				<input type="hidden" id="cstiSeq" name="cstiSeq" value="">
-				<input type="hidden" id="searchCondition6" name="searchCondition6" value="<c:out value='${param.searchCondition6}'/>">
-				<input type="hidden" id="searchCondition7" name="searchCondition7" value="<c:out value='${param.searchCondition7}'/>">
+				<input type="hidden" id="searchCondition6" name="searchCondition6" value="${param.searchCondition6}">
+				<input type="hidden" id="searchCondition7" name="searchCondition7" value="${param.searchCondition7}">
 				<div class="fL wp70">
 					<ul class="searchAreaBox">
 						<li class="smart-form">
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
-							<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
+							<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -888,19 +888,19 @@ function jusoCallBack(addrInfo){
 						    <label class="label">경험자</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${not empty param.registerSeq ?param.searchKeyword2:param.registerSeq}'/>" class="form-control">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${not empty param.registerSeq ?param.searchKeyword2:param.registerSeq}" class="form-control">
 						</li>
 						<li class="smart-form ml5">
 						    <label class="label">연락처</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword3" name="searchKeyword3" value="<c:out value='${not empty param.registerSeq ?param.searchKeyword3:""}'/>" class="form-control onlyNum">
+							<input type="text" id="searchKeyword3" name="searchKeyword3" value="${not empty param.registerSeq ?param.searchKeyword3:''}" class="form-control onlyNum">
 						</li>
 						<li class="smart-form ml5">
 						    <label class="label">상담자</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword4" name="searchKeyword4" value="<c:out value='${not empty param.registerSeq ?param.searchKeyword4:""}'/>" class="form-control">
+							<input type="text" id="searchKeyword4" name="searchKeyword4" value="${not empty param.registerSeq ?param.searchKeyword4:''}" class="form-control">
 						</li>
 						<li class="ml10">
 							<button class="btn btn-primary searchReset" id="searchBtn" type="button"><i class="fa fa-search"></i> 검색</button>
@@ -928,7 +928,7 @@ function jusoCallBack(addrInfo){
 				<article class="col-md-12 col-lg-12">
 					<form name="iForm" id="iForm" method="post" class="smart-form" enctype="multipart/form-data">
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
-						<input type="hidden" name="distSeq" value="<c:out value='${param.searchCondition1}'/>">
+						<input type="hidden" name="distSeq" value="${param.searchCondition1}">
 						<%-- <input type="hidden" name="centerCd" value="${param.centerCd}"> --%>
 						<input type="hidden" id="registerSeq" name="registerSeq">
 						<input type="hidden" id="searchKeyword4" name="searchKeyword4" value="">
@@ -965,7 +965,7 @@ function jusoCallBack(addrInfo){
 										<label class="select col w150 mr5">
 											<select name="registerList.registerGender">
 												<c:forEach var="cd" items="${codeMap.SYS02 }">
-													<option value="<c:out value='${cd.CODE}'/>"><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE}">${cd.CODE_NM }</option>
 												</c:forEach>
 											</select> <i></i>
 										</label>
@@ -997,7 +997,7 @@ function jusoCallBack(addrInfo){
 											<select name="registerList.seSeq" class="firstGubun">
 												<option value="">선택</option>
 												<c:forEach var="list" items="${selist }">
-													<option value="<c:out value='${list.SE_SEQ}'/>"><c:out value="${list.SE }"/></option>
+													<option value="${list.SE_SEQ}">${list.SE }</option>
 												</c:forEach>
 											</select> <i></i>
 										</label>
@@ -1226,7 +1226,7 @@ function jusoCallBack(addrInfo){
 						        	</th>
 									<td colspan="8">
 										<label class="input col" style="width: calc(100% - 100px);float: left;">
-											<input type="text" class="addrTxt resetAddr" id="residence1" name="registerList.residence1" value="<c:out value='${result.RESIDENCE1}'/>"  readonly>
+											<input type="text" class="addrTxt resetAddr" id="residence1" name="registerList.residence1" value="${result.RESIDENCE1}"  readonly>
 										</label>
 									</td>
 								</tr>
@@ -1236,7 +1236,7 @@ function jusoCallBack(addrInfo){
 									</th>
 										<td colspan="8">
 											<label class="input col" style="width: calc(100% - 100px);float: left;">
-												<input type="text" class="addrTxt resetAddr" id="residence2" name="registerList.residence2" value="<c:out value='${result.RESIDENCE2}'/>" readonly >
+												<input type="text" class="addrTxt resetAddr" id="residence2" name="registerList.residence2" value="${result.RESIDENCE2}" readonly >
 											</label>
 										</td>
 								</tr>
@@ -1319,16 +1319,16 @@ function jusoCallBack(addrInfo){
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
 									<td class="invisible">
-										<input type="checkbox" class="index" value="<c:out value='${list.REGISTER_SEQ }'/>">
-										<input type="hidden" name="registerStateCd" value="<c:out value='${list.REGISTER_STATE_CD }'/>">
+										<input type="checkbox" class="index" value="${list.REGISTER_SEQ }">
+										<input type="hidden" name="registerStateCd" value="${list.REGISTER_STATE_CD }">
 									</td>
 									<td><fmt:formatNumber value="${list.ROWNUM}" pattern="0"/></td>
-									<td><c:out value="${list.REGISTER_DE}"/></td>
-									<td><c:out value="${list.SE_NM}"/></td>
-									<td><c:out value="${list.REGISTER_NM}"/></td>
-									<td><c:out value="${list.REGISTER_GENDER_TXT}"/></td>
-									<td><c:out value="${list.REGISTER_BIRTHDAY}"/></td>
-									<td><c:out value="${list.REGISTER_HP1}"/></td>
+									<td>${list.REGISTER_DE}</td>
+									<td>${list.SE_NM}</td>
+									<td>${list.REGISTER_NM}</td>
+									<td>${list.REGISTER_GENDER_TXT}</td>
+									<td>${list.REGISTER_BIRTHDAY}</td>
+									<td>${list.REGISTER_HP1}</td>
 									<td>
 										<c:choose>
 											<c:when test="${list.REGISTER_REL1 eq '1'}">1차경험자</c:when>
@@ -1347,7 +1347,7 @@ function jusoCallBack(addrInfo){
 											<c:when test="${list.REGISTER_REL13 eq '7'}">사망자</c:when>
 										</c:choose>
 									</td>
-									<td><c:out value="${list.LAST_UPDUSR_NM }"/></td>
+									<td>${list.LAST_UPDUSR_NM }</td>
 								</tr>
 							</c:forEach>
 						</tbody>
@@ -1393,7 +1393,7 @@ function jusoCallBack(addrInfo){
 				<label class="select col w150 mr5">
 					<select name="registerList.registerGender">
 						<c:forEach var="cd" items="${codeMap.SYS02 }">
-							<option value="<c:out value='${cd.CODE}'/>"><c:out value="${cd.CODE_NM }"/></option>
+							<option value="${cd.CODE}">${cd.CODE_NM }</option>
 						</c:forEach>
 					</select> <i></i>
 				</label>
@@ -1425,7 +1425,7 @@ function jusoCallBack(addrInfo){
 					<select name="registerList.seSeq" class="gubun">
 						<option value="00">선택</option>
 						<c:forEach var="list" items="${selist }">
-							<option value="<c:out value='${list.SE_SEQ}'/>"><c:out value="${list.SE }"/></option>
+							<option value="${list.SE_SEQ}">${list.SE }</option>
 						</c:forEach>
 					</select> <i></i>
 				</label>
@@ -1649,7 +1649,7 @@ function jusoCallBack(addrInfo){
 						        	</th>
 									<td colspan="8">
 										<label class="input col" style="width: calc(100% - 100px);float: left;">
-											<input type="text" class="addrTxt resetAddr" id="residence1" name="registerList.residence1" value="<c:out value='${result.RESIDENCE1}'/>" readonly>
+											<input type="text" class="addrTxt resetAddr" id="residence1" name="registerList.residence1" value="${result.RESIDENCE1}" readonly>
 										</label>
 									</td>
 								</tr>
@@ -1659,7 +1659,7 @@ function jusoCallBack(addrInfo){
 						        	</th>
 										<td colspan="8">
 											<label class="input col" style="width: calc(100% - 100px);float: left;">
-												<input type="text" class="addrTxt resetAddr" id="residence2" name="registerList.residence2" value="<c:out value='${result.RESIDENCE2}'/>" readonly>
+												<input type="text" class="addrTxt resetAddr" id="residence2" name="registerList.residence2" value="${result.RESIDENCE2}" readonly>
 											</label>
 										</td>
 								</tr>
@@ -1722,7 +1722,7 @@ function jusoCallBack(addrInfo){
 		<label class="select col w150 mr5">
 			<select name="registerList.registerGender">
 				<c:forEach var="cd" items="${codeMap.SYS02 }">
-					<option value="<c:out value='${cd.CODE}'/>" {{#ifeq REGISTER_GENDER '<c:out value="${cd.CODE}"/>'}}selected{{/ifeq}}><c:out value="${cd.CODE_NM }"/></option>
+					<option value="${cd.CODE}" {{#ifeq REGISTER_GENDER '${cd.CODE}'}}selected{{/ifeq}}>${cd.CODE_NM }</option>
 				</c:forEach>
 			</select> <i></i>
 		</label>
@@ -1754,7 +1754,7 @@ function jusoCallBack(addrInfo){
 			<select name="registerList.seSeq">
 				<option value="00">선택</option>
 				<c:forEach var="list" items="${selist }">
-					<option value="<c:out value='${list.SE_SEQ}'/>" {{#ifeq SE_SEQ '<c:out value="${list.SE_SEQ}"/>'}}selected{{/ifeq}}><c:out value="${list.SE }"/></option>
+					<option value="${list.SE_SEQ}" {{#ifeq SE_SEQ '${list.SE_SEQ}'}}selected{{/ifeq}}>${list.SE }</option>
 				</c:forEach>
 			</select> <i></i>
 		</label>

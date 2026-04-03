@@ -4,9 +4,9 @@
 $(function(){
 	var excelPg = 0;
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
 			lUrl : "/ncts/cmm/sys/codingbook/risk2CodingbookList.do",
 	}
 	
@@ -49,7 +49,7 @@ $(function(){
 		$(".excelDown").on("click", function(e){
 			excelPg = 1;
 			with(document.sForm){
-				currentPageNo.value = "<c:out value='${paginationInfo.currentPageNo}'/>";
+				currentPageNo.value = "${paginationInfo.currentPageNo}";
 				logSeq.value = $(this).closest("tr").find(".index").val();
 				target = "";
 				action = '/ncts/cmm/sys/codingbook/codingbookExcelDownload.do';
@@ -91,7 +91,7 @@ $(function(){
 							<select id="searchCondition1" name="searchCondition1" class="form-control">
 								<option value="" >선택</option>
 								<c:forEach var="year" items="${cal.year }">
-									<option value="<c:out value='${year }'/>" <c:out value="${param.searchCondition1 eq year?'selected=selected':'' }"/> ><c:out value="${year }"/></option>
+									<option value="${year }" ${param.searchCondition1 eq year?'selected="selected"':'' } >${year }</option>
 								</c:forEach>
 							</select> <i></i>
 						</li>
@@ -102,7 +102,7 @@ $(function(){
 							<select id="searchCondition2" name="searchCondition2" class="form-control">
 								<option value="">선택</option>
 								<c:forEach var="month" items="${cal.month }">
-									<option value="<c:out value='${month }'/>" <c:out value="${param.searchCondition2 eq month?'selected=selected':'' }"/> ><c:out value="${month }"/>월</option>
+									<option value="${month }" ${param.searchCondition2 eq month?'selected="selected"':'' } >${month }월</option>
 								</c:forEach>
 							</select> <i></i>
 						</li>
@@ -145,10 +145,10 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
-									<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.LOG_SEQ }'/>"></td>
-									<td><c:out value="${list.LOG_DATE_YM_FORMAT }"/></td>
-									<td><c:out value="${list.BATCH_START_TIME }"/></td>
-									<td><c:out value="${list.BATCH_END_TIME }"/></td>
+									<td class="invisible"><input type="checkbox" class="index" value="${list.LOG_SEQ }"></td>
+									<td>${list.LOG_DATE_YM_FORMAT }</td>
+									<td>${list.BATCH_START_TIME }</td>
+									<td>${list.BATCH_END_TIME }</td>
 									<td><button class="btn btn-default ml2 excelDown" type="button" ><i class="fa fa-print" title="엑셀다운로드"></i> 엑셀다운로드</button></td>
 								</tr>
 							</c:forEach>

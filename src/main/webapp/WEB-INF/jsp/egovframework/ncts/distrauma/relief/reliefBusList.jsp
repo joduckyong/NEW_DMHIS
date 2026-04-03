@@ -6,9 +6,9 @@
 <script type="text/javascript">
 $(function(){
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
 			lUrl : "/ncts/distrauma/relief/reliefBusList.do",
 			fUrl : "/ncts/distrauma/relief/reliefBusForm.do",
 			dUrl : "/ncts/distrauma/relief/deleteReliefBus.do",
@@ -125,7 +125,7 @@ $(function(){
 			url				: "/ncts/distrauma/relief/reliefSelMinorClassCode.do",
 			data			: {
 								majorClassCd : $(obj).find("option:selected").val(),
-								"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
+								"${_csrf.parameterName}" : "${_csrf.token}"
 			},
 			dataType		: 'json',
 			success			: function(data) {
@@ -203,7 +203,7 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" id="reliefSeq" name="reliefSeq" value="<c:out value='${param.reliefSeq}'/>">
+          		<input type="hidden" id="reliefSeq" name="reliefSeq" value="${param.reliefSeq}">
 				<input type="hidden" id="excelFileNm" name="excelFileNm">
 				<input type="hidden" id="excelPageNm" name="excelPageNm">
 				<input type="hidden" id="searchGubun" name="searchGubun">
@@ -218,7 +218,7 @@ $(function(){
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
 										<c:if test="${center.DEPT_CD ne '20000000' and center.DEPT_CD ne '40000000' }">
-											<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+											<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 										</c:if>
 									</c:forEach>
 								</select> <i></i>
@@ -237,7 +237,7 @@ $(function(){
 							<select id="searchCondition1" name="searchCondition1" class="form-control">
 								<option value="">선택</option>
 								<c:forEach var="list" items="${codeMap.NCTS133 }" varStatus="idx">
-									<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq param.searchCondition1 ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
+									<option value="${list.CODE}" ${list.CODE eq param.searchCondition1 ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
 								</c:forEach>
 							</select>
 						</li>
@@ -245,10 +245,10 @@ $(function(){
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" class="form-control" <c:out value="${'01' eq param.searchCondition1 ? '' : 'disabled'}"/>>
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" class="form-control" ${'01' eq param.searchCondition1 ? '' : 'disabled'}>
 						</li>
 						<li class="ml-1">
-							<button class="btn btn-default" type="button" id="distSearchBtn" <c:out value="${'01' eq param.searchCondition1 ? '' : 'disabled'}"/>>
+							<button class="btn btn-default" type="button" id="distSearchBtn" ${'01' eq param.searchCondition1 ? '' : 'disabled'}>
 						        <i class="fa fa-search" title="조회"></i>
 						    </button>
 						</li>
@@ -259,7 +259,7 @@ $(function(){
 							<select id="searchCondition2" name="searchCondition2" class="form-control">
 								<option value="">전체</option>
 								<c:forEach var="list" items="${codeMap.NCTS134 }" varStatus="idx">
-									<option value="<c:out value='${list.CODE}'/>" <c:out value="${list.CODE eq param.searchCondition2 ? 'selected=selected' : ''}"/>><c:out value="${list.CODE_NM }"/></option>
+									<option value="${list.CODE}" ${list.CODE eq param.searchCondition2 ? 'selected="selected"' : ''}>${list.CODE_NM }</option>
 								</c:forEach>
 							</select>
 						</li>
@@ -268,7 +268,7 @@ $(function(){
 						</li>
                         <li class="smart-form ml5">
                             <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-                                <input type="text" class="date inputcal"name="sDate01" value="<c:out value='${paginationInfo.sDate01 }'/>"/>
+                                <input type="text" class="date inputcal"name="sDate01" value="${paginationInfo.sDate01 }"/>
                             </label>
                         </li>
                         <li class="ml5 mr5 mt7">
@@ -276,7 +276,7 @@ $(function(){
                         </li>
                         <li class="smart-form">
                             <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${paginationInfo.sDate02 }'/>"/>
+                                <input type="text" class="date inputcal"name="sDate02" value="${paginationInfo.sDate02 }"/>
                             </label>
                         </li>
 						<li class="ml10">
@@ -370,34 +370,34 @@ $(function(){
 							<c:forEach var="list" items="${rslist }" varStatus="status">
 								<tr>
 									<td class="invisible">
-										<input type="checkbox" class="index" value="<c:out value='${list.RELIEF_SEQ }'/>">
+										<input type="checkbox" class="index" value="${list.RELIEF_SEQ }">
 									</td>
-									<td><c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}"/></td>
-									<td><c:out value="${list.CENTER_NM }"/></td>
-									<td><c:out value="${list.MAJOR_CLASS_NM }"/></td>
-									<td><c:out value="${list.DIST_NM }"/></td>
-									<td><c:out value="${list.MINOR_CLASS_NM }"/></td>
-									<td><c:out value="${list.SERVICE_PLACE_NM }"/></td>
-									<td><c:out value="${list.REQUEST_ORG_NM }"/></td>
-									<td><c:out value="${list.START_DE }"/> ~ <c:out value="${list.END_DE }"/></td>
-									<td><c:out value="${list.RELIEF_PLACE }"/></td>
-									<td><c:out value="${list.TOTAL }"/></td>
-									<td><c:out value="${list.REAL_PRTCPNT }"/></td>
-									<td><c:out value="${list.SERV_TOTAL_PRTCPNT }"/></td>
-									<td><c:out value="${list.SERV_COUN }"/></td>
-									<td><c:out value="${list.SERV_STRESS }"/></td>
-									<td><c:out value="${list.SERV_ETC }"/></td>
-									<td><c:out value="${list.INFO_SUBTOTAL }"/></td>
-									<td><c:out value="${list.INFO_PRINT }"/></td>
-									<td><c:out value="${list.INFO_PROMOTION }"/></td>
-									<td><c:out value="${list.NMPR_TOTAL }"/></td>
-									<td><c:out value="${list.NMPR_DOCTOR }"/></td>
-									<td><c:out value="${list.NMPR_MENTAL_PRFSNL }"/></td>
-									<td><c:out value="${list.NMPR_DRIVER }"/></td>
-									<td><c:out value="${list.NMPR_OTHERS }"/></td>
-									<td><c:out value="${list.NMPR_LIST_CN }"/></td>
-									<td><c:out value="${list.NMPR_COMMENT }"/></td>
-									<td><c:out value="${list.LAST_UPDUSR_NM }"/></td>
+									<td>${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}</td>
+									<td>${list.CENTER_NM }</td>
+									<td>${list.MAJOR_CLASS_NM }</td>
+									<td>${list.DIST_NM }</td>
+									<td>${list.MINOR_CLASS_NM }</td>
+									<td>${list.SERVICE_PLACE_NM }</td>
+									<td>${list.REQUEST_ORG_NM }</td>
+									<td>${list.START_DE } ~ ${list.END_DE }</td>
+									<td>${list.RELIEF_PLACE }</td>
+									<td>${list.TOTAL }</td>
+									<td>${list.REAL_PRTCPNT }</td>
+									<td>${list.SERV_TOTAL_PRTCPNT }</td>
+									<td>${list.SERV_COUN }</td>
+									<td>${list.SERV_STRESS }</td>
+									<td>${list.SERV_ETC }</td>
+									<td>${list.INFO_SUBTOTAL }</td>
+									<td>${list.INFO_PRINT }</td>
+									<td>${list.INFO_PROMOTION }</td>
+									<td>${list.NMPR_TOTAL }</td>
+									<td>${list.NMPR_DOCTOR }</td>
+									<td>${list.NMPR_MENTAL_PRFSNL }</td>
+									<td>${list.NMPR_DRIVER }</td>
+									<td>${list.NMPR_OTHERS }</td>
+									<td>${list.NMPR_LIST_CN }</td>
+									<td>${list.NMPR_COMMENT }</td>
+									<td>${list.LAST_UPDUSR_NM }</td>
 								</tr>
 							</c:forEach>
 						</tbody>

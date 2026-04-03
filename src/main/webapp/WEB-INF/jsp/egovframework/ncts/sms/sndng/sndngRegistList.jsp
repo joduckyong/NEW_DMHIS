@@ -4,9 +4,9 @@
 $(function(){
 	var excelPg = 0;
 	var baseInfo = {
-		insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-		updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-		deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+		insertKey : "${common.baseType[0].key() }",
+		updateKey : "${common.baseType[1].key() }",
+		deleteKey : "${common.baseType[2].key() }",
 		lUrl : "/ncts/sms/sndng/sndngRegistList.do",
 		fUrl : "/ncts/sms/sndng/sndngRegistForm.do",
 		dUrl : "/ncts/sms/sndng/deleteSndngRegist.do",
@@ -42,7 +42,7 @@ $(function(){
 			data: {
 				"registSeq" : $("#registSeq").val(),
 				"currentPageNo" : pageNo,
-				"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
+				"${_csrf.parameterName}" : "${_csrf.token}"
 			},
 			dataType : "html",
 			contentType: "text/html;charset=UTF-8",
@@ -77,7 +77,7 @@ $(function(){
 				}
 			}else{
 				if(baseInfo.updateKey == key) {
-					var userId = "<c:out value='${paginationInfo.userId}'/>";
+					var userId = "${paginationInfo.userId}";
 					if(userId == "master") {
 						$.procAction(url, key);	
 					} else {
@@ -496,9 +496,9 @@ $(function(){
 				<input type="hidden" name="excelPageNm" id="excelPageNm" value="">
 				<input type="hidden" name="distSeq" id="distSeq" value="">
 				<input type="hidden" name="type" id="type" value="nctsresearch">
-				<input type="hidden" name="distType" id="distType" value="<c:out value='${param.distType }'/>">
-				<input type="hidden" name="distTypeFrm" id="distTypeFrm" value="<c:out value='${param.distTypeFrm }'/>">
-				<input type="hidden" name="distTypeSeq" id="distTypeSeq" value="<c:out value='${param.distTypeSeq }'/>">
+				<input type="hidden" name="distType" id="distType" value="${param.distType }">
+				<input type="hidden" name="distTypeFrm" id="distTypeFrm" value="${param.distTypeFrm }">
+				<input type="hidden" name="distTypeSeq" id="distTypeSeq" value="${param.distTypeSeq }">
 				<div class="fL wp75">
 					<ul class="searchAreaBox">
 						<li class="smart-form">
@@ -509,7 +509,7 @@ $(function(){
 								<select id="centerCd" name="centerCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 									</c:forEach>
 								</select><i></i>
 							</li>
@@ -543,10 +543,10 @@ $(function(){
 							    <label class="label">등록자</label>
 							</li>
 							<li class="w80">
-								<input type="text" id="searchKeyword1" name="searchKeyword1" class="form-control" value='<c:out value="${param.searchKeyword1}"/>' <c:out value="${param.searchCondition1 eq 'Y' ? 'readonly':'' }"/>>
+								<input type="text" id="searchKeyword1" name="searchKeyword1" class="form-control" value='<c:out value="${param.searchKeyword1}"/>' ${param.searchCondition1 eq 'Y' ? 'readonly':'' }>
 							</li>
 	                        <li class="smart-form ml5">
-								<label class="checkbox checkboxCenter col"><input type="checkbox" id="searchCondition1" name="searchCondition1" value="Y" <c:out value="${param.searchCondition1 eq 'Y' ? 'checked':'' }"/>><i></i></label>
+								<label class="checkbox checkboxCenter col"><input type="checkbox" id="searchCondition1" name="searchCondition1" value="Y" ${param.searchCondition1 eq 'Y' ? 'checked':'' }><i></i></label>
 								<span class="col mt5" style="padding-left:0px;">전체</span>
 							</li>
 						</c:if>
@@ -554,8 +554,8 @@ $(function(){
 						    <label class="label">재난명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${param.searchKeyword2 }'/>" readonly="" class="form-control w150 fL">
-							<input type="hidden" id="searchCondition2" name="searchCondition2" value="<c:out value='${param.searchCondition2 }'/>" class="form-control">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${param.searchKeyword2 }" readonly="" class="form-control w150 fL">
+							<input type="hidden" id="searchCondition2" name="searchCondition2" value="${param.searchCondition2 }" class="form-control">
 						</li>
 						<li class="m1-1">
 							<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -569,17 +569,17 @@ $(function(){
 						<li class="w100 mr5 searchCondition3">
 							<select id="searchCondition3" name="searchCondition3" class="form-control">
 								<option value="">전체</option>
-								<option value="05" data-seq="0" <c:out value="${param.searchCondition3 eq '05' and param.distTypeSeq eq '0' ? 'selected':''}"/>>확진자</option>
-								<option value="06" data-seq="0" <c:out value="${param.searchCondition3 eq '06' and param.distTypeSeq eq '0' ? 'selected':''}"/>>확진자 가족</option>
-								<option value="02" data-seq="0" <c:out value="${param.searchCondition3 eq '02' and param.distTypeSeq eq '0' ? 'selected':''}"/>>유가족</option>
-								<option value="07" data-seq="0" <c:out value="${param.searchCondition3 eq '07' and param.distTypeSeq eq '0' ? 'selected':''}"/>>격리자</option>
-								<option value="08" data-seq="0" <c:out value="${param.searchCondition3 eq '08' and param.distTypeSeq eq '0' ? 'selected':''}"/>>재난대응인력</option>
-								<option value="09" data-seq="0" <c:out value="${param.searchCondition3 eq '09' and param.distTypeSeq eq '0' ? 'selected':''}"/>>일반인</option>
-								<option value="04" data-seq="0" <c:out value="${param.searchCondition3 eq '04' and param.distTypeSeq eq '0' ? 'selected':''}"/>>기타</option>
-								<option value="01" data-seq="1" <c:out value="${param.searchCondition3 eq '01' and param.distTypeSeq eq '1' ? 'selected':''}"/>>피해자</option>
-								<option value="02" data-seq="1" <c:out value="${param.searchCondition3 eq '02' and param.distTypeSeq eq '1' ? 'selected':''}"/>>유가족</option>
-								<option value="03" data-seq="1" <c:out value="${param.searchCondition3 eq '03' and param.distTypeSeq eq '1' ? 'selected':''}"/>>생존피해자 가족</option>
-								<option value="04" data-seq="1" <c:out value="${param.searchCondition3 eq '04' and param.distTypeSeq eq '1' ? 'selected':''}"/>>기타</option>
+								<option value="05" data-seq="0" ${param.searchCondition3 eq '05' and param.distTypeSeq eq '0' ? 'selected':''}>확진자</option>
+								<option value="06" data-seq="0" ${param.searchCondition3 eq '06' and param.distTypeSeq eq '0' ? 'selected':''}>확진자 가족</option>	
+								<option value="02" data-seq="0" ${param.searchCondition3 eq '02' and param.distTypeSeq eq '0' ? 'selected':''}>유가족</option>
+								<option value="07" data-seq="0" ${param.searchCondition3 eq '07' and param.distTypeSeq eq '0' ? 'selected':''}>격리자</option>
+								<option value="08" data-seq="0" ${param.searchCondition3 eq '08' and param.distTypeSeq eq '0' ? 'selected':''}>재난대응인력</option>
+								<option value="09" data-seq="0" ${param.searchCondition3 eq '09' and param.distTypeSeq eq '0' ? 'selected':''}>일반인</option>
+								<option value="04" data-seq="0" ${param.searchCondition3 eq '04' and param.distTypeSeq eq '0' ? 'selected':''}>기타</option>
+								<option value="01" data-seq="1" ${param.searchCondition3 eq '01' and param.distTypeSeq eq '1' ? 'selected':''}>피해자</option>
+								<option value="02" data-seq="1" ${param.searchCondition3 eq '02' and param.distTypeSeq eq '1' ? 'selected':''}>유가족</option>
+								<option value="03" data-seq="1" ${param.searchCondition3 eq '03' and param.distTypeSeq eq '1' ? 'selected':''}>생존피해자 가족</option>
+								<option value="04" data-seq="1" ${param.searchCondition3 eq '04' and param.distTypeSeq eq '1' ? 'selected':''}>기타</option>								
 							</select><i></i>
 						</li>
 						
@@ -637,13 +637,13 @@ $(function(){
 							</c:if>
 							<c:forEach var="list" items="${rslist }" varStatus="status">
 								<tr class="tr_clr_2">
-									<td class="invisible"><input type="checkbox" class="index" value="<c:out value='${list.REGIST_SEQ }'/>" data-update-yn="<c:out value='${list.UPDATE_TIME_YN }'/>" data-msg-type="<c:out value='${list.REGIST_MSG_TYPE }'/>"></td>
-									<td><c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}"/></td>
-									<td><c:out value="${list.REGIST_TITLE }"/></td>
-									<td><c:out value="${list.REGIST_REQ_DATE_YMD }"/></td>
-									<td><c:out value="${list.TARGET_CNT}"/></td>
-									<td><c:out value="${list.FRST_USER_NM }"/></td>
-									<td><c:out value="${list.REGIST_SEND_YN }"/></td>
+									<td class="invisible"><input type="checkbox" class="index" value="${list.REGIST_SEQ }" data-update-yn="${list.UPDATE_TIME_YN }" data-msg-type="${list.REGIST_MSG_TYPE }"></td>
+									<td>${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}</td>
+									<td>${list.REGIST_TITLE }</td>
+									<td>${list.REGIST_REQ_DATE_YMD }</td>
+									<td>${list.TARGET_CNT}</td>
+									<td>${list.FRST_USER_NM }</td>
+									<td>${list.REGIST_SEND_YN }</td>
 								</tr>
 							</c:forEach>
 						</tbody>

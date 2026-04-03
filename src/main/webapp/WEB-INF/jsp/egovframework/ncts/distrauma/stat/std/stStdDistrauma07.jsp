@@ -5,7 +5,7 @@ $(function(){
 	var excelPg = 0;
 	var baseInfo = {
 			nowDate : new Date(),
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
 			pop01: "/ncts/distrauma/dist/common/distListPopup02.do",
 			excel : "/ncts/distrauma/stat/std/stStdDistrauma07Download.do"
 	}
@@ -45,10 +45,6 @@ $(function(){
 			alert('통계구분을 선택해 주세요.');
 			return false;
 		}
-		if(!$('#sGubun').val()) {
-			alert('시점구분을 선택해 주세요.');
-			return false;
-		}		
 		if($("input[name=sDate01]").val() == ""){
 			alert("검색 시작일자를 선택해 주세요.")
 			return false;
@@ -170,10 +166,6 @@ $(function(){
 				alert('통계구분을 선택해 주세요.');
 				return false;
 			}
-			if(!$('#sGubun').val()) {
-				alert('시점구분을 선택해 주세요.');
-				return false;
-			}			
 			if($("input[name=sDate01]").val() == ""){
 				alert("검색 시작일자를 선택해 주세요.")
 				return false;
@@ -207,7 +199,7 @@ $(function(){
 				<input type="hidden" name="excelFileNm">
 				<input type="hidden" name="excelPageNm">
 				<input type="hidden" name="registerSeq">
-				<input type="hidden" name="distSeq" id="distSeq" value="<c:out value='${param.searchCondition1}'/>">
+				<input type="hidden" name="distSeq" id="distSeq" value="${param.searchCondition1}">
 
 				<div class="fL wp90">
 					<ul class="searchAreaBox">
@@ -219,7 +211,7 @@ $(function(){
 								<select name="centerCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 									</c:forEach>
 								</select> <i></i>
 							</li>
@@ -236,14 +228,14 @@ $(function(){
 						<li class="w100">
 							<select id="sGubun2" name="sGubun2" class="form-control">
 								<option value="">선택</option>
-								<option value="01" <c:out value="${param.sGubun2 eq '01' ?'selected=selected':'' }"/>>전체재난</option>
-								<option value="02" <c:out value="${param.sGubun2 eq '02' ?'selected=selected':'' }"/>>재난선택</option>
+								<option value="01" ${param.sGubun2 eq '01' ?'selected="selected"':'' }>전체재난</option>
+								<option value="02" ${param.sGubun2 eq '02' ?'selected="selected"':'' }>재난선택</option>
 							</select> <i></i>
 						</li>
 						<div class="distSearch1" style="display:none;">
 							<li class="w150">
-								<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1}'/>" readonly class="form-control">
-								<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>" class="form-control">
+								<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1}" readonly class="form-control">
+								<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}" class="form-control">
 							</li>
 							<li class="ml-1">
 								<button class="btn btn-default" type="button" id="distSearchBtn">
@@ -257,9 +249,9 @@ $(function(){
 						<li class="w100">
 							<select id="sGubun3" name="sGubun3" class="form-control">
 								<option value="">선택</option>
-								<option value="01" <c:out value="${param.sGubun3 eq '01' ?'selected=selected':'' }"/>>전체</option>
-								<option value="02" <c:out value="${param.sGubun3 eq '02' ?'selected=selected':'' }"/>>실적통계</option>
-								<option value="03" <c:out value="${param.sGubun3 eq '03' ?'selected=selected':'' }"/>>수기통계</option>
+								<option value="01" ${param.sGubun3 eq '01' ?'selected="selected"':'' }>전체</option>
+								<option value="02" ${param.sGubun3 eq '02' ?'selected="selected"':'' }>실적통계</option>
+								<option value="03" ${param.sGubun3 eq '03' ?'selected="selected"':'' }>수기통계</option>
 							</select> <i></i>
 						</li>
 						<li class="ml5 smart-form">
@@ -268,14 +260,14 @@ $(function(){
 						<li class="w130">
 							<select id="sGubun" name="sGubun" class="form-control">
 								<option value="">선택</option>
-								<option value="01" <c:out value="${param.sGubun eq '01' ?'selected=selected':'' }"/>>행위시간 기준</option>
-								<option value="02" <c:out value="${param.sGubun eq '02' ?'selected=selected':'' }"/>>최초저장 기준</option>
+								<option value="01" ${param.sGubun eq '01' ?'selected="selected"':'' }>행위시간 기준</option>
+								<option value="02" ${param.sGubun eq '02' ?'selected="selected"':'' }>최초저장 기준</option>
 							</select> <i></i>
 						</li>
 						<div class="selectDate">
 	                        <li class="smart-form ml5">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate01" value="<c:out value='${param.sDate01 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate01" value="${param.sDate01 }"/>
 	                            </label>
 	                        </li>
 	                        <li class="ml5 mr5 mt7">
@@ -283,7 +275,7 @@ $(function(){
 	                        </li>
 	                        <li class="smart-form">
 	                            <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-	                                <input type="text" class="date inputcal"name="sDate02" value="<c:out value='${param.sDate02 }'/>"/>
+	                                <input type="text" class="date inputcal"name="sDate02" value="${param.sDate02 }"/>
 	                            </label>
 	                        </li>
                         </div>
@@ -369,19 +361,19 @@ $(function(){
 						</c:if>
 							<c:forEach var="list" items="${stat01}" varStatus="idx">
 								<tr class="dbEvt">
-									<td><c:out value="${list.TEXT }"/></td>
-									<td><c:out value="${list.TOTAL_REGISTER_CNT}"/></td>
-									<td><c:out value="${list.TOTAL_PROGRM_TYPE}"/></td>
-									<td><c:out value="${list.PROGRM_SE}"/></td>
-									<td><c:out value="${list.PROGRM_SE3}"/></td>
-									<td><c:out value="${list.PROGRM_SE7}"/></td>
-									<td><c:out value="${list.PROGRM_SE10}"/></td>
-									<td><c:out value="${list.PROGRM_SE13}"/></td>
-									<td><c:out value="${list.MNTRNG_TYPE0}"/></td>
-									<td><c:out value="${list.TOTAL_MEDICAL_EQUIPMENT}"/></td>
-									<td><c:out value="${list.TOTAL_RESULT_CNT}"/></td>
-									<td><c:out value="${list.TOTAL_CLOSING_TYPE}"/></td>
-									<td><c:out value="${list.TOTAL_EMC_JOB}"/></td>
+									<td>${list.TEXT }</td>
+									<td>${list.TOTAL_REGISTER_CNT}</td>
+									<td>${list.TOTAL_PROGRM_TYPE}</td>
+									<td>${list.PROGRM_SE}</td>
+									<td>${list.PROGRM_SE3}</td>
+									<td>${list.PROGRM_SE7}</td>
+									<td>${list.PROGRM_SE10}</td>
+									<td>${list.PROGRM_SE13}</td>
+									<td>${list.MNTRNG_TYPE0}</td>
+									<td>${list.TOTAL_MEDICAL_EQUIPMENT}</td>
+									<td>${list.TOTAL_RESULT_CNT}</td>
+									<td>${list.TOTAL_CLOSING_TYPE}</td>
+									<td>${list.TOTAL_EMC_JOB}</td>
 								</tr>
 								</c:forEach>
 						</tbody>

@@ -6,9 +6,9 @@
 <script type="text/javascript">
 $(function(){
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
 			lUrl : "/ncts/recvry2/onlinesojin/recordList.do",
 			fUrl : "/ncts/recvry2/onlinesojin/recordForm.do",
 			dUrl : "/ncts/recvry2/onlinesojin/deleteRecord.do",
@@ -154,8 +154,8 @@ $(function(){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-          		<input type="hidden" id="recordSeq" name="recordSeq" value="<c:out value='${param.progrmSeq}'/>">
-				<input type="hidden" id="progrmSeq" name="progrmSeq" value="<c:out value='${param.progrmSeq}'/>">
+          		<input type="hidden" id="recordSeq" name="recordSeq" value="${param.progrmSeq}">
+				<input type="hidden" id="progrmSeq" name="progrmSeq" value="${param.progrmSeq}">
 				<input type="hidden" id="excelFileNm" name="excelFileNm">
 				<input type="hidden" id="excelPageNm" name="excelPageNm">
 			 	<div class="fL wp75">
@@ -170,7 +170,7 @@ $(function(){
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
 										<c:if test="${center.DEPT_CD ne '20000000' and center.DEPT_CD ne '40000000' }">
-											<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+											<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 										</c:if>
 									</c:forEach>
 								</select> <i></i>
@@ -189,8 +189,8 @@ $(function(){
 						<li class="w150 mr5">
 							<select name="searchCondition1" class="form-control">
 								<option value="">전체</option>
-								<option value="0" <c:out value="${'0' eq param.searchCondition1 ? 'selected=selected':''}"/>>개인</option>
-								<option value="1" <c:out value="${'1' eq param.searchCondition1 ? 'selected=selected':''}"/>>단체</option>
+								<option value="0" ${"0" eq param.searchCondition1 ? 'selected="selected"':''}>개인</option>
+								<option value="1" ${"1" eq param.searchCondition1 ? 'selected="selected"':''}>단체</option>
 							</select> <i></i>
 						</li>
 						
@@ -198,7 +198,7 @@ $(function(){
 						    <label class="label">PG명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${param.searchKeyword2}'/>" class="form-control">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${param.searchKeyword2}" class="form-control">
 						</li>
 						
 						<li class="smart-form ml5">
@@ -206,7 +206,7 @@ $(function(){
 						</li>
 						<li class="smart-form ml2">
                             <label class="input w120"> <i class="icon-append fa fa-calendar"></i>
-                                <input type="text" class="date inputcal"name="sDate" value="<c:out value='${param.sDate }'/>"/>
+                                <input type="text" class="date inputcal"name="sDate" value="${param.sDate }"/>
                             </label>
                         </li>
 						
@@ -214,7 +214,7 @@ $(function(){
 						    <label class="label">작성자</label>
 						</li>
                         <li class="ml5 w120">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1 }'/>" class="form-control">
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1 }" class="form-control">
 						</li>
 						
 						<li class="ml10">
@@ -258,12 +258,12 @@ $(function(){
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
 									<td class="invisible">
-										<input type="checkbox" class="index" value="<c:out value='${list.RECORD_SEQ }'/>">
+										<input type="checkbox" class="index" value="${list.RECORD_SEQ }">
 									</td>
-									<td><c:out value="${list.PROGRM_NM }"/></td>
-									<td><c:out value="${list.RECORD_PLACE }"/></td>
-									<td><c:out value="${list.RECORD_START_DE }"/></td>
-									<td><c:out value="${list.REAL_FRST_USER_NM }"/></td>
+									<td>${list.PROGRM_NM }</td>
+									<td>${list.RECORD_PLACE }</td>
+									<td>${list.RECORD_START_DE }</td>
+									<td>${list.REAL_FRST_USER_NM }</td>
 								</tr>
 							</c:forEach>
 						</tbody>

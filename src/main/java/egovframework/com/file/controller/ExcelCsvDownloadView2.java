@@ -4,10 +4,7 @@ import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.URLEncoder;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,64 +31,26 @@ public class ExcelCsvDownloadView2{
 		
 	private static Logger log = LoggerFactory.getLogger(ExcelDownloadView.class);
 	
-//	public void download(HttpServletRequest request, HttpServletResponse response, HashMap<String, Object> paramMap,String fileName, String templateFile) {
-//		String tempPath = request.getSession().getServletContext().getRealPath("/WEB-INF/report");
-//		
-//		if(fileName.indexOf("../") >= 0){
-//			fileName = fileName.replaceAll("../", "");
-//		}
-//		
-//		if(templateFile.indexOf("../") >= 0){
-//			templateFile = templateFile.replaceAll("../", "");
-//		}
-//		
-//		try {
-//			 InputStream is = new BufferedInputStream(new FileInputStream(tempPath + "/" + templateFile));
-//			 //OutputStream os = response.getOutputStream();
-//			 setDisposition(fileName,request,response, paramMap);
-//		} catch (IOException e) {
-//			if(log.isDebugEnabled()) log.debug(e.getMessage());
-//		} catch (Exception e) {
-//			if(log.isDebugEnabled()) log.debug(e.getMessage());
-//		}
-//	}
-
-	public void download(HttpServletRequest request, HttpServletResponse response,
-	        HashMap<String, Object> paramMap, String fileName, String templateFile) {
-
-	    // 1. 경로 조작 방어: Path.normalize()로 안전하게 처리
-	    String tempPath = request.getSession().getServletContext().getRealPath("/WEB-INF/report");
-	    
-	    Path basePath = Paths.get(tempPath).toAbsolutePath().normalize();
-	    Path resolvedTemplate = basePath.resolve(templateFile).normalize();
-	    Path resolvedFileName = basePath.resolve(fileName).normalize();
-
-	    // 2. basePath 탈출 여부 검증
-	    if (!resolvedTemplate.startsWith(basePath) || !resolvedFileName.startsWith(basePath)) {
-	        log.warn("경로 조작 시도 감지: fileName={}, templateFile={}", fileName, templateFile);
-	        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-	        return;
-	    }
-
-	    // 3. try-with-resources로 리소스 자동 해제 보장
-	    try (InputStream is = new BufferedInputStream(
-	                new FileInputStream(resolvedTemplate.toFile()));
-	         OutputStream os = response.getOutputStream()) {
-
-	        setDisposition(resolvedFileName.getFileName().toString(), request, response, paramMap);
-
-	        byte[] buffer = new byte[8192];
-	        int bytesRead;
-	        while ((bytesRead = is.read(buffer)) != -1) {
-	            os.write(buffer, 0, bytesRead);
-	        }
-	        os.flush();
-
-	    } catch (IOException e) {
-	        if (log.isDebugEnabled()) log.debug(e.getMessage());
-	    } catch (Exception e) {
-	        if (log.isDebugEnabled()) log.debug(e.getMessage());
-	    }
+	public void download(HttpServletRequest request, HttpServletResponse response, HashMap<String, Object> paramMap,String fileName, String templateFile) {
+		String tempPath = request.getSession().getServletContext().getRealPath("/WEB-INF/report");
+		
+		if(fileName.indexOf("../") >= 0){
+			fileName = fileName.replaceAll("../", "");
+		}
+		
+		if(templateFile.indexOf("../") >= 0){
+			templateFile = templateFile.replaceAll("../", "");
+		}
+		
+		try {
+			 InputStream is = new BufferedInputStream(new FileInputStream(tempPath + "/" + templateFile));
+			 //OutputStream os = response.getOutputStream();
+			 setDisposition(fileName,request,response, paramMap);
+		} catch (IOException e) {
+			if(log.isDebugEnabled()) log.debug(e.getMessage());
+		} catch (Exception e) {
+			if(log.isDebugEnabled()) log.debug(e.getMessage());
+		}
 	}
 	
 	private void setDisposition(String filename, HttpServletRequest request, HttpServletResponse response, HashMap<String, Object> paramMap) throws Exception {

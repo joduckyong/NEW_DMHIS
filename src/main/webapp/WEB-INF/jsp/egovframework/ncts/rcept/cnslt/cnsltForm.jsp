@@ -9,7 +9,7 @@ $(function(){
 	
 	var baseInfo = {
 			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }",
 	}	
 	
 	$.setValidation = function(){
@@ -232,7 +232,7 @@ $(function(){
 		
 		$(".telChk").telChk();
 		
-		var offerType = "<c:out value='${result.OFFER_TYPE}'/>";
+		var offerType = "${result.OFFER_TYPE}";
 		$(".offerTypeDetail01").hide();
 		$(".offerTypeDetail02").hide();
 		if(offerType=='02') $(".offerTypeDetail01").show();
@@ -273,8 +273,8 @@ function jusoCallBack(addrInfo){
 		<!-- Search 영역 시작 -->
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1 }'/>" >
-				<input type="hidden" id="searchCondition1" name="searchCondition1" value="<c:out value='${param.searchCondition1}'/>">
+				<input type="hidden" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1 }" >
+				<input type="hidden" id="searchCondition1" name="searchCondition1" value="${param.searchCondition1}">
 				<div class="fL wp50">
 					<ul class="searchAreaBox">
 					</ul>
@@ -298,10 +298,10 @@ function jusoCallBack(addrInfo){
 					<form name="iForm" id="iForm" method="post" class="smart-form" enctype="multipart/form-data">
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
 						<input type="hidden" id="cnsltCnSnapshot" name="cnsltCnSnapshot">
-						<input type="hidden" id="cnsltSeq" name="cnsltSeq" value="<c:out value='${result.CNSLT_SEQ }'/>">
-						<input type="hidden" id="registerNo" name="registerNo" value="<c:out value='${param.searchCondition1}'/>">
+						<input type="hidden" id="cnsltSeq" name="cnsltSeq" value="${result.CNSLT_SEQ }">
+						<input type="hidden" id="registerNo" name="registerNo" value="${param.searchCondition1}">
 						<input type="hidden" id="cnsltManager" name="cnsltManager" value="<sec:authentication property="principal.userNm"/>">
-						<input type="hidden" name="newGrre" id="newGrre"  value="<c:out value='${common2.newGrre }'/>">
+						<input type="hidden" name="newGrre" id="newGrre"  value="${common2.newGrre }">
 						
 						<table class="table table-bordered tb_type03"  style="margin-top: -16px;">
 							<colgroup>
@@ -352,7 +352,7 @@ function jusoCallBack(addrInfo){
 									<td colspan="18">
 										<c:choose>
 											<c:when test="${common.baseType[1].key() eq common.procType }">
-												<input type="hidden" id="centerCd" name="centerCd" value="<c:out value='${result.CENTER_CD }'/>" >
+												<input type="hidden" id="centerCd" name="centerCd" value="${result.CENTER_CD }" >
 												<c:out value="${result.CENTER_NM }" />
 											</c:when>
 											<c:otherwise>
@@ -361,7 +361,7 @@ function jusoCallBack(addrInfo){
 														<select id="centerCd" name="centerCd" tabindex="1">
 															<option value="">선택</option>
 															<c:forEach var="center" items="${centerList }" varStatus="idx">
-																<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq result.CENTER_CD ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+																<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq result.CENTER_CD ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 															</c:forEach>
 														</select> <i></i>
 													</label>
@@ -380,35 +380,35 @@ function jusoCallBack(addrInfo){
 									<th>접수번호</th>
 									<td colspan="3">
 										<label class="input w150 col">
-											<input type="text" value="<c:out value='${result.REGISTER_NO }'/>" readonly="">
+											<input type="text" value="${result.REGISTER_NO }" readonly="">
 										</label>
 									</td>
 									<th colspan="2">상담일시*</th>
 									<td colspan="10">
 										<label class="checkbox ml5 mr0">
-											<input type="checkbox" name="cnsltAbsence" value="Y" <c:out value="${result.CNSLT_ABSENCE eq 'Y' ? 'checked':''}"/>><i></i>대상자 부재
+											<input type="checkbox" name="cnsltAbsence" value="Y" ${result.CNSLT_ABSENCE eq 'Y' ? 'checked':''}><i></i>대상자 부재
 										</label>
 										<label class="input w120 col"><i class="icon-append fa fa-calendar"></i>
-											<input type="text" name="cnsltDe" value="<c:out value='${result.CNSLT_DE}'/>" class="date inputcal tt">
+											<input type="text" name="cnsltDe" value="${result.CNSLT_DE}" class="date inputcal tt">
 										</label>
 										<label class="input w40 col">
-											<input type="text" class="onlyNum hh"  class="part_time" maxlength="2" name="cnsltBeginTimeHour" value="<c:out value='${result.CNSLT_BEGIN_TIME_HOUR}'/>">
+											<input type="text" class="onlyNum hh"  class="part_time" maxlength="2" name="cnsltBeginTimeHour" value="${result.CNSLT_BEGIN_TIME_HOUR}">
 										</label>
 										<label class="col ml5 mr5 mt7">:</label>
 										<label class="input w40 col">
-											<input type="text" class="onlyNum mm"  class="part_time" maxlength="2" name="cnsltBeginTimeMin" value="<c:out value='${result.CNSLT_BEGIN_TIME_MIN}'/>">
+											<input type="text" class="onlyNum mm"  class="part_time" maxlength="2" name="cnsltBeginTimeMin" value="${result.CNSLT_BEGIN_TIME_MIN}">
 										</label>
 										<span class="col ml5 mr5 mt7">~</span>
 										
 										<label class="input w120 col"><i class="icon-append fa fa-calendar"></i>
-											<input type="text" name="cnsltEndDe" value="<c:out value='${result.CNSLT_END_DE}'/>" class="date inputcal tt">
+											<input type="text" name="cnsltEndDe" value="${result.CNSLT_END_DE}" class="date inputcal tt">
 										</label>
 										<label class="input w40 col">
-											<input type="text" class="onlyNum hh"  class="part_time" maxlength="2" name="cnsltEndTimeHour" value="<c:out value='${result.CNSLT_END_TIME_HOUR}'/>">
+											<input type="text" class="onlyNum hh"  class="part_time" maxlength="2" name="cnsltEndTimeHour" value="${result.CNSLT_END_TIME_HOUR}">
 										</label> 
 										<span class="col ml5 mr5 mt7">:</span>
 										<label class="input w40 col">
-											<input type="text" class="onlyNum mm"  class="part_time" maxlength="2" name="cnsltEndTimeMin" value="<c:out value='${result.CNSLT_END_TIME_MIN}'/>">
+											<input type="text" class="onlyNum mm"  class="part_time" maxlength="2" name="cnsltEndTimeMin" value="${result.CNSLT_END_TIME_MIN}">
 										</label>
 										<span class="col mt7 mr5 ml6">(<span id="gap">00</span>)분 소요</span>
 									</td>
@@ -587,7 +587,7 @@ function jusoCallBack(addrInfo){
 											<select id="offerType" name="offerType" class="ncts15" tabindex="2">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS15 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_TYPE eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.OFFER_TYPE eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -595,14 +595,14 @@ function jusoCallBack(addrInfo){
 											<select id="offerTypeDetail01" name="offerTypeDetail01" class="offerTypeDetail01" tabindex="2">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS16 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_TYPE_DETAIL_01 eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.OFFER_TYPE_DETAIL_01 eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i class="offerTypeDetail01"></i>
 											
 											<select id="offerTypeDetail02" name="offerTypeDetail02" class="offerTypeDetail02" tabindex="2">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS17 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_TYPE_DETAIL_02 eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.OFFER_TYPE_DETAIL_02 eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i class="offerTypeDetail02"></i>
 										</label>
@@ -613,7 +613,7 @@ function jusoCallBack(addrInfo){
 									<th>성명</th>
 									<td colspan="4">
 										<label class="input wp100 col">
-											<input type="text" name="offerNm" id="offerNm" value="<c:out value='${result.OFFER_NM}'/>" tabindex="3">
+											<input type="text" name="offerNm" id="offerNm" value="${result.OFFER_NM}" tabindex="3">
 										</label>
 									</td>
 									<th>성별*</th>
@@ -621,7 +621,7 @@ function jusoCallBack(addrInfo){
 										<label class="select w100 col">
 											<select id="offerGender" id="offerGender" name="offerGender" class="" tabindex="4">
 												<c:forEach var="cd" items="${codeMap.SYS02 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.OFFER_GENDER eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.OFFER_GENDER eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -632,7 +632,7 @@ function jusoCallBack(addrInfo){
 									<th>성명</th>
 									<td colspan="4">
 										<label class="input wp100 col">
-											<input type="text" id="trgterNm" name="trgterNm" class="form-control w100 fL" value="<c:out value='${result.TRGTER_NM}'/>" tabindex="10">
+											<input type="text" id="trgterNm" name="trgterNm" class="form-control w100 fL" value="${result.TRGTER_NM}" tabindex="10">
 										</label>
 									</td>
 									<th>성별*</th>
@@ -640,7 +640,7 @@ function jusoCallBack(addrInfo){
 										<label class="select w100 col">
 											<select id="trgterGender" name="trgterGender" class="" tabindex="11">
 												<c:forEach var="cd" items="${codeMap.SYS02 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.TRGTER_GENDER eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.TRGTER_GENDER eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -650,26 +650,26 @@ function jusoCallBack(addrInfo){
 									<th>전화</th>
 									<td colspan="4">
 										<label class="input wp100 col">
-											<input type="text" id="offerTel" name="offerTel" value="<c:out value='${result.OFFER_TEL}'/>" tabindex="5">
+											<input type="text" id="offerTel" name="offerTel" value="${result.OFFER_TEL}" tabindex="5">
 										</label>
 									</td>
 									<th>연령*</th>
 									<td colspan="2">
 										<label class="input w60 col">
-											<input type="text" name="offerAge" id="offerAge" class="onlyNum"  value="<c:out value='${result.OFFER_AGE}'/>" maxlength="3" tabindex="6">
+											<input type="text" name="offerAge" id="offerAge" class="onlyNum"  value="${result.OFFER_AGE}" maxlength="3" tabindex="6">
 										</label>
 										<span class="col ml5 mr5 mt7">세</span>
 									</td>
 									<th>전화</th>
 									<td colspan="4">
 										<label class="input wp100 col">
-											<input type="text" id="trgterTel" name="trgterTel" value="<c:out value='${result.TRGTER_TEL}'/>" tabindex="12">
+											<input type="text" id="trgterTel" name="trgterTel" value="${result.TRGTER_TEL}" tabindex="12">
 										</label>
 									</td>
 									<th>연령*</th>
 									<td colspan="2">
 										<label class="input w60 col">
-											<input type="text" id="trgterAge" name="trgterAge" class="onlyNum" value="<c:out value='${result.TRGTER_AGE}'/>" maxlength="3" tabindex="13">
+											<input type="text" id="trgterAge" name="trgterAge" class="onlyNum" value="${result.TRGTER_AGE}" maxlength="3" tabindex="13">
 										</label>
 										<span class="col ml5 mr5 mt7">세</span>
 									</td>
@@ -678,14 +678,14 @@ function jusoCallBack(addrInfo){
 									<th>HP</th>
 									<td colspan="4">
 										<label class="input wp100 col">
-											<input type="text" id="offerHp" name="offerHp" value="<c:out value='${result.OFFER_HP}'/>" tabindex="7">
+											<input type="text" id="offerHp" name="offerHp" value="${result.OFFER_HP}" tabindex="7">
 										</label>
 									</td>
 									<td colspan="3"></td>
 									<th>HP</th>
 									<td colspan="4">
 										<label class="input wp100 col">
-											<input type="text" id="trgterHp" name="trgterHp" value="<c:out value='${result.TRGTER_HP}'/>" tabindex="14">
+											<input type="text" id="trgterHp" name="trgterHp" value="${result.TRGTER_HP}" tabindex="14">
 										</label>
 									</td>
 									<th>내/외국인</th>
@@ -693,7 +693,7 @@ function jusoCallBack(addrInfo){
 										<label class="select w100 col">
 											<select id="foreignerAt" name="foreignerAt" class="" tabindex="15">
 												<c:forEach var="cd" items="${codeMap.NCTS76 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.FOREIGNER_AT eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.FOREIGNER_AT eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -703,7 +703,7 @@ function jusoCallBack(addrInfo){
 									<th>주소</th>
 									<td colspan="7">
 										<label class="input col" style="width: calc(100% - 200px);">
-											<input type="text" id="offerAddr" name="offerAddr" id="offerAddr" value="<c:out value='${result.OFFER_ADDR}'/>" tabindex="8">
+											<input type="text" id="offerAddr" name="offerAddr" id="offerAddr" value="${result.OFFER_ADDR}" tabindex="8">
 										</label>
 										<label class="input col ml5">
 											<button class="btn btn-primary addr addr1" type="button" tabindex="9"><i class="fa fa-search"></i> 주소검색</button>
@@ -712,7 +712,7 @@ function jusoCallBack(addrInfo){
 									<th>주소</th>
 									<td colspan="7">
 										<label class="input col" style="width: calc(100% - 200px);">
-											<input type="text" id="trgterAddr" name="trgterAddr" id="trgterAddr" value="<c:out value='${result.TRGTER_ADDR}'/>" tabindex="16">
+											<input type="text" id="trgterAddr" name="trgterAddr" id="trgterAddr" value="${result.TRGTER_ADDR}" tabindex="16">
 										</label>
 										<label class="input col ml5">
 											<button class="btn btn-primary addr addr2" type="button" tabindex="17"><i class="fa fa-search"></i> 주소검색</button>
@@ -726,7 +726,7 @@ function jusoCallBack(addrInfo){
 											<select name="infoPath" id="infoPath" class="ncts18" tabindex="18">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS18 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.INFO_PATH eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.INFO_PATH eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -734,7 +734,7 @@ function jusoCallBack(addrInfo){
 											<select id="infoPathDetail" name="infoPathDetail" class="ncts19" tabindex="19">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS19 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.INFO_PATH_DETAIL eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.INFO_PATH_DETAIL eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -744,7 +744,7 @@ function jusoCallBack(addrInfo){
 										<label class="select w150 col">
 											<select id="rqstdocPath" name="rqstdocPath" class="ncts20" tabindex="20">
 												<c:forEach var="cd" items="${codeMap.NCTS20 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.RQSTDOC_PATH eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.RQSTDOC_PATH eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -759,7 +759,7 @@ function jusoCallBack(addrInfo){
 											<select id="cnsltKind" name="cnsltKind" class="ncts21">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS21 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.CNSLT_KIND eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.CNSLT_KIND eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -771,7 +771,7 @@ function jusoCallBack(addrInfo){
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS22 }">
 	           										<c:if test="${cd.CODE ne '06' and cd.CODE ne '07' }">
-														<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.CNSLT_TYPE eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+														<option value="${cd.CODE }" ${result.CNSLT_TYPE eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 													</c:if>
 												</c:forEach>
 											</select><i></i>
@@ -783,7 +783,7 @@ function jusoCallBack(addrInfo){
 											<select name="cnsltHist" class="">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS23 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.CNSLT_HIST eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.CNSLT_HIST eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -796,7 +796,7 @@ function jusoCallBack(addrInfo){
 											<select name="trmaType" class="ncts24">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS24 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.TRMA_TYPE eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.TRMA_TYPE eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -815,7 +815,7 @@ function jusoCallBack(addrInfo){
 											<select name="experType" class="">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS26 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.EXPER_TYPE eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.EXPER_TYPE eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>
@@ -829,14 +829,14 @@ function jusoCallBack(addrInfo){
 								<tr>
 									<th>상담내용*</th>
 									<td colspan="18">
-										<textarea id="cnsltCn" class="part_long board_contents" style="width: 100%; min-width: 100%;"><c:out value="${result.CNSLT_CN }"/></textarea>
+										<textarea id="cnsltCn" class="part_long board_contents" style="width: 100%; min-width: 100%;">${result.CNSLT_CN }</textarea>
 									</td>
 								</tr>
 								<tr>
 									<th>주관적 고통정도*</th>
 									<td colspan="8">
 										<label class="input w60 col">
-											<input type="text" id="vas" name="vas" class="onlyNum" value="<c:out value='${result.VAS}'/>" maxlength="2">
+											<input type="text" id="vas" name="vas" class="onlyNum" value="${result.VAS}" maxlength="2">
 										</label>
 										<span class="col ml5 mr5 mt7">점</span>
 										<span class="col ml6 mr5 mt7">(0~10점)</span>
@@ -847,7 +847,7 @@ function jusoCallBack(addrInfo){
 											<select name="cnsltResult" class="">
 												<option value="">선택</option>
 												<c:forEach var="cd" items="${codeMap.NCTS27 }">
-													<option value="<c:out value='${cd.CODE }'/>" <c:out value="${result.CNSLT_RESULT eq cd.CODE ? 'selected=selected':''}"/>><c:out value="${cd.CODE_NM }"/></option>
+													<option value="${cd.CODE }" ${result.CNSLT_RESULT eq cd.CODE ? 'selected="selected"':''}>${cd.CODE_NM }</option>
 												</c:forEach>
 											</select><i></i>
 										</label>

@@ -1,7 +1,7 @@
 package egovframework.com.aspect;
 
-import java.io.IOException;
 import java.util.HashMap;
+import java.util.Map;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -102,9 +102,6 @@ public class IsReadAuthChkAspect implements InitializingBean {
 					}
 				}
 			}
-		} catch (IOException e) {
-			log.error("IOException error: {}", e.getMessage(), e);  	
-			return "redirect:/ncts/egovNctsMain.do";
 		} catch (Exception e) {
 			return "redirect:/ncts/egovNctsMain.do";
 		}

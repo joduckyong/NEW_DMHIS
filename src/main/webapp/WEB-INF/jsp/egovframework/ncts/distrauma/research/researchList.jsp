@@ -32,11 +32,11 @@ let researchRegistNewUrl2;
 $(function(){
 	var excelPg = 0;
 	var baseInfo = {
-		insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-		updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-		deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+		insertKey : "${common.baseType[0].key() }",
+		updateKey : "${common.baseType[1].key() }",
+		deleteKey : "${common.baseType[2].key() }",
 		lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
-		fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+		fUrl : "${pageInfo.MENU_DETAIL_URL }",
 		dUrl : "/ncts/research/researchProcess.do",
 		excel : "/ncts/distrauma/research/researchExcelDownload.do",
 		pop01 : "/ncts/research/researchRespondRealTimePopup.do",
@@ -105,7 +105,7 @@ $(function(){
 				"researchRegistSeq" : $("#researchRegistSeq").val(),
 				"researchRegistSet" : $("#researchRegistSet").val(),
 				"currentPageNo" : pageNo,
-				"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
+				"${_csrf.parameterName}" : "${_csrf.token}"
 			},
 			dataType : "html",
 			contentType: "text/html;charset=UTF-8",
@@ -149,7 +149,7 @@ $(function(){
 		var _this = $(this);
 		_this.on("click", function(){
 			var cudAuth = $("#cudAuth").val();
-			var userId = "<c:out value='${paginationInfo.userId}'/>";
+			var userId = "${paginationInfo.userId}";
 			
 			if(baseInfo.insertKey != key){
 				if($("input.index:checked").size() <= 0) {
@@ -207,7 +207,7 @@ $(function(){
 		var smsYn = obj.smsYn
 		var msg = "";
 		var reload = "";
-		var userId = "<c:out value='${paginationInfo.userId}'/>";
+		var userId = "${paginationInfo.userId}";
 		
 		if((dateStartYn == "Y" && smsYn == "Y") || (userId == "master" || userId == "bkahn7") || $("input[name='cudAuth']").val() == "Y") {
 			if(!confirm("삭제하시겠습니까?")) return false;
@@ -507,7 +507,7 @@ const distSearchBtn = () => {
 		newValue += "보건복지부 국가트라우마센터 입니다.\n"
 		newValue += "재난으로 심리적 어려움을 겪고 있는 분들을 위해 마음건강검사를 진행하고자합니다.\n"
 		newValue += "마음건강검사를 받아보세요.\n"
-		newValue += "(http://survey.nct.go.kr"+researchRegistNewUrl2+") ㆍ평가결과에 따라 상담이 꼭 필요하신 분들께 전화드리겠습니다.\n"
+		newValue += "(https://survey.nct.go.kr"+researchRegistNewUrl2+") ㆍ평가결과에 따라 상담이 꼭 필요하신 분들께 전화드리겠습니다.\n"
 		newValue += "* 마음건강검사 결과는 평가 시 기록하신 이메일(E-mail)로 검사 다음 날 이후받으실 수 있습니다.\n"
 		newValue += "국가트라우마센터는 심리 회복을 위해 정신건강 전문가 상담을 제공하고 있습니다.\n"
 		newValue += "1. 국가트라우마센터\n"
@@ -566,7 +566,7 @@ const distSearchCloseBtn = () => {
 				<input type="hidden" name="allCheck" value="">
 				<input type="hidden" name="excelPageNm" value="">
 				<input type="hidden" name="excelFileNm" value="">
-				<input type="hidden" name="researchRegistGubun" id="researchRegistGubun" value="<c:out value='${empty RESEARCH_REGIST_GUBUN ? param.researchRegistGubun : RESEARCH_REGIST_GUBUN}'/>">
+				<input type="hidden" name="researchRegistGubun" id="researchRegistGubun" value="${empty RESEARCH_REGIST_GUBUN ? param.researchRegistGubun : RESEARCH_REGIST_GUBUN}">
 				<div class="fL wp85">
 					<ul class="searchAreaBox">
 						<li class="smart-form">
@@ -579,7 +579,7 @@ const distSearchCloseBtn = () => {
 									<select name="centerCd" class="form-control">
 										<option value="">전체</option>
 										<c:forEach var="center" items="${centerList }" varStatus="idx">
-											<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+											<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 										</c:forEach>
 									</select><i></i>
 								</li>
@@ -590,7 +590,7 @@ const distSearchCloseBtn = () => {
 										<select name="centerCd" class="form-control">
 											<option value="">전체</option>
 											<c:forEach var="center" items="${centerList }" varStatus="idx">
-												<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+												<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 											</c:forEach>
 										</select><i></i>
 									</li>
@@ -622,7 +622,7 @@ const distSearchCloseBtn = () => {
 								<option value="">전체</option>
 								<c:forEach var="list" items="${codeMap.RESEARCHSET }" varStatus="idx">
 									<c:if test="${list.SURVEY_SEQ eq '12' or list.SURVEY_SEQ eq '13' or list.SURVEY_SEQ eq '14' or list.SURVEY_SEQ eq '36' or list.SURVEY_SEQ eq '15' or list.SURVEY_SEQ eq '37' or list.SURVEY_SEQ eq '31' or list.SURVEY_SEQ eq '32' or list.SURVEY_SEQ eq '33'}">
-										<option value="<c:out value='${list.SURVEY_SEQ }'/>" <c:out value='${param.searchCondition1 eq list.SURVEY_SEQ ? selected : "" }'/>><c:out value="${list.SURVEY_NM }"/></option>
+										<option value="${list.SURVEY_SEQ }" ${param.searchCondition1 eq list.SURVEY_SEQ ? "selected" : "" }>${list.SURVEY_NM }</option>
 									</c:if>
 								</c:forEach>
 							</select>
@@ -696,21 +696,21 @@ const distSearchCloseBtn = () => {
 							<c:forEach var="list" items="${rslist }" varStatus="status">
 								<tr class="tr_clr_2">
 									<td class="invisible">
-										<input type="checkbox" class="index" value="<c:out value='${list.RESEARCH_REGIST_SEQ }'/>">
-										<input type="checkbox" class="index2" value="<c:out value='${list.RESEARCH_REGIST_SUB_SEQ}'/>">
-										<input type="hidden" name="dateStartYn" value="<c:out value='${list.DATE_UD_START_YN }'/>">
-										<input type="hidden" name="smsYn" value="<c:out value='${list.SMS_UD_YN }'/>">
-										<input type="hidden" name="researchSet" value="<c:out value='${list.RESEARCH_REGIST_SET}'/>">
-										<input type="hidden" name="<c:out value='${list.RESEARCH_REGIST_SUB_SEQ}'/>" id="<c:out value='${list.RESEARCH_REGIST_SUB_SEQ}'/>" value="<c:out value='${list.RESEARCH_REGIST_SUB_SET}'/>">
-										<input type="hidden" name="title" value="<c:out value='${list.RESEARCH_REGIST_TITLE }'/>">
-										<input type="hidden" name="url" value="<c:out value='${list.RESEARCH_REGIST_NEW_URL }'/>">
-										<input type="hidden" name="researchRegistNmpr" value="<c:out value='${list.RESEARCH_REGIST_NMPR }'/>">
+										<input type="checkbox" class="index" value="${list.RESEARCH_REGIST_SEQ }">
+										<input type="checkbox" class="index2" value="${list.RESEARCH_REGIST_SUB_SEQ}">
+										<input type="hidden" name="dateStartYn" value="${list.DATE_UD_START_YN }">
+										<input type="hidden" name="smsYn" value="${list.SMS_UD_YN }">
+										<input type="hidden" name="researchSet" value="${list.RESEARCH_REGIST_SET}">
+										<input type="hidden" name="${list.RESEARCH_REGIST_SUB_SEQ}" id="${list.RESEARCH_REGIST_SUB_SEQ}" value="${list.RESEARCH_REGIST_SUB_SET}">
+										<input type="hidden" name="title" value="${list.RESEARCH_REGIST_TITLE }">
+										<input type="hidden" name="url" value="${list.RESEARCH_REGIST_NEW_URL }">
+										<input type="hidden" name="researchRegistNmpr" value="${list.RESEARCH_REGIST_NMPR }">
 									</td>
-									<td><c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}"/></td>
-									<td><c:out value="${list.RESEARCH_REGIST_TITLE}"/></td>
-									<td><c:out value="${list.RESEARCH_REGIST_SET_NM}"/></td>
-									<td><c:out value="${list.RESEARCH_REGIST_START_YMD }"/> ~ <c:out value="${list.RESEARCH_REGIST_END_YMD }"/></td>
-									<td><c:out value="${list.RESEARCH_REGIST_NMPR }"/>명</td>
+									<td>${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}</td>
+									<td>${list.RESEARCH_REGIST_TITLE}</td>
+									<td>${list.RESEARCH_REGIST_SET_NM}</td>
+									<td>${list.RESEARCH_REGIST_START_YMD } ~ ${list.RESEARCH_REGIST_END_YMD }</td>
+									<td>${list.RESEARCH_REGIST_NMPR }명</td>
 									<td>
 										<c:if test="${list.RESEARCH_REGIST_SET eq '12' or list.RESEARCH_REGIST_SET eq '13' or list.RESEARCH_REGIST_SET eq '31' or list.RESEARCH_REGIST_SET eq '32' or list.RESEARCH_REGIST_SET eq '33'}">
 											<button type="button" class="btn btn-primary ml2 mb5 fL excelDown" data-excel-gubun="02">다운로드</button>
@@ -742,8 +742,8 @@ const distSearchCloseBtn = () => {
 			          		<input type="hidden" name="researchRegistSeq" value="">
 							<input type="hidden" name="researchRegistSet" value="">
 							<input type="hidden" name="currentPageNo" id="currentPageNo" value='<c:out value="${pagination.currentPageNo}"/>'>
-							<input type="hidden" name="<c:out value='${_csrf.parameterName}'/>" value="<c:out value='${_csrf.token}'/>" />
-							<input type="hidden" name="procType" value="<c:out value='${common.procType }'/>">
+							<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+							<input type="hidden" name="procType" value="${common.procType }">
 							<input type="hidden" name="respondCheckVal" id="respondCheckVal" value="">
 							<input type="hidden" name="pageType" id="pageType" value="nctsresearch">
 							<input type="hidden"  name="jrf" value="evalReport_nctsresearch.jrf" />
@@ -988,14 +988,14 @@ const distSearchCloseBtn = () => {
 			<li class="ml5 w100">
 				<select class="form-control" name="searchCondition2">
 					<option value="">전체</option>
-					<option value="P" <c:out value="${searchCondition2 eq 'P' ? selected :'' }"/>>P(발송준비중)</option>
-					<option value="R" <c:out value="${searchCondition2 eq 'R' ? selected :'' }"/>>R(발송준비)</option>
-					<option value="I" <c:out value="${searchCondition2 eq 'I' ? selected :'' }"/>>I(발송중)</option>
-					<option value="S" <c:out value="${searchCondition2 eq 'S' ? selected : ''}"/>>S(발송성공)</option>
-					<option value="F" <c:out value="${searchCondition2 eq 'F' ? selected :'' }"/>>F(발송실패)</option>
-					<option value="U" <c:out value="${searchCondition2 eq 'U' ? selected :'' }"/>>U(수신거부)</option>
-					<option value="C" <c:out value="${searchCondition2 eq 'C' ? selected :'' }"/>>C(발송취소)</option>
-					<option value="PF" <c:out value="${searchCondition2 eq 'PF' ? selected : '' }"/>>PE(일부실패)</option>
+					<option value="P" ${searchCondition2 eq 'P' ? "selected" : "" }>P(발송준비중)</option>
+					<option value="R" ${searchCondition2 eq 'R' ? "selected" : "" }>R(발송준비)</option>
+					<option value="I" ${searchCondition2 eq 'I' ? "selected" : "" }>I(발송중)</option>
+					<option value="S" ${searchCondition2 eq 'S' ? "selected" : "" }>S(발송성공)</option>
+					<option value="F" ${searchCondition2 eq 'F' ? "selected" : "" }>F(발송실패)</option>
+					<option value="U" ${searchCondition2 eq 'U' ? "selected" : "" }>U(수신거부)</option>
+					<option value="C" ${searchCondition2 eq 'C' ? "selected" : "" }>C(발송취소)</option>
+					<option value="PF" ${searchCondition2 eq 'PF' ? "selected" : "" }>PE(일부실패)</option>
 				</select>
 			</li>
 

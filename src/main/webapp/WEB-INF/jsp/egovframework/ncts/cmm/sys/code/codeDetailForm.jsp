@@ -2,8 +2,8 @@
 <script type="text/javascript">
 $(function(){
 	var baseInfo = {
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>"
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }"
 	}	
 	
 	$.setValidation = function(){
@@ -82,7 +82,7 @@ $(function(){
 		
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" id="searchKeyword2" name="searchKeyword2" class="form-control" value="<c:out value='${param.searchKeyword2}'/>"> 
+				<input type="hidden" id="searchKeyword2" name="searchKeyword2" class="form-control" value="${param.searchKeyword2}"> 
 				<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/button.jsp" flush="false">
 					<jsp:param value="form"     name="formType"/>
 					<jsp:param value="1,2"     name="buttonYn"/>
@@ -121,7 +121,7 @@ $(function(){
 											<select id="codeId" name="codeId">
 												<option value="">선택</option>
 												<c:forEach var="code" items="${codeList }" varStatus="idx">
-													<option value="<c:out value='${code.CODE_ID }'/>" <c:out value="${code.CODE_ID eq result.CODE_ID ? 'selected=selected':'' }"/> ><c:out value="${code.CODE_ID_NM }"/></option>
+													<option value="${code.CODE_ID }" ${code.CODE_ID eq result.CODE_ID ? 'selected="selected"':'' } >${code.CODE_ID_NM }</option>
 												</c:forEach>
 											</select> <i></i>
 										</label>
@@ -129,19 +129,19 @@ $(function(){
 									<th scope="row">상세코드 </th>
 									<td>
 										<label class="input w250">
-											<input type="text" id="code" name="code" value="<c:out value='${result.CODE}'/>" >
+											<input type="text" id="code" name="code" value="${result.CODE}" >
 										</label>
 									</td>
 									<th scope="row">상세코드명 </th>
 									<td>
 										<label class="input w250">
-											<input type="text" id="codeNm" name="codeNm" value="<c:out value='${result.CODE_NM}'/>">
+											<input type="text" id="codeNm" name="codeNm" value="${result.CODE_NM}">
 										</label>
 									</td>
 									<th scope="row">상세코드 순서 </th>
 									<td>
 										<label class="input w250">
-											<input type="text" id="codeOrd" name="codeOrd" value="<c:out value='${result.CODE_ORD}'/>">
+											<input type="text" id="codeOrd" name="codeOrd" value="${result.CODE_ORD}">
 										</label>
 									</td>
 								</tr>
@@ -149,7 +149,7 @@ $(function(){
 									<th scope="row">상세코드 설명 </th>
 									<td colspan="7">
 										<label class="input w500">
-											<input type="text" id="codeDc" name="codeDc" value="<c:out value='${result.CODE_DC}'/>">
+											<input type="text" id="codeDc" name="codeDc" value="${result.CODE_DC}">
 										</label>
 									</td>
 								</tr>
@@ -159,7 +159,7 @@ $(function(){
 										<div class="inline-group">
 											<c:forEach var="list" items="${codeMap.SYS01 }" varStatus="idx">
 												<label class="radio">
-													<input type="radio" value="<c:out value='${list.CODE }'/>" name="useYn" <c:out value="${result.USE_YN eq list.CODE or idx.first ? 'checked=checked' :'' }"/>><i></i><c:out value="${list.CODE_NM }"/>
+													<input type="radio" value="${list.CODE }" name="useYn" ${result.USE_YN eq list.CODE or idx.first ? 'checked="checked"' :'' }><i></i>${list.CODE_NM }
 												</label>
 											</c:forEach>
 										</div>

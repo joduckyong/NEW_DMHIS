@@ -3,9 +3,9 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
 			lUrl : "/ncts/recvry2/archive/consultBodyList.do",
 			fUrl : "/ncts/recvry2/archive/consultBodyForm.do",
 			dUrl : "/ncts/recvry2/archive/deleteConsultBody.do",
@@ -99,8 +99,8 @@ $(function(){
 		$("#delBtn").procBtnOnClickEvt(baseInfo.dUrl, baseInfo.deleteKey);
 		
 		$(".excelDown").on("click", function(){
-			$("[name='excelFileNm']").val("민간협의체 "+$.toDay());
-			$("[name='excelPageNm']").val("consultBodyExcel");
+			$("[name='excelFileNm']").val("아카이브 "+$.toDay());
+			$("[name='excelPageNm']").val("archiveExcel");
 			with(document.sForm){
 				target = "";
 				action = baseInfo.excel;
@@ -136,7 +136,7 @@ $(function(){
 								<select name="centerCd" class="form-control">
 									<option value="">전체</option>
 									<c:forEach var="center" items="${centerList }" varStatus="idx">
-										<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+										<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 									</c:forEach>
 								</select> <i></i>
 							</li>
@@ -151,13 +151,13 @@ $(function(){
 						    <label class="label">성명</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword1" name="searchKeyword1" value="<c:out value='${param.searchKeyword1 }'/>" class="form-control" />
+							<input type="text" id="searchKeyword1" name="searchKeyword1" value="${param.searchKeyword1 }" class="form-control" />
 						</li>
 						<li class="smart-form">
 						    <label class="label">식별코드</label>
 						</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value=<c:out value='${param.searchKeyword2 eq "" || empty param.searchKeyword2 ? "P" : param.searchKeyword2}'/> class="form-control" />
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="${param.searchKeyword2 }" class="form-control" />
 						</li>
 						<li class="ml10">
 							<button class="btn btn-primary searchReset" type="button" id="searchBtn"><i class="fa fa-search"></i> 검색</button>
@@ -209,16 +209,16 @@ $(function(){
 								<c:forEach var="list" items="${rslist }" varStatus="idx">
 									<tr>
 										<td class="invisible">
-											<input type="checkbox" class="index" value="<c:out value='${list.ARCHIVE_SEQ }'/>">
-											<input type="hidden" name="archiveSeq" value="<c:out value='${list.ARCHIVE_SEQ }'/>">
+											<input type="checkbox" class="index" value="${list.ARCHIVE_SEQ }">
+											<input type="hidden" name="archiveSeq" value="${list.ARCHIVE_SEQ }">
 										</td>
-										<td><c:out value="${list.REGISTER_NO }"/></td>
-										<td><c:out value="${list.REGISTER_NM }"/></td>
-										<td><c:out value="${list.REGISTER_STA_DE }"/></td>
-										<td><c:out value="${list.REGISTER_END_DE }"/></td>
-										<td><c:out value="${list.REGISTER_TEL }"/></td>
-										<td><c:out value="${list.REGISTER_GENDER }"/></td>
-										<td><c:out value="${list.REGISTER_BIRTHDAY }"/></td>
+										<td>${list.REGISTER_NO }</td>
+										<td>${list.REGISTER_NM }</td>
+										<td>${list.REGISTER_STA_DE }</td>
+										<td>${list.REGISTER_END_DE }</td>
+										<td>${list.REGISTER_TEL }</td>
+										<td>${list.REGISTER_GENDER }</td>
+										<td>${list.REGISTER_BIRTHDAY }</td>
 									</tr>
 								</c:forEach>
 							</tbody>

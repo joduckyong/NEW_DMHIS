@@ -3,8 +3,8 @@
 
 $(function(){
 	var baseInfo = {
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
-			fUrl : "<c:out value='${pageInfo.MENU_DETAIL_URL }'/>",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
+			fUrl : "${pageInfo.MENU_DETAIL_URL }",
             pop02 : "/ncts/risk2/common/agencyListPopup.do"
 	}	
 	
@@ -99,7 +99,7 @@ $(function(){
 		
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
-				<input type="hidden" id="searchKeyword3" name="searchKeyword1" class="form-control" value="<c:out value='${param.searchKeyword1}'/>"> 
+				<input type="hidden" id="searchKeyword3" name="searchKeyword1" class="form-control" value="${param.searchKeyword1}"> 
 				<div class="fL wp50">
 					<ul class="searchAreaBox">
 					</ul>
@@ -123,7 +123,7 @@ $(function(){
 				<article class="col-md-12 col-lg-12">
 					<form name="iForm" id="iForm" method="post" class="smart-form"  >
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />
-						<input type="hidden" name="deptCd" value="<c:out value='${common.deptCd }'/>">
+						<input type="hidden" name="deptCd" value="${common.deptCd }">
 						
 						<table class="table table-bordered tb_type03">
 							<colgroup>
@@ -137,7 +137,7 @@ $(function(){
 									<th scope="row">센터명 </th>
 									<td>
 										<label class="input w250">
-											<input type="text" id="deptNm" name="deptNm" class="part_dept" value="<c:out value='${result.DEPT_NM}'/>">
+											<input type="text" id="deptNm" name="deptNm" class="part_dept" value="${result.DEPT_NM}">
 										</label>
 									</td>
 								</tr>
@@ -145,8 +145,8 @@ $(function(){
 									<th scope="row">기관명 </th>
 						            <td>
 						            	<label class="input col w150">
-											<input type="text" id="centerCodeNm" name="centerCodeNm" value="<c:out value='${result.CENTER_CODE_NM }'/>" readonly="">
-											<input type="hidden" id="centerCode" name="centerCode" value="<c:out value='${result.CENTER_CODE }'/>">
+											<input type="text" id="centerCodeNm" name="centerCodeNm" value="${result.CENTER_CODE_NM }" readonly="">
+											<input type="hidden" id="centerCode" name="centerCode" value="${result.CENTER_CODE }">
 										</label>
 										<button class="btn btn-default" type="button" id="agencyBtn" style="margin-left: -1px;"><i class="fa fa-search" title="검색"></i></button>
 									</td>
@@ -157,7 +157,7 @@ $(function(){
 										<div class="inline-group">
 											<c:forEach var="list" items="${codeMap.SYS01 }" varStatus="idx">
 												<label class="radio">
-													<input type="radio" value="<c:out value='${list.CODE }'/>" name="useAt" <c:out value="${result.USE_AT eq list.CODE or idx.first ? 'checked=checked' :'' }"/>><i></i><c:out value="${list.CODE_NM }"/>
+													<input type="radio" value="${list.CODE }" name="useAt" ${result.USE_AT eq list.CODE or idx.first ? 'checked="checked"' :'' }><i></i>${list.CODE_NM }
 												</label>
 											</c:forEach>
 										</div>

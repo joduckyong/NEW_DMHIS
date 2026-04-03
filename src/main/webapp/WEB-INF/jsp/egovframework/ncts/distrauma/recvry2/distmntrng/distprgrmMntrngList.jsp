@@ -3,10 +3,10 @@
 
 $(function(){
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
-			lUrl : "<c:out value='${pageInfo.READ_AT eq "Y" ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
+			lUrl : "${pageInfo.READ_AT eq 'Y' ? pageInfo.MENU_URL : pageInfo.MENU_DETAIL_URL   }",
 			fUrl : "/ncts/distrauma/recvry2/distprogrs/distprgrmMntrngForm.do",
 			dUrl : "/ncts/distrauma/recvry2/distprogrs/deleteProgrs.do",
 			pop01: "/ncts/distrauma/recvry2/common/progrmListPopup.do",
@@ -212,18 +212,18 @@ $(function(){
 		<div class="search">
           	<form name="sForm" id="sForm" method="post">
 				<input type="hidden" name="progrsSeq" id="progrsSeq"  value="">
-				<input type="hidden"  name="progrmSeq" value="<c:out value='${param.searchCondition2 eq null ? "": param.searchCondition2 }'/>" />
-				<input type="hidden" name="progrmType" id="progrmType"  value="<c:out value='${param.progrmType}'/>"/>
-				<input type="hidden" name="progrmSn" id="progrmSn"  value="<c:out value='${param.progrmSn}'/>">
-				<input type="hidden" name="compltYn" id="compltYn"  value="<c:out value='${param.compltYn}'/>">
+				<input type="hidden"  name="progrmSeq" value="<c:out value="${param.searchCondition2 eq null ? '': param.searchCondition2 }"/>" />
+				<input type="hidden" name="progrmType" id="progrmType"  value="<c:out value="${param.progrmType}"/>"/>
+				<input type="hidden" name="progrmSn" id="progrmSn"  value="<c:out value="${param.progrmSn}"/>">
+				<input type="hidden" name="compltYn" id="compltYn"  value="<c:out value="${param.compltYn}"/>">
 				<div class="fL wp70">
 					<ul class="searchAreaBox">
 						<li class="smart-form">
 							    <label class="label">프로그램</label>
 							</li>
 						<li class="w150">
-							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value='${param.searchKeyword2}'/>" readonly class="form-control">
-							<input type="hidden" id="searchCondition2" name="searchCondition2" value="<c:out value='${param.searchCondition2}'/>" class="form-control">
+							<input type="text" id="searchKeyword2" name="searchKeyword2" value="<c:out value="${param.searchKeyword2}"/>" readonly class="form-control">
+							<input type="hidden" id="searchCondition2" name="searchCondition2" value="<c:out value="${param.searchCondition2}"/>" class="form-control">
 						</li>
 						<li class="ml-1">
 							<button class="btn btn-default" type="button" id="progrmSearchBtn">
@@ -234,18 +234,18 @@ $(function(){
 						    <label class="label">경험자명</label>
 						</li>
                         <li class="ml5 w120">
-							<input type="text" id="registerNm" name="registerNm" value="<c:out value='${param.registerNm }'/>" class="form-control">
+							<input type="text" id="registerNm" name="registerNm" value="<c:out value="${param.registerNm }"/>" class="form-control">
 						</li>
 						<li class="smart-form ml5">
 						    <label class="label">등록자</label>
 						</li>
 						<li class="w80">
 							<c:if test="${not empty searchKeyword5 and empty param.searchKeyword5}">
-								<input type="text" id="searchKeyword5" name="searchKeyword5" value="<c:out value='${searchKeyword5}'/>" class="form-control">
+								<input type="text" id="searchKeyword5" name="searchKeyword5" value="${searchKeyword5}" class="form-control">
 							</c:if>
 							
 							<c:if test="${not empty param.searchKeyword5}">
-								<input type="text" id="searchKeyword5" name="searchKeyword5" value="<c:out value='${not empty param.searchKeyword5 ? param.searchKeyword5 : ""}'/>" class="form-control">
+								<input type="text" id="searchKeyword5" name="searchKeyword5" value="${not empty param.searchKeyword5 ? param.searchKeyword5 : ''}" class="form-control">
 							</c:if>
 						
 							<c:if test="${empty searchKeyword5 and empty param.searchKeyword5}">
@@ -253,7 +253,7 @@ $(function(){
 							</c:if>
 						</li>
 						<li class="smart-form ml5">
-							<label class="checkbox checkboxCenter col"><input type="checkbox" id="searchCondition4" name="searchCondition4" value="Y" <c:out value="${param.searchCondition4 eq 'Y' ? 'checked':'' }"/>><i></i></label>
+							<label class="checkbox checkboxCenter col"><input type="checkbox" id="searchCondition4" name="searchCondition4" value="Y" ${param.searchCondition4 eq 'Y' ? 'checked':'' }><i></i></label>
 							<span class="col mt5 mr5" style="padding-left:0px;">전체</span>
 						</li>
 						<li class="ml10"> 
@@ -266,13 +266,13 @@ $(function(){
 					<div class="fR wp25">
 						<ul class="searchAreaBox fR">
 							<c:if test="${pageInfo.INSERT_AT eq 'Y' }">
-								<li><button class="btn btn-primary ml2" type="button" id="saveBtn" style="..."<i class="fa fa-edit" title="등록"></i> 등록</button></li>
+								<li><button class="btn btn-primary ml2" type="button" id="saveBtn" style="display:${rs.REGISTER_STATE_CD_CNT eq 0 ? 'block':'none'}"><i class="fa fa-edit" title="등록"></i> 등록</button></li>
 							</c:if>
 							<c:if test="${pageInfo.UPDATE_AT eq 'Y' }">
-								<li><button class="btn btn-primary ml2" type="button" id="updBtn" style="..."<i class="fa fa-edit" title="수정"></i> 수정</button></li>
+								<li><button class="btn btn-primary ml2" type="button" id="updBtn" style="display:${rs.REGISTER_STATE_CD_CNT eq 0 ? 'block':'none'}"><i class="fa fa-edit" title="수정"></i> 수정</button></li>
 							</c:if>
 							<c:if test="${pageInfo.DELETE_AT eq 'Y' }">
-								<li><button class="btn btn-danger ml2"  type="button" id="delBtn" style=display:<c:out value="${rs.REGISTER_STATE_CD_CNT eq 0 ? 'block':'none'}"/>><i class="fa fa-cut" title="삭제"></i> 삭제</button></li>
+								<li><button class="btn btn-danger ml2"  type="button" id="delBtn" style="display:${rs.REGISTER_STATE_CD_CNT eq 0 ? 'block':'none'}"><i class="fa fa-cut" title="삭제"></i> 삭제</button></li>
 							</c:if>
 						</ul>
 					</div>
@@ -319,30 +319,30 @@ $(function(){
 							<c:forEach var="list" items="${rslist }" varStatus="idx">
 								<tr>
 									<td class="invisible">
-										<input type="checkbox" class="index" value="<c:out value='${list.PROGRS_SEQ }'/>">
-										<input type="hidden" name="progrmType" value="<c:out value='${list.PROGRM_TYPE}'/>">
-										<input type="hidden" name="progrmSeq" value="<c:out value='${list.PROGRM_SEQ}'/>">
+										<input type="checkbox" class="index" value="${list.PROGRS_SEQ }">
+										<input type="hidden" name="progrmType" value="${list.PROGRM_TYPE}">
+										<input type="hidden" name="progrmSeq" value="${list.PROGRM_SEQ}">
 									</td>
 									<c:choose>
 										<c:when test="${list.PROGRS_MNTRNG_TYPE eq '01'}">
 											<td>모니터링-1개월</td>
 										</c:when>
-										< c:when test="${list.PROGRS_MNTRNG_TYPE eq '02'}">
+										<c:when test="${list.PROGRS_MNTRNG_TYPE eq '02'}">
 											<td>모니터링-3개월</td>
 										</c:when>
-										< c:when test="${list.PROGRS_MNTRNG_TYPE eq '03'}">
+										<c:when test="${list.PROGRS_MNTRNG_TYPE eq '03'}">
 											<td>모니터링-6개월</td>
 										</c:when>
-										 <c:when test="${list.PROGRS_MNTRNG_TYPE eq '04'}">
+										<c:when test="${list.PROGRS_MNTRNG_TYPE eq '04'}">
 											<td>모니터링-상시</td>
 										</c:when>
 									</c:choose>
-									<td><c:out value="${list.GRUP_NM }"/></td>
-									<td><c:out value="${list.REGIST }"/></td>
-									<td><c:out value="${list.PROGRS_DE }"/></td>
+									<td>${list.GRUP_NM }</td>
+									<td>${list.REGIST }</td>
+									<td>${list.PROGRS_DE }</td>
 									<td>
 										<label class="input col ml5">
-										   <button class="btn btn-primary ubiReport" type="button" data-progrs-seq="<c:out value='${list.PROGRS_SEQ }'/>"><i class="fa fa-search"></i>보고서</button>
+										   <button class="btn btn-primary ubiReport" type="button" data-progrs-seq="${list.PROGRS_SEQ }"><i class="fa fa-search"></i>보고서</button>
 										</label>
 									</td>
 								</tr>

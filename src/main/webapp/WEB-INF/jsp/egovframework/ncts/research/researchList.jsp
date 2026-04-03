@@ -20,9 +20,9 @@
 $(function(){
 	var excelPg = 0;
 	var baseInfo = {
-		insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-		updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-		deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+		insertKey : "${common.baseType[0].key() }",
+		updateKey : "${common.baseType[1].key() }",
+		deleteKey : "${common.baseType[2].key() }",
 		lUrl : "/ncts/research/researchList.do",
 		fUrl : "/ncts/research/researchForm.do",
 		dUrl : "/ncts/research/researchProcess.do",
@@ -152,7 +152,7 @@ $(function(){
 		var _this = $(this);
 		_this.on("click", function(){
 			var cudAuth = $("#cudAuth").val();
-			var userId = "<c:out value='${paginationInfo.userId}'/>";
+			var userId = "${paginationInfo.userId}";
 			
 			document.sForm.recordCountPerPage.value = $("select[name='recordCountPerPage']").length == 0 ? '10' : $("select[name='recordCountPerPage']").val();
 			if(baseInfo.insertKey != key){
@@ -209,7 +209,7 @@ $(function(){
 		var smsYn = $("input.index:checked").data("smsYn");
 		var msg = "";
 		var reload = "";
-		var userId = "<c:out value='${paginationInfo.userId}'/>";
+		var userId = "${paginationInfo.userId}";
 		
 		if((dateStartYn == "Y" && smsYn == "Y") || (userId == "master" || userId == "bkahn7")) {
 			if(!confirm("삭제하시겠습니까?")) return false;
@@ -539,7 +539,7 @@ $(function(){
     	$.beforSubmitRenameForModelAttribute();
         with(document.sForm){
             target = "";
-            excelPageNm.value = "<c:out value='${pageInfo.MENU_NM}'/>">"그룹다운로드_" + $.toDay();
+            excelPageNm.value = "${pageInfo.MENU_NM}_그룹다운로드_" + $.toDay();
             action = baseInfo.excel3;
             submit();
             
@@ -644,7 +644,7 @@ $(function(){
 	}
 
 	$.initView = function(){
-		var pagingClickAt = "<c:out value='${param.pagingClickAt }'/>";
+		var pagingClickAt = "${param.pagingClickAt }";
 		if(pagingClickAt == ""){	//페이징 클릭 아닐 경우
 			var sessionStorageKey = "researchChkArr";
 			$.removeSessionStorage(sessionStorageKey);
@@ -678,7 +678,7 @@ $(function(){
         })
         
         $("#buttonMap .wp25").removeClass("wp25");
-		if("<c:out value='${RESEARCH_REGIST_GUBUN}'/>" == "1" || "<c:out value='${RESEARCH_REGIST_GUBUN}'/>" == "3") {
+		if("${RESEARCH_REGIST_GUBUN}" == "1" || "${RESEARCH_REGIST_GUBUN}" == "3") {
 			$(".other").hide();
 			$(".recvry").show();
 		}
@@ -725,10 +725,10 @@ $(function(){
 				<input type="hidden" name="sDate04" value="">
 				<input type="hidden" name="allCheck" value="">
 				<input type="hidden" name="excelPageNm" value="">
-				<input type="hidden" name="researchRegistGubun" id="researchRegistGubun" value="<c:out value='${empty RESEARCH_REGIST_GUBUN ? param.researchRegistGubun : RESEARCH_REGIST_GUBUN}'/>">
-                <input type="hidden" name="orderSeq" value="<c:out value='${param.orderSeq }'/>">
-                <input type="hidden" name="orderVal" value="<c:out value='${param.orderVal }'/>">
-                <input type="hidden" name="recordCountPerPage" id="recordCountPerPage" value="<c:out value="${empty param.recordCountPerPage ? '10':param.recordCountPerPage }"/>">
+				<input type="hidden" name="researchRegistGubun" id="researchRegistGubun" value="${empty RESEARCH_REGIST_GUBUN ? param.researchRegistGubun : RESEARCH_REGIST_GUBUN}">
+                <input type="hidden" name="orderSeq" value="${param.orderSeq }">
+                <input type="hidden" name="orderVal" value="${param.orderVal }">	
+                <input type="hidden" name="recordCountPerPage" id="recordCountPerPage" value="${empty param.recordCountPerPage ? '10':param.recordCountPerPage }">
                 <input type="hidden" name="researchRegistSeqs" value="">	
                 <input type="hidden" name="pagingClickAt" value="">	
                 			
@@ -745,7 +745,7 @@ $(function(){
 									<select name="centerCd" class="form-control">
 										<option value="">전체</option>
 										<c:forEach var="center" items="${centerList }" varStatus="idx">
-											<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+											<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 										</c:forEach>
 									</select><i></i>
 								</li>
@@ -756,7 +756,7 @@ $(function(){
 										<select name="centerCd" class="form-control" id="roleCheck" data-role-check="true">
 											<option value="">전체</option>
 											<c:forEach var="center" items="${centerList }" varStatus="idx">
-												<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="${center.GROUP_ID }" <c:out value="${center.DEPT_CD eq paginationInfo.centerCd ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+												<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq paginationInfo.centerCd ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 											</c:forEach>
 										</select><i></i>
 									</li>
@@ -787,7 +787,7 @@ $(function(){
 							<select class="form-control" name="searchCondition1">
 								<option value="">전체</option>
 								<c:forEach var="list" items="${codeMap.RESEARCHSET }" varStatus="idx">
-									<option value="<c:out value='${list.SURVEY_SEQ }'/>" <c:out value="${param.searchCondition1 eq list.SURVEY_SEQ ? selected : ''}"/>><c:out value="${list.SURVEY_NM }"/></option>
+									<option value="${list.SURVEY_SEQ }" ${param.searchCondition1 eq list.SURVEY_SEQ ? "selected" : "" }>${list.SURVEY_NM }</option>
 								</c:forEach>
 							</select>
 						</li>
@@ -835,12 +835,12 @@ $(function(){
 				<article class="col-md-12 col-lg-6">
 					<div class="w80 mt5 mb5 fR">
 						<select name="recordCountPerPage" class="form-control recvry">
-							<option value="10"   <c:out value="${param.recordCountPerPage eq '10'  ?'selected=selected':''}>"/>>10</option>
-							<option value="20"   <c:out value="${param.recordCountPerPage eq '20'  ?'selected=selected':''}"/>>20</option>
-							<option value="50"   <c:out value="${param.recordCountPerPage eq '50' ?'selected=selected':'' }"/>>50</option>
-							<option value="100"  <c:out value="${param.recordCountPerPage eq '100'?'selected=selected':'' }"/>>100</option>
-							<option value="150"  <c:out value="${param.recordCountPerPage eq '150'?'selected=selected':'' }"/>>150</option>
-							<option value="200"  <c:out value="${param.recordCountPerPage eq '200'?'selected=selected':'' }"/>>200</option>
+							<option value="10"   ${param.recordCountPerPage eq '10'  ?'selected="selected"':''}>10</option>
+							<option value="20"   ${param.recordCountPerPage eq '20'  ?'selected="selected"':''}>20</option>
+							<option value="50"   ${param.recordCountPerPage eq '50' ?'selected="selected"':'' }>50</option>
+							<option value="100"  ${param.recordCountPerPage eq '100'?'selected="selected"':'' }>100</option>
+							<option value="150"  ${param.recordCountPerPage eq '150'?'selected="selected"':'' }>150</option>
+							<option value="200"  ${param.recordCountPerPage eq '200'?'selected="selected"':'' }>200</option>
 						</select> <i></i> 
 					</div>					
 					<table class="table table-bordered tb_type01 listtable">
@@ -880,18 +880,18 @@ $(function(){
 							<c:forEach var="list" items="${rslist }" varStatus="status">
 								<tr class="tr_clr_2">
 									<td class="invisible">
-										<input type="checkbox" class="index" value="<c:out value='${list.RESEARCH_REGIST_SEQ }'/>" data-date-start-yn="<c:out value='${list.DATE_UD_START_YN  }'/>" data-sms-yn="<c:out value='${list.SMS_UD_YN }'/>" data-set="<c:out value='${list.RESEARCH_REGIST_SET }'/>" data-title="<c:out value='${list.RESEARCH_REGIST_TITLE }'/>" data-url="<c:out value='${list.RESEARCH_REGIST_NEW_URL }'/>">
-										<input type="hidden" name="researchRegistNmpr" value="<c:out value='${list.RESEARCH_REGIST_NMPR }'/>">
+										<input type="checkbox" class="index" value="${list.RESEARCH_REGIST_SEQ }" data-date-start-yn="${list.DATE_UD_START_YN  }" data-sms-yn="${list.SMS_UD_YN }" data-set="${list.RESEARCH_REGIST_SET }" data-title="${list.RESEARCH_REGIST_TITLE }" data-url="${list.RESEARCH_REGIST_NEW_URL }">
+										<input type="hidden" name="researchRegistNmpr" value="${list.RESEARCH_REGIST_NMPR }">
 									</td>
-									<td><c:out value="${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}"/></td>
+									<td>${paginationInfo.totalRecordCount - ((paginationInfo.currentPageNo-1) * paginationInfo.recordCountPerPage+ status.index)}</td>
 									<td class="recvry">
-										<input type="checkbox" class="researchChk" name="researchList.researchRegistSeq" value="<c:out value='${list.RESEARCH_REGIST_SEQ }'/>" />
-										<input type="hidden" name="researchList.researchRegistSet" value="<c:out value='${list.RESEARCH_REGIST_SET }'/>" />
-										<input type="hidden" name="researchList.researchRegistTitle" value="<c:out value='${list.RESEARCH_REGIST_TITLE }'/>" />
+										<input type="checkbox" class="researchChk" name="researchList.researchRegistSeq" value="${list.RESEARCH_REGIST_SEQ }" />
+										<input type="hidden" name="researchList.researchRegistSet" value="${list.RESEARCH_REGIST_SET }" />
+										<input type="hidden" name="researchList.researchRegistTitle" value="${list.RESEARCH_REGIST_TITLE }" />
 									</td>
-									<td><c:out value="${list.RESEARCH_REGIST_TITLE}"/></td>
-									<td><c:out value="${list.RESEARCH_REGIST_SET_NM}"/></td>
-									<td><c:out value="${list.RESEARCH_REGIST_START_YMD }"/> ~ <c:out value="${list.RESEARCH_REGIST_END_YMD }"/></td>
+									<td>${list.RESEARCH_REGIST_TITLE}</td>
+									<td>${list.RESEARCH_REGIST_SET_NM}</td>
+									<td>${list.RESEARCH_REGIST_START_YMD } ~ ${list.RESEARCH_REGIST_END_YMD }</td>
 									<td>
 										<c:if test="${list.DATE_UD_END_YN eq 'Y' and list.MAIL_AT eq 'Y' }">
 											<button type="button" class="btn btn-primary ml2 mb5 msgSendBtn">
@@ -900,7 +900,7 @@ $(function(){
 										</c:if>
 									</td>
 									<td>
-										<c:out value="${list.RESEARCH_REGIST_NMPR }"/>명
+										${list.RESEARCH_REGIST_NMPR }명
 									</td>
 								</tr>
 							</c:forEach>
@@ -928,8 +928,8 @@ $(function(){
 			          		<input type="hidden" name="researchRegistSeq" value="">
 							<input type="hidden" name="researchRegistSet" value="">
 							<input type="hidden" name="currentPageNo" id="currentPageNo" value='<c:out value="${pagination.currentPageNo}"/>'>
-							<input type="hidden" name="<c:out value='${_csrf.parameterName}'/>" value="<c:out value='${_csrf.token}'/>" />
-							<input type="hidden" name="procType" value="<c:out value='${common.procType }'/>">
+							<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+							<input type="hidden" name="procType" value="${common.procType }">
 							<input type="hidden" name="respondCheckVal" id="respondCheckVal" value="">
 							<input type="hidden" name="pageType" id="pageType" value="nctsresearch">
 							<input type="hidden"  name="jrf" value="evalReport_nctsresearch.jrf" />
@@ -1210,14 +1210,14 @@ $(function(){
 				<li class="ml5 w100">
 					<select class="form-control" name="searchCondition2">
 						<option value="">전체</option>
-						<option value="P" <c:out value="${searchCondition2 eq 'P' ? selected : ''}"/>>P(발송준비중)</option>
-						<option value="R" <c:out value="${searchCondition2 eq 'R' ? selected : ''}"/>>R(발송준비)</option>
-						<option value="I" <c:out value="${searchCondition2 eq 'I' ? selected :'' }"/>>I(발송중)</option>
-						<option value="S" <c:out value="${searchCondition2 eq 'S' ? selected :''}"/>>S(발송성공)</option>
-						<option value="F" <c:out value="${searchCondition2 eq 'F' ? selected : ''}"/>>F(발송실패)</option>
-						<option value="U" <c:out value="${searchCondition2 eq 'U' ? selected : ''}"/>>U(수신거부)</option>
-						<option value="C" <c:out value="${searchCondition2 eq 'C' ? selected : ''}"/>>C(발송취소)</option>
-						<option value="PF" <c:out value="${searchCondition2 eq 'PF' ? selected : ''}"/>>PE(일부실패)</option>
+						<option value="P" ${searchCondition2 eq 'P' ? "selected" : "" }>P(발송준비중)</option>
+						<option value="R" ${searchCondition2 eq 'R' ? "selected" : "" }>R(발송준비)</option>
+						<option value="I" ${searchCondition2 eq 'I' ? "selected" : "" }>I(발송중)</option>
+						<option value="S" ${searchCondition2 eq 'S' ? "selected" : "" }>S(발송성공)</option>
+						<option value="F" ${searchCondition2 eq 'F' ? "selected" : "" }>F(발송실패)</option>
+						<option value="U" ${searchCondition2 eq 'U' ? "selected" : "" }>U(수신거부)</option>
+						<option value="C" ${searchCondition2 eq 'C' ? "selected" : "" }>C(발송취소)</option>
+						<option value="PF" ${searchCondition2 eq 'PF' ? "selected" : "" }>PE(일부실패)</option>
 					</select>
 				</li>
 				{{/ifeq}}

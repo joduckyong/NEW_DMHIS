@@ -6,9 +6,9 @@ $(function(){
 	var excelPg = 0;
 	
 	var baseInfo = {
-			insertKey : "<c:out value='${common.baseType[0].key() }'/>",
-			updateKey : "<c:out value='${common.baseType[1].key() }'/>",
-			deleteKey : "<c:out value='${common.baseType[2].key() }'/>",
+			insertKey : "${common.baseType[0].key() }",
+			updateKey : "${common.baseType[1].key() }",
+			deleteKey : "${common.baseType[2].key() }",
 			lUrl : "/ncts/sms/sndng/sndngRegistList.do",
 			fUrl : "/ncts/sms/sndng/sndngRegistForm.do",
 			dUrl : "/ncts/sms/sndng/deleteSndngRegist.do",
@@ -359,7 +359,7 @@ $(function(){
 				"trgterGrpGubun" : $("#trgterGrpGubun").val(),
 				"currentPageNo" : pageNo,
 				"processingYn" : $("#processingYn").val(),
-				"<c:out value='${_csrf.parameterName}'/>" : "<c:out value='${_csrf.token}'/>"
+				"${_csrf.parameterName}" : "${_csrf.token}"
 			},
 			dataType : "html",
 			contentType: "text/html;charset=UTF-8",
@@ -405,7 +405,7 @@ $(function(){
 		} else {
 			$(".lms").show();			
 			name = "mmsBody";
-			document.iForm.contSeq.value = "<c:out value='${result.CONT_SEQ}'/>";
+			document.iForm.contSeq.value = "${result.CONT_SEQ}";
 		}
 		
 		$("textarea").prop("name", name);
@@ -477,7 +477,7 @@ $(function(){
 	
 	$.selectWordsDetail = function(evtType, wordsSendYn){
 		var wordsSeq = "";
-		if($("input.index:checked").val() == undefined) wordsSeq = "<c:out value='${param.wordsSeq}'/>";
+		if($("input.index:checked").val() == undefined) wordsSeq = "${param.wordsSeq}";
 		else wordsSeq = $("input.index:checked").val();
 		
 		document.sForm.wordsSeq.value = wordsSeq;
@@ -743,8 +743,8 @@ $(function(){
 			$.dataDetail("/ncts/sms/sndng/sndngTargetList.do");
 		}
 		if("${param.trgterGrpSeq}" != "") {
-			$("#trgterGrpSeq").val("<c:out value='${param.trgterGrpSeq}'/>");
-			$("#trgterGrpGubun").val("<c:out value='${param.trgterGrpGubun}'/>");
+			$("#trgterGrpSeq").val("${param.trgterGrpSeq}");
+			$("#trgterGrpGubun").val("${param.trgterGrpGubun}");
 			$.dataDetail("/ncts/sms/trgterExtrc/trgterResultList.do");
 		}
 		$(".onlyNum").onlyNumber(6);
@@ -759,11 +759,11 @@ $(function(){
 		$("#layer1 button").layer1BtnOnClickEvt();
 		$("#layer2 button").layer2BtnOnClickEvt();
 		$("#layer3 #closeBtn").layer3BtnOnClickEvt();
-		if("<c:out value='${result.REGIST_REQ_DATE_YMD}'/>" == "" || "<c:out value='${result.UPDATE_TIME_YN}'/>" == "Y") $.datepickerOnSettings();
+		if("${result.REGIST_REQ_DATE_YMD}" == "" || "${result.UPDATE_TIME_YN}" == "Y") $.datepickerOnSettings();
 		if(document.querySelector(".listtable")){$(document.querySelector(".listtable")).find("tbody tr:first").off();}	
-		if("<c:out value='${result.UPDATE_TIME_YN}'/>" != "N") $("body").on("click", "#wordsTable tr", function(){$.onClickWordsTableTr($(this));})
-		if("<c:out value='${result.UPDATE_TIME_YN}'/>" == "Y") $.checkboxOnSettings();
-		$.selectWordsDetail("load", "<c:out value='${param.wordsSendYn}'/>");
+		if("${result.UPDATE_TIME_YN}" != "N") $("body").on("click", "#wordsTable tr", function(){$.onClickWordsTableTr($(this));})
+		if("${result.UPDATE_TIME_YN}" == "Y") $.checkboxOnSettings();
+		$.selectWordsDetail("load", "${param.wordsSendYn}");
 		$("#registSendType").on("click", function(){$.checkboxOnSettings();})
 		$("body").targetPagingBtnOnClickEvt();
 		$("#targetData").formCheck();
@@ -806,12 +806,12 @@ $(function(){
 	<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />	
 </form>
 <div id="risk2Detail" style="display:none;">
-	<input type="hidden" id="risk2CenterCd" value="<c:out value='${risk2Result.CENTER_CD }'/>">
-	<input type="hidden" id="risk2DistSeq" value="<c:out value='${risk2Result.DIST_SEQ }'/>">
-	<input type="hidden" id="risk2DistNm" value="<c:out value='${risk2Result.DIST_NM }'/>">
-	<input type="hidden" id="risk2DistType" value="<c:out value='${risk2Result.DIST_TYPE }'/>">
-	<input type="hidden" id="risk2DistTypeFrm" value="<c:out value='${risk2Result.DIST_TYPE_FRM }'/>">
-	<input type="hidden" id="risk2RegisterRel" value="<c:out value='${risk2Result.REGISTER_REL }'/>">
+	<input type="hidden" id="risk2CenterCd" value="${risk2Result.CENTER_CD }">
+	<input type="hidden" id="risk2DistSeq" value="${risk2Result.DIST_SEQ }">
+	<input type="hidden" id="risk2DistNm" value="${risk2Result.DIST_NM }">
+	<input type="hidden" id="risk2DistType" value="${risk2Result.DIST_TYPE }">
+	<input type="hidden" id="risk2DistTypeFrm" value="${risk2Result.DIST_TYPE_FRM }">
+	<input type="hidden" id="risk2RegisterRel" value="${risk2Result.REGISTER_REL }">
 </div>
 
 <div id="content">
@@ -860,7 +860,7 @@ $(function(){
 				<input type="hidden" name="wordsSeq" id="wordsSeq" value="">
 				<input type="hidden" name="wordsType" id="wordsType" value="">
 				<input type="hidden" name="processingYn" id="processingYn" value="Y">
-				<input type="hidden" name="targetTmpSeq" value="<c:out value='${targetTmpSeq.targetTmpSeq }'/>">
+				<input type="hidden" name="targetTmpSeq" value="${targetTmpSeq.targetTmpSeq }">
 				
 				<div class="fR wp30">
 					<ul class="searchAreaBox fR">						
@@ -881,12 +881,12 @@ $(function(){
 			<div class="jarviswidget-sortable active">
 				<ul class="nav nav-tabs">
 					<c:if test="${not empty param.wordsSendYn }">
-						<li class="<c:out value="${selectWordsDetail.WORDS_TYPE eq '4' ? 'active' : '' }"/> 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
-						<li class="<c:out value="${selectWordsDetail.WORDS_TYPE eq '6' ? 'active' : '' }"/> 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
+						<li class="${selectWordsDetail.WORDS_TYPE eq '4' ? 'active' : '' } 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
+						<li class="${selectWordsDetail.WORDS_TYPE eq '6' ? 'active' : '' } 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
 					</c:if>
 					<c:if test="${empty param.wordsSendYn }">
-						<li class="<c:out value="${result.REGIST_MSG_TYPE eq '4' or empty result.REGIST_MSG_TYPE ? 'active' : '' }"/> 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
-						<li class="<c:out value="${result.REGIST_MSG_TYPE eq '6' ? 'active' : '' }"/> 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
+						<li class="${result.REGIST_MSG_TYPE eq '4' or empty result.REGIST_MSG_TYPE ? 'active' : '' } 4"><a href="javascript:void(0)" data-type="4">SMS</a></li>
+						<li class="${result.REGIST_MSG_TYPE eq '6' ? 'active' : '' } 6"><a href="javascript:void(0)" data-type="6">LMS</a></li>
 					</c:if>
 				</ul>
 			</div>
@@ -901,14 +901,14 @@ $(function(){
 						<jsp:include page="/WEB-INF/jsp/egovframework/ncts/layout/mixin/baseInput.jsp" flush="false" />	
 						<input type="hidden" name="registSeq" value='<c:out value="${result.REGIST_SEQ }"/>'>
 						<input type="hidden" name="contSeq" value='<c:out value="${result.CONT_SEQ }"/>'>
-						<input type="hidden" name="targetTmpSeq" id="targetTmpSeq" value="<c:out value='${targetTmpSeq.targetTmpSeq }'/>">
+						<input type="hidden" name="targetTmpSeq" id="targetTmpSeq" value="${targetTmpSeq.targetTmpSeq }">
 						<input type="hidden" name="trgterGrpSeq" id="trgterGrpSeq" value="">
 						<input type="hidden" name="trgterGrpGubun" id="trgterGrpGubun" value="">
-						<input type="hidden" name="inputInsertYn" id="inputInsertYn" value="<c:out value='${result.INPUT_INSERT_YN }'/>">
-						<input type="hidden" name="updateTimeYn" id="updateTimeYn" value="<c:out value='${result.UPDATE_TIME_YN }'/>">
-						<input type="hidden" name="risk2Seq" id="risk2Seq" value="<c:out value='${param.risk2Seq }'/>">
-						<input type="hidden" name="recvry2Seq" id="recvry2Seq" value="<c:out value='${param.recvry2Seq }'/>">
-						<input type="hidden" name="mngrSeq" id="mngrSeq" value="<c:out value='${param.mngrSeq }'/>">
+						<input type="hidden" name="inputInsertYn" id="inputInsertYn" value="${result.INPUT_INSERT_YN }">
+						<input type="hidden" name="updateTimeYn" id="updateTimeYn" value="${result.UPDATE_TIME_YN }">
+						<input type="hidden" name="risk2Seq" id="risk2Seq" value="${param.risk2Seq }">
+						<input type="hidden" name="recvry2Seq" id="recvry2Seq" value="${param.recvry2Seq }">
+						<input type="hidden" name="mngrSeq" id="mngrSeq" value="${param.mngrSeq }">
 						
 						<input type="hidden" name="targetTmpYn" id="targetTmpYn">
 						
@@ -919,7 +919,7 @@ $(function(){
 							<input type="hidden" id="registMsgType" name="registMsgType" value='<c:out value="${selectWordsDetail.WORDS_TYPE}"/>'>
 						</c:if>
 						<c:if test="${empty param.wordsSendYn }">
-							<input type="hidden" id="registMsgType" name="registMsgType" value="<c:out value="${empty result.REGIST_MSG_TYPE ? '4' : result.REGIST_MSG_TYPE}"/>">
+							<input type="hidden" id="registMsgType" name="registMsgType" value="${empty result.REGIST_MSG_TYPE ? '4' : result.REGIST_MSG_TYPE}">
 						</c:if>
 						<input type="hidden" id="atchFileId" name="atchFileId" value='<c:out value="${result.ATCH_FILE_ID }"/>'>
 						
@@ -958,7 +958,7 @@ $(function(){
 														<select id="centerCd" name="centerCd">
 															<option value="">선택</option>
 															<c:forEach var="center" items="${centerList }" varStatus="idx">
-																<option value="<c:out value='${center.DEPT_CD }'/>" data-groupId="<c:out value='${center.GROUP_ID }'/>" <c:out value="${center.DEPT_CD eq result.CENTER_CD ? 'selected=selected':'' }"/> ><c:out value="${center.DEPT_NM }"/></option>
+																<option value="${center.DEPT_CD }" data-groupId="${center.GROUP_ID }" ${center.DEPT_CD eq result.CENTER_CD ? 'selected="selected"':'' } >${center.DEPT_NM }</option>
 															</c:forEach>
 														</select> <i></i>
 													</label>
@@ -971,7 +971,7 @@ $(function(){
 										</c:choose>
 									</th>
 									<th>
-										<label class="checkbox checkboxCenter col"><input type="checkbox" id="risk2Yn" name="risk2Yn" value="Y" <c:out value="${result.RISK2_YN eq 'Y' ? 'checked' :'' }"/> ><i></i></label><span class="col mt7 ml30 mr5">위기대응</span>
+										<label class="checkbox checkboxCenter col"><input type="checkbox" id="risk2Yn" name="risk2Yn" value="Y" ${result.RISK2_YN eq 'Y' ? 'checked' :'' } ><i></i></label><span class="col mt7 ml30 mr5">위기대응</span>
 									</th>
 									
 									
@@ -1028,20 +1028,20 @@ $(function(){
 									<td colspan="2">
 										<div class="smart-form fClr">
 											<label class="input w120 fLeft"><i class="icon-append fa fa-calendar"></i>
-												<input type="text" id="registReqDateYmd" name="registReqDateYmd" value="<c:out value='${result.REGIST_REQ_DATE_YMD }'/>" class="date inputcal" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>>
+												<input type="text" id="registReqDateYmd" name="registReqDateYmd" value="${result.REGIST_REQ_DATE_YMD }" class="date inputcal" ${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}>
 											</label>
 											
 											<label class="input w40 col ml5 mr5" style="padding: 0;">
-												<input type="text" class="onlyHiNum hh" id="registReqDateH" name="registReqDateH" value="<c:out value='${result.REGIST_REQ_DATE_H }'/>" maxlength="2" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'readonly' : ''}"/>>
+												<input type="text" class="onlyHiNum hh" id="registReqDateH" name="registReqDateH" value="${result.REGIST_REQ_DATE_H }" maxlength="2" ${result.UPDATE_TIME_YN eq 'N' ? 'readonly' : ''}>
 											</label>
 											<label class="label col" style="padding: 7px 0 0;">:</label>
 											<label class="input w40 col ml5 mr5" style="padding: 0;"> 
-												<input type="text" class="onlyHiNum mm" id="registReqDateI" name="registReqDateI" value="<c:out value='${result.REGIST_REQ_DATE_I }'/>" maxlength="2" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'readonly' : ''}"/>>
+												<input type="text" class="onlyHiNum mm" id="registReqDateI" name="registReqDateI" value="${result.REGIST_REQ_DATE_I }" maxlength="2" ${result.UPDATE_TIME_YN eq 'N' ? 'readonly' : ''}>
 											</label>
 											<!-- 즉시발송만 -->
 											<%-- <label class="checkbox checkboxCenter col"><input type="checkbox" id="registSendType" name="registSendType" value="0" ${result.REGIST_SEND_TYPE eq '0' ? 'checked="checked"' :'' } checked disabled><i></i></label><span class="col mt7 ml30 mr5">즉시발송</span> --%>
 											<!-- 둘다 -->
-											<label class="checkbox checkboxCenter col"><input type="checkbox" id="registSendType" name="registSendType" value="0" <c:out value="${result.REGIST_SEND_TYPE eq '0' ? 'checked=checked' :'' }"/> <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>><i></i></label><span class="col mt7 ml30 mr5">즉시발송</span>
+											<label class="checkbox checkboxCenter col"><input type="checkbox" id="registSendType" name="registSendType" value="0" ${result.REGIST_SEND_TYPE eq '0' ? 'checked="checked"' :'' } ${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}><i></i></label><span class="col mt7 ml30 mr5">즉시발송</span>
 										</div>
 									</td>
 								</tr>
@@ -1050,7 +1050,7 @@ $(function(){
 									<th>글 제목</th>
 									<td colspan="2">
 										<label class="input wp100">
-	                                    	<input type="text" id="registTitle" name="registTitle" value="<c:out value='${result.REGIST_TITLE }'/>" maxlength="70" />
+	                                    	<input type="text" id="registTitle" name="registTitle" value="${result.REGIST_TITLE }" maxlength="70" />
 	                                    </label>
 	                                </td>
 								</tr>
@@ -1059,7 +1059,7 @@ $(function(){
 									<th>문자메시지<br> 제목</th>
 									<td colspan="2">
 										<label class="input wp100">
-	                                    	<input type="text" id="mmsSubject" name="mmsSubject" value="<c:out value='${result.MMS_SUBJECT }'/>" maxlength="15" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>/>
+	                                    	<input type="text" id="mmsSubject" name="mmsSubject" value="${result.MMS_SUBJECT }" maxlength="15" ${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}/>
 	                                    </label>
 	                                </td>
 								</tr>
@@ -1068,7 +1068,7 @@ $(function(){
 									<th>문자메시지<br> 내용</th>
 									<td colspan="2">
 										<label class="input wp100">
-											<textarea id="registSmsText" name="registSmsText" rows="5" cols="33" style="width: 100%;resize: none;" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>><c:out value="${empty result.REGIST_TEXT ? selectWords.WORDS_BODY : result.REGIST_TEXT}"/></textarea>
+											<textarea id="registSmsText" name="registSmsText" rows="5" cols="33" style="width: 100%;resize: none;" ${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}>${empty result.REGIST_TEXT ? selectWords.WORDS_BODY : result.REGIST_TEXT}</textarea>
 										</label>
 										<p class="byteNum" style="display: inline;">0</p> byte
 										<input type="hidden" name="byteNum" class="byteNum" value="">
@@ -1079,17 +1079,17 @@ $(function(){
 											<th>대상자등록</th>
 											<td colspan="2">
 												<div class="fileupload" style="${empty result or (empty param.trgterGrpSeq and result.RISK2_TRGTER_YN eq '0' and result.RECVRY2_TRGTER_YN eq '0' and result.MNGR_TRGTER_YN eq '0' and not empty result.ATCH_FILE_ID) ? '' : 'display:none;'}">
-													<c:out value="${markup.markup1}" escapeXml="false"/>
+													${markup.markup1 }
 												</div>
 												<c:if test="${empty result or (empty param.trgterGrpSeq and result.RISK2_TRGTER_YN eq '0' and result.RECVRY2_TRGTER_YN eq '0' and result.MNGR_TRGTER_YN eq '0' and empty result.INPUT_INSERT_YN)}">
 												</c:if>
-												<input type="hidden" id="targetModify" name="targetModify" value="<c:out value="${empty result ? 'Y' : 'N'}"/>">
+												<input type="hidden" id="targetModify" name="targetModify" value="${empty result ? 'Y' : 'N'}">
 												<c:if test="${not empty result }">
-													<button class="btn btn-primary ml2 targetBtn" type="button" id="modifyBtn" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>><i class="fa fa-edit" title="대상자 수정"></i> 대상자 수정</button>
+													<button class="btn btn-primary ml2 targetBtn" type="button" id="modifyBtn" ${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}><i class="fa fa-edit" title="대상자 수정"></i> 대상자 수정</button>
 												</c:if>
 												
 												<%-- <c:if test="${empty result or (result.RISK2_TRGTER_YN eq '0' and result.RECVRY2_TRGTER_YN eq '0' and result.MNGR_TRGTER_YN eq '0')}"> --%>
-													<button class="btn btn-primary ml2 mt8" type="button" id="targetTenAddBtn" <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}"/>><i class="fa fa-edit" title="10건 이하"></i> 10건 이하</button>
+													<button class="btn btn-primary ml2 mt8" type="button" id="targetTenAddBtn" ${result.UPDATE_TIME_YN eq 'N' ? 'disabled' : ''}><i class="fa fa-edit" title="10건 이하"></i> 10건 이하</button>
 												<%-- </c:if> --%>
 											</td>
 										</tr>
@@ -1107,12 +1107,12 @@ $(function(){
 								</tr>
 								
 								<c:if test="${not empty param.researchRegistSeq or not empty result.RESEARCH_REGIST_SEQ}">
-		                            <input type="hidden" id="researchRegistSeq" name="researchRegistSeq" value="<c:out value='${empty param.researchRegistSeq ? result.RESEARCH_REGIST_SEQ : param.researchRegistSeq}'/>">
+		                            <input type="hidden" id="researchRegistSeq" name="researchRegistSeq" value="${empty param.researchRegistSeq ? result.RESEARCH_REGIST_SEQ : param.researchRegistSeq}">
 									<tr>
 										<th>평가지 제목</th>
 										<td colspan="2">
 		                                    <label class="input w500 dInblock">
-												<input type="text" id="researchRegistTitle" value="<c:out value='${empty param.researchRegistTitle ? result.RESEARCH_REGIST_TITLE : param.researchRegistTitle}'/>" readonly/>
+												<input type="text" id="researchRegistTitle" value="${empty param.researchRegistTitle ? result.RESEARCH_REGIST_TITLE : param.researchRegistTitle}" readonly/>
 											</label>
 		                                </td>
 									</tr>
@@ -1121,7 +1121,7 @@ $(function(){
 										<th>평가지 url*</th>
 										<td colspan="2">
 		                                    <label class="input w500 dInblock">
-												<input type="text" id="researchRegistNewUrl" value="<c:out value='${empty param.researchRegistNewUrl ? result.RESEARCH_REGIST_NEW_URL : param.researchRegistNewUrl}'/>" readonly/>
+												<input type="text" id="researchRegistNewUrl" value="${empty param.researchRegistNewUrl ? result.RESEARCH_REGIST_NEW_URL : param.researchRegistNewUrl}" readonly/>
 											</label>
 		                                </td>
 									</tr>
@@ -1176,7 +1176,7 @@ $(function(){
 				
 				<article class="col-md-12 col-lg-6">
 					<div class="phoneBox2 fRight" style="margin-top: 5px;" id="phoneDiv">
-						<textarea class="message" cols="29" rows="10" placeholder="메시지 내용을 입력하세요." <c:out value="${result.UPDATE_TIME_YN eq 'N' ? 'readonly' : ''}"/>><c:out value="${empty result.REGIST_TEXT ? selectWords.WORDS_BODY : result.REGIST_TEXT}"/></textarea>
+						<textarea class="message" cols="29" rows="10" placeholder="메시지 내용을 입력하세요." ${result.UPDATE_TIME_YN eq 'N' ? 'readonly' : ''}>${empty result.REGIST_TEXT ? selectWords.WORDS_BODY : result.REGIST_TEXT}</textarea>
 						<p class="byteNum" style="display: inline;">0</p> byte
 					</div>
 
